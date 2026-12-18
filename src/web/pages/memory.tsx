@@ -129,7 +129,7 @@ const channels: Record<string, string> = {
 const archivedKey = (item: MemoryArchived) => `${item.path}@${item.archived}`;
 const archivedSkillKey = (item: ArchivedLearnedSkill) => `${item.name}@${item.archived}`;
 const skillSearchText = (name: string, ...details: string[]) =>
-  [name, name.replaceAll('-', ' '), ...details].join('\n');
+  `${name && skillTitle(name)}\n${[name, ...details].join(' ')}`;
 const noteCount = (count: number) => (count === 1 ? '1 note' : `${formatNumber(count)} notes`);
 
 function MemoryMark({ stage }: { stage: Stage }) {
