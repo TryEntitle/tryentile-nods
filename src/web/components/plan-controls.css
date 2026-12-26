@@ -154,3 +154,9 @@
     bottom: auto;
   }
 }
+.saved-plan-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}

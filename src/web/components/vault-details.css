@@ -1,3 +1,9 @@
+.vault-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--font-size-body);
+}
 .vault-search {
   margin-bottom: 12px;
 }

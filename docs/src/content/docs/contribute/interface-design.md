@@ -23,15 +23,24 @@ Chat is the main work area. Tasks, schedules, apps, channels and the Vault suppo
 
 Use CSS classes for the web interface. Nod imports the Tailwind Preflight reset. The build does not generate utility classes. Keep the styles for each feature with its components.
 
-Reusable pieces live in `src/web/ui`: buttons and fields, dialogs, tabs, tooltips, menus, pickers, selects, motion and icons. Feature pieces, such as the feedback dialog or a message card, live in `src/web/components`, and pages in `src/web/pages`. A file in `ui` may import only other `ui` files, `src/web/lib` and `src/shared`, and `pnpm lint` fails otherwise. Move a component into `ui` when it knows nothing about a feature and more than one feature uses it.
+## Where to put web code
 
-A component imports its own style sheet. The sheet then loads with the component, including a dialog you load on demand, and leaves the build when you delete the component. If a component uses classes from another component's sheet, import that sheet in it too.
+Keep a feature's components, style sheets, hooks and helpers together. Start with the folder that owns the change under `src/web`.
+
+- `pages/` holds routes. Follow `pages/onboarding/` or `pages/chat/` for a page with several parts. Chat keeps search, unread state and the loading screen beside its `index.tsx`.
+- `components/` holds features that several pages or entry points use. For example, `components/composer/` owns the editor, drafts and voice recorder. `components/message/` owns message bubbles, actions and formatted text.
+- `ui/` holds controls that work across features, such as buttons, dialogs and pickers. A file here can import local code only from `ui/`, `lib/` and `src/shared/`. The lint check enforces this boundary.
+- `lib/` holds shared infrastructure such as API requests and navigation. Keep hooks shared across features in `hooks/`.
+
+## How style sheets load
+
+Import a component's style sheet in the component. This lets a dialog or browser handoff load its styles when it opens. Keep page styles for page layout. Style a variant with a class or attribute on the component. When a message wraps an action card, the message owns the spacing around the card.
+
+`main.tsx` loads the startup foundations. Keep the reset, shared shell and common utilities in `styles.css` and use the tokens in `theme.css`. Independent sheets can load in either order. Give each property on a selector one owner.
+
+When a loading screen shares a layout, import just that layout in both places. For example, `pages/chat/chat-skeleton.tsx` imports the chat, composer and message layout sheets. It can render before the editor and message actions load. The early web input in `opening.ts` has its own small `opening.css`. Run `pnpm run build` after moving an entry point or editor helper to check the preload and startup size limits.
 
 Tests and the build's sign-in page load components in Node, which can't read a style sheet. `scripts/css-imports.mjs` makes each style sheet import an empty module there. Start any Node process that imports a web component with `--import ./scripts/css-imports.mjs`.
-
-`src/web/main.tsx` is the one exception. It imports the foundation sheets the startup screen needs, including the shared `styles.css`, and their order decides which rule wins, so don't reorder that list.
-
-The build can load a sheet in any order once several components import it. Put each rule in the sheet of the component whose class it styles, and don't let two sheets set the same property on the same element with selectors of equal weight. A rule that changes how a component looks inside another, like a message bubble around an action card, belongs in the outer component's sheet.
 
 ## Color
 
@@ -271,7 +280,7 @@ flowchart TD
   checks --> report[Report UI and live<br/>checks separately]:::go
 ```
 
-- Run `pnpm run check:ui` to verify that every component in `src/web` imports the CSS classes and `@keyframes` it uses along its lazy-load paths and has no conflicting selectors across independent stylesheets.
+- Run `pnpm run check:ui` to catch missing relative style sheet imports and classes or `@keyframes` that a component uses before they load. It also checks for conflicting selectors across independent sheets, including those loaded at startup.
 - Run `pnpm style-guide`, or open `/style-guide.html` while `pnpm dev` runs, to see the colour tokens, the surfaces, each border on each surface, the text sizes, and every shared component with its variants and its hover, focus, pressed and disabled states, in light and dark. The style guide lives in `src/web/style-guide` and uses made-up data. Each of its pages has its own file, and `parts.tsx` lists the pages and their sections. Add a component or variant there when you add one to `src/web/ui`. Production builds only include `index.html`, `chat.html` and `access.html`, so the style guide never ships.
 - Check light and dark themes at desktop and phone sizes.
 - Open menus and dialogs. Check selected tabs, keyboard focus, disabled controls, long text, tables and errors.

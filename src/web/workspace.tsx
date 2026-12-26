@@ -14,11 +14,11 @@ import {
 import { streamsForChat } from './lib/streams';
 import type { useAppState } from './hooks/use-app-state';
 import type { Artifact } from '../shared/contracts';
-import { useChatUnread } from './hooks/use-chat-unread';
+import { useChatUnread } from './pages/chat/use-chat-unread';
 import { usePageData } from './hooks/use-page-data';
 import { Button } from './ui/button';
 import { Notice } from './ui/notice';
-import { ChatSkeleton } from './components/startup';
+import { ChatSkeleton } from './pages/chat/chat-skeleton';
 import { Sidebar } from './components/sidebar';
 import { PageHeader, pagesWithOwnHeader } from './components/page-title';
 import { useSleepNotice } from './components/sleep-notice';

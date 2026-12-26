@@ -3,7 +3,7 @@ import type { AccountPreferences } from '../../shared/account';
 import type { SpeechVoice } from '../../shared/speech';
 import { useModels } from '../hooks/use-models';
 import { usePageData } from '../hooks/use-page-data';
-import { useVoiceRecorder } from '../hooks/use-voice-recorder';
+import { useVoiceRecorder } from './composer/use-voice-recorder';
 import { api, apiResponse, errorMessage, responseError } from '../lib/api';
 import { desktopSettingsAvailable } from '../lib/desktop';
 import { savePreferences } from '../lib/preferences';

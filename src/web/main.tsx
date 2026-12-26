@@ -4,7 +4,6 @@ import './components/setup-progress.css';
 import './styles.css';
 import './ui/tabs.css';
 import './components/model-failure.css';
-import './components/private-entry.css';
 import './theme.css';
 import './tones.css';
 import './pages/secondary-pages.css';

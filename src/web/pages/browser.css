@@ -60,7 +60,7 @@
   font-size: var(--font-size-body);
 }
 .browser-window {
-  min-height: 100dvh;
+  min-height: calc(100dvh - var(--desktop-titlebar-height, 0px));
   width: 100%;
   padding: 16px;
   background: var(--surface-base);
