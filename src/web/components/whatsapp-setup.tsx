@@ -426,7 +426,12 @@ export function WhatsAppSetup({
               {onPhone && !pairing && (
                 <span>
                   Not your own number?{' '}
-                  <button type="button" disabled={busy} onClick={() => void pairPhone()}>
+                  <button
+                    type="button"
+                    className="text-link"
+                    disabled={busy}
+                    onClick={() => void pairPhone()}
+                  >
                     Pair your phone
                   </button>
                 </span>
@@ -502,20 +507,30 @@ export function WhatsAppSetup({
               <br />
               {pairingExpired && (
                 <>
-                  <button type="button" disabled={busy} onClick={() => void pairPhone()}>
+                  <button
+                    type="button"
+                    className="text-link"
+                    disabled={busy}
+                    onClick={() => void pairPhone()}
+                  >
                     Get a new code
                   </button>
                   {' · '}
                 </>
               )}
-              <button type="button" onClick={() => setPairing(false)}>
+              <button type="button" className="text-link" onClick={() => setPairing(false)}>
                 Using your own number? Go back
               </button>
             </p>
           ) : (
             chatUrl &&
             (step === 'done' ? (
-              <a className="whatsapp-setup-link" href={chatUrl} target="_blank" rel="noreferrer">
+              <a
+                className="text-link whatsapp-setup-link"
+                href={chatUrl}
+                target="_blank"
+                rel="noreferrer"
+              >
                 Open WhatsApp on your computer
               </a>
             ) : (

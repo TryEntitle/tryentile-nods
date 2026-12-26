@@ -125,6 +125,31 @@ export function ControlsPage() {
         </Grid>
       </Section>
 
+      <Section id="links" source="text-link.css">
+        <Grid>
+          <Cell label="In text">
+            <p>
+              Talk with other Nod users on <a href="#links">Discord</a>.
+            </p>
+          </Cell>
+          <Cell label="In secondary text">
+            <p style={{ color: 'var(--color-text-tertiary)' }}>
+              Talk with other Nod users on <a href="#links">Discord</a>.
+            </p>
+          </Cell>
+          <Cell label="Button as link">
+            <button type="button" className="text-link">
+              Show all
+            </button>
+          </Cell>
+          <Cell label="Disabled button">
+            <button type="button" className="text-link" disabled>
+              Show all
+            </button>
+          </Cell>
+        </Grid>
+      </Section>
+
       <Section id="inputs" source="input.tsx · field.tsx · password-input.tsx">
         <StateRow
           label="Input"

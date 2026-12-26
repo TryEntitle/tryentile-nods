@@ -913,7 +913,7 @@ function FeedbackDraftDialog({
                 <span>{draftError}</span>
                 <button
                   type="button"
-                  className="feedback-text-action"
+                  className="text-link"
                   disabled={!!busy || discarding || savingDraft}
                   onClick={() => {
                     if (receipt?.status === 'submitted') complete();
@@ -966,7 +966,7 @@ function FeedbackDraftDialog({
                 {contextError && (
                   <button
                     type="button"
-                    className="feedback-text-action"
+                    className="text-link"
                     disabled={!!busy}
                     onClick={() => setContextAttempt((value) => value + 1)}
                   >
@@ -998,7 +998,7 @@ function FeedbackDraftDialog({
                 {receipt.status === 'unknown' ? (
                   <button
                     type="button"
-                    className="feedback-text-action"
+                    className="text-link"
                     disabled={!!busy}
                     onClick={() => void checkStatus()}
                   >
@@ -1009,7 +1009,7 @@ function FeedbackDraftDialog({
                     {receipt.canRetryAttachments && (
                       <button
                         type="button"
-                        className="feedback-text-action"
+                        className="text-link"
                         disabled={!!busy}
                         onClick={() => void retryAttachments()}
                       >
@@ -1018,7 +1018,7 @@ function FeedbackDraftDialog({
                     )}
                     <button
                       type="button"
-                      className="feedback-text-action"
+                      className="text-link"
                       disabled={!!busy}
                       onClick={complete}
                     >

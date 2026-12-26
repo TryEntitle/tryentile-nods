@@ -445,10 +445,6 @@
   margin: 8px 0;
   border-top-color: color-mix(in srgb, currentColor 18%, transparent);
 }
-.chat-page .message-user .message-text a {
-  color: inherit;
-  text-decoration-color: color-mix(in srgb, currentColor 60%, transparent);
-}
 .chat-page .message-user .message-text blockquote,
 .chat-page .message-user .message-reply-quote {
   border-left-color: color-mix(in srgb, currentColor 40%, transparent);
@@ -475,7 +471,7 @@
   color: var(--accent-soft);
 }
 .chat-page .message-user .audio-player-play:hover:not(:disabled) {
-  background: var(--link-hover);
+  background: var(--accent-hover);
 }
 .chat-page .message-attachments:last-child,
 .chat-page .attachment-cards:last-child {
@@ -531,8 +527,8 @@
   cursor: pointer;
 }
 .sender-app:is(:hover, :focus-visible):not(:disabled) {
-  border-color: var(--link);
-  color: var(--link);
+  border-color: var(--accent);
+  color: var(--accent);
 }
 .sender-app:disabled {
   cursor: default;

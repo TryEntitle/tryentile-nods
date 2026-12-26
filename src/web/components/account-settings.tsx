@@ -444,7 +444,7 @@ export function AccountSettings({
                     Privacy & data
                   </h2>
                   <DataSharing
-                    className="settings-data-sharing"
+                    className="text-link settings-data-sharing"
                     usage={account.usageData}
                     traces={account.traces}
                   />

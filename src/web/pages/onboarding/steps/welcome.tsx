@@ -87,15 +87,15 @@ export function WelcomeNote({ actionLabel = 'Get started' }: { actionLabel?: str
   return (
     <p className="ob-welcome-note">
       By clicking {actionLabel}, you agree to the{' '}
-      <a className="ob-link" href={legalLinks.terms} target="_blank" rel="noreferrer">
+      <a className="text-link" href={legalLinks.terms} target="_blank" rel="noreferrer">
         Nod Terms of Use
       </a>
       . Our{' '}
-      <a className="ob-link" href={legalLinks.privacy} target="_blank" rel="noreferrer">
+      <a className="text-link" href={legalLinks.privacy} target="_blank" rel="noreferrer">
         Privacy Policy
       </a>{' '}
       explains{' '}
-      <a className="ob-link" href={dataSharingDetailsUrl} target="_blank" rel="noreferrer">
+      <a className="text-link" href={dataSharingDetailsUrl} target="_blank" rel="noreferrer">
         how Nod uses your data
       </a>
       .

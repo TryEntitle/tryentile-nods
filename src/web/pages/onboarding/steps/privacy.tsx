@@ -56,7 +56,7 @@ export function Privacy({ arrived, onNext, onBack, nextLabel, traces, usageShare
       <Messages revealed={revealed} typing={typing} items={items} />
       <Rise show={done} className="ob-choices">
         <DataSharing
-          className="ob-link ob-data-sharing"
+          className="text-link ob-data-sharing"
           usage={Boolean(usageShared)}
           traces={traces?.enabled}
         />

@@ -296,7 +296,7 @@ function Waiting({ c }: { c: Connect }) {
         <details className="ob-brain-fallback">
           <summary>Sign-in page didn’t open?</summary>
           <p>
-            <button type="button" className="ob-link" onClick={c.flow.reopen}>
+            <button type="button" className="text-link" onClick={c.flow.reopen}>
               Open it again
             </button>{' '}
             or paste the address your browser ended up on.
@@ -518,7 +518,7 @@ function SignInFirst({ c, provider }: { c: Connect; provider: SignInProvider }) 
       ) : (
         <button
           type="button"
-          className="ob-link ob-brain-quiet"
+          className="text-link ob-brain-quiet"
           onClick={() => {
             c.clearError();
             setKey(true);
@@ -670,7 +670,7 @@ function Connected({ c, onReconnect }: { c: Connect; onReconnect: () => void }) 
         );
       })()}
       <Alternative c={c} source={source} />
-      <button type="button" className="ob-link ob-brain-another" onClick={c.addAnother}>
+      <button type="button" className="text-link ob-brain-another" onClick={c.addAnother}>
         Use a different provider
       </button>
     </div>

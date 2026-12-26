@@ -79,8 +79,6 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  color: var(--link);
-  text-decoration: none;
 }
 .message-presentation a svg {
   flex: 0 0 auto;
@@ -318,9 +316,6 @@
   .presentation-sources summary:hover {
     color: var(--color-text);
     background: var(--fill-hover);
-  }
-  .message-presentation a:hover {
-    text-decoration: underline;
   }
   .diagram-node:hover {
     border-color: var(--accent);

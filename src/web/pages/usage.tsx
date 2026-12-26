@@ -555,7 +555,7 @@ function TrustLog({
       {entry.messageId && (
         <button
           type="button"
-          className="usage-log-link"
+          className="text-link"
           onClick={() =>
             window.dispatchEvent(
               new CustomEvent('nod:focus-message', { detail: { messageId: entry.messageId } }),
@@ -816,7 +816,7 @@ function SessionStatement({
     <>
       <p className="usage-filter">
         One task or run.{' '}
-        <button type="button" onClick={onClear}>
+        <button type="button" className="text-link" onClick={onClear}>
           Show all
         </button>
       </p>

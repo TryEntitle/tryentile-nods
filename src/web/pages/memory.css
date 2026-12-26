@@ -317,17 +317,6 @@
 .memory-import-actions > :last-child {
   flex: 1;
 }
-.memory-empty button,
-.memory-link {
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--color-text);
-  font: inherit;
-  text-decoration: underline;
-  text-underline-offset: 2px;
-  cursor: pointer;
-}
 .memory-import-prompt {
   display: grid;
   gap: 8px;
@@ -499,7 +488,6 @@ textarea.memory-skill-body {
 .memory-source-link.button {
   justify-self: start;
   margin: -2px -8px;
-  color: var(--link);
 }
 .memory-history {
   display: grid;

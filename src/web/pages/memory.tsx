@@ -1389,7 +1389,7 @@ function ImportNotes({
         {!result && !reviewing && onSkills && (
           <p className="memory-meta">
             Adding a skill from another agent?{' '}
-            <button type="button" className="memory-link" onClick={onSkills}>
+            <button type="button" className="text-link" onClick={onSkills}>
               Import a skill
             </button>
           </p>

@@ -21,6 +21,7 @@ export const pages = [
     title: 'Controls',
     sections: [
       ['buttons', 'Button'],
+      ['links', 'Text link'],
       ['inputs', 'Input and Field'],
       ['search', 'SearchField'],
       ['select', 'Select'],

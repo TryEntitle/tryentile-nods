@@ -35,16 +35,6 @@
   gap: 8px;
   max-width: 60%;
 }
-.setting-row-description a {
-  display: inline;
-  color: var(--link);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-.setting-row-description a:hover {
-  color: var(--link-hover);
-  background: none;
-}
 .setting-row-control svg {
   flex: none;
 }

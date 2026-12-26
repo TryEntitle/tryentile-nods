@@ -66,7 +66,7 @@ The palette lives in [`src/web/theme.css`](https://github.com/n8n-io/nod/blob/ma
 | Primary action       | `--primary`                | `--brand-pink` (#ff91ac) | `--brand-pink`        |
 | Text on primary      | `--primary-foreground`     | `--black`                | `--black`             |
 | Accent background    | `--accent-soft`            | `--pink-10` (#ffe8ec)    | `--pink-80` (#5a0026) |
-| Link and focus       | `--link`, `--ring`         | `--pink-70` (#87003c)    | `--brand-pink`        |
+| Accent text, focus   | `--accent`, `--ring`       | `--pink-70` (#87003c)    | `--brand-pink`        |
 | Sent message         | `--chat-sent`              | `--pink-20` (#ffd0d9)    | `--pink-80`           |
 | Text on sent message | `--chat-sent-foreground`   | `--black`                | `--white`             |
 
@@ -87,9 +87,11 @@ When a button or card floats over other content, layer the fill on its solid sur
 
 Borders mix `--base` with transparency, so the same border reads correctly on the page, raised panels and dialogs. Pick a border by strength and don't write a gray step for a line.
 
-In a bot's chat, `.app-shell` carries `data-tone` with its 3D avatar's color, and `src/web/tones.css` derives the accent, link, primary, sent-bubble, selection, focus and pink chart variables from it, while the page and background colors stay neutral. So a chat element follows the bot's color only if it uses these variables: never write `--brand-pink`, a `--pink-*` step or a pink hex in chat UI. Color text and icons with `--accent` or `--link`, not `--primary`, which is a fill and is too light for text in several avatar colors.
+In a bot's chat, `.app-shell` carries `data-tone` with its 3D avatar's color, and `src/web/tones.css` derives the accent, primary, sent-bubble, selection, focus and pink chart variables from it, while the page and background colors stay neutral. So a chat element follows the bot's color only if it uses these variables: never write `--brand-pink`, a `--pink-*` step or a pink hex in chat UI. Color text and icons with `--accent`, not `--primary`, which is a fill and is too light for text in several avatar colors.
 
-Use black text on brand pink. Brand pink text doesn't have enough contrast on a light surface, so light-theme links and keyboard focus use deep pink, `--pink-70`.
+Use black text on brand pink. Brand pink text doesn't have enough contrast on a light surface, so light-theme accent text and keyboard focus use deep pink, `--pink-70`.
+
+A text link takes the color of the text around it and has a soft underline that gets stronger on hover. `src/web/ui/text-link.css` gives this to every `<a>` without a class. Add `text-link` to a link that needs its own class, or to a button that reads as a link. Don't set a link's color or underline in a page's CSS.
 
 | Element                                         | Minimum contrast |
 | ----------------------------------------------- | ---------------- |

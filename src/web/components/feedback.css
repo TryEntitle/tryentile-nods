@@ -141,14 +141,6 @@
 .feedback-dialog .feedback-editor:focus-visible {
   outline: none;
 }
-.feedback-text-action {
-  font-size: var(--font-size-body);
-  color: var(--accent);
-  background: transparent;
-  padding: 0;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
 .feedback-toast {
   position: fixed;
   z-index: 1;
@@ -191,19 +183,13 @@
 .feedback-body + .feedback-send-notice {
   margin-top: 12px;
 }
-.feedback-send-notice .feedback-text-action {
+.feedback-send-notice .text-link {
   justify-self: start;
-  color: inherit;
 }
 .feedback-category-option:focus-visible,
-.feedback-text-action:focus-visible,
 .feedback-toast button:focus-visible {
   outline: 2px solid var(--ring);
   outline-offset: 3px;
-}
-.feedback-send-notice a {
-  text-decoration: underline;
-  text-underline-offset: 3px;
 }
 @media (max-width: 480px) {
   .feedback-header {

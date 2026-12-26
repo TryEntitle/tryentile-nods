@@ -65,7 +65,12 @@ const whatsappSteps = [
 
 function ExternalLinkText({ href, children }: { href: string; children: React.ReactNode }) {
   return (
-    <a className="channel-external-link" href={href} target="_blank" rel="noopener noreferrer">
+    <a
+      className="text-link channel-external-link"
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
       {children}
       <ArrowSquareOutIcon />
     </a>
