@@ -18,8 +18,10 @@ import { formatDateTime, useDateFormat } from '../lib/date-format';
 import { useArtifactDrawer } from './artifact-context';
 import { ownedArtifactUrl } from '../lib/attachment-url';
 import { reuseFile } from './attachment-files';
-import { Button, SearchField, Skeleton } from '../ui/ui';
-import { ArrowUpRight } from '../ui/icons';
+import { Button } from '../ui/button';
+import { Skeleton } from '../ui/loading';
+import { SearchField } from '../ui/search-field';
+import { ArrowUpRightIcon } from '../ui/icons';
 import type { SearchItems } from './chat-tools';
 import './chat-search.css';
 
@@ -181,14 +183,7 @@ export default function ChatSearch({
       <Autocomplete.Root inline open={opened} filter={null} value={query} onValueChange={setQuery}>
         <Autocomplete.Input
           ref={input}
-          render={
-            <SearchField
-              onClear={() => {
-                setQuery('');
-                input.current?.focus();
-              }}
-            />
-          }
+          render={<SearchField onClear={() => setQuery('')} />}
           {...field}
           aria-describedby={`${id}-keys`}
           onKeyDown={(event) => {
@@ -238,7 +233,7 @@ export default function ChatSearch({
                         <time dateTime={message.createdAt}>
                           {formatDateTime(message.createdAt, dateFormat)}
                         </time>
-                        <ArrowUpRight size={14} aria-hidden="true" />
+                        <ArrowUpRightIcon size="sm" aria-hidden="true" />
                       </span>
                       <span className="chat-search-excerpt">
                         {highlighted(snippet, trimmedQuery)}
@@ -264,7 +259,7 @@ export default function ChatSearch({
           ) : error ? (
             <div className="chat-search-state">
               <p role="alert">{error}</p>
-              <Button variant="outline" size="sm" onClick={() => setAttempt((value) => value + 1)}>
+              <Button variant="outline" onClick={() => setAttempt((value) => value + 1)}>
                 Try again
               </Button>
             </div>

@@ -39,7 +39,12 @@ import {
 } from '../ports/agent.ts';
 import type { Computer, Workspace, WorkspaceSession } from '../ports/computer.ts';
 import { BrowserActionError } from '../ports/computer.ts';
-import { integrationResultSucceeded, ScheduledAppReadError } from '../ports/integrations.ts';
+import {
+  integrationResultSucceeded,
+  ScheduledAppReadError,
+  ScheduledEmailError,
+  sendsEmail,
+} from '../ports/integrations.ts';
 import { threadIdentity } from '../ports/thread-identity.ts';
 import {
   compactHistory,
@@ -504,6 +509,7 @@ export function createAgentRuntime(dependencies: {
     let appReadSucceeded = false;
     let appActed = false;
     const appOutages = new Map<string, string>();
+    const failedEmails = new Map<string, string>();
     const scheduleBlocked = () =>
       scheduledReadFailure ?? (appReadSucceeded ? undefined : (appReadFailure ?? appSearchFailure));
     let otherToolSucceeded = false;
@@ -944,7 +950,7 @@ export function createAgentRuntime(dependencies: {
               : null;
           if (reply?.scheduleCompleted && (!otherToolSucceeded || reply.intent !== 'final'))
             throw new Error(
-              'scheduleCompleted is only for a final result after another tool in this run fulfilled the schedule despite a failed app read.',
+              'scheduleCompleted is only for a final result after another tool in this run fulfilled the schedule despite a failed app read or email.',
             );
           if (scheduleBlocked() && reply?.intent === 'final' && !reply.scheduleCompleted)
             throw new Error(
@@ -1114,6 +1120,13 @@ export function createAgentRuntime(dependencies: {
             }
             throw new Error(
               `${failure}\n${error.refused ? 'Continue with any available fallback.' : 'Correct the call or read another source; the run fails if no app read succeeds, or if an app that is down stays unread and the owner gets no message.'} If you fulfill the schedule another way, use send_message with intent "final" and scheduleCompleted true. Use empty text if no reply is needed. If this failure still prevents completion, end without a final reply: Nod marks the run failed, tells the owner why, and does not retry it.`,
+            );
+          }
+          if (!signal.aborted && error instanceof ScheduledEmailError) {
+            otherToolSucceeded = false;
+            scheduleCompleted = false;
+            throw new Error(
+              `${failure}\n${error.unsent ? (error.outage ? 'Nod already waited and tried again, so do not send it again now.' : 'Correct the call before you send it again.') : 'Do not send it again.'} Unless this email is sent in this run, Nod marks the run failed and tells the owner why. Tell the owner what you prepared, and do not say the email was sent. If another tool then does what the schedule asks for, use send_message with intent "final" and scheduleCompleted true.`,
             );
           }
           if (
@@ -1414,6 +1427,7 @@ export function createAgentRuntime(dependencies: {
               step?.connectionId ?? args.connectionId,
               args.tool,
             ]);
+            const email = JSON.stringify(args);
             const result = await context
               .integration(
                 action,
@@ -1432,10 +1446,13 @@ export function createAgentRuntime(dependencies: {
               .catch((error: unknown) => {
                 if (error instanceof ScheduledAppReadError && error.outage)
                   appOutages.set(source, (dependencies.redactError ?? String)(error.message));
+                if (error instanceof ScheduledEmailError)
+                  failedEmails.set(email, (dependencies.redactError ?? String)(error.message));
                 throw error;
               });
             if (reportedReadResult ?? integrationResultSucceeded(action, result)) {
               appOutages.delete(source);
+              if (sendsEmail(action)) failedEmails.delete(email);
               if (action === 'SEARCH_TOOLS') appSearchFailure = undefined;
               else if (ranAsRead) appReadSucceeded = true;
               else appActed = true;
@@ -2199,7 +2216,7 @@ export function createAgentRuntime(dependencies: {
         !appActed
           ? appOutages.values().next().value
           : undefined;
-      const blocked = scheduleBlocked() ?? unread;
+      const blocked = scheduleBlocked() ?? unread ?? failedEmails.values().next().value;
       if (status === 'succeeded' && blocked && !scheduleCompleted)
         return {
           status: 'failed',

@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react';
-import { Copy, Eye, EyeOff } from '../ui/icons';
+import { CopyIcon, EyeIcon, EyeSlashIcon } from '../ui/icons';
 import type {
   VaultEntry,
   VaultEntryDetails,
@@ -18,15 +18,10 @@ import {
 } from './vault-item-form';
 import { useSettingsDraft } from './settings-drafts';
 import { VaultBackButton, VaultEntryIcon, VaultSurface, VaultTitle } from './vault-surface';
-import {
-  AlertDialog,
-  Button,
-  DialogContent,
-  DialogDescription,
-  DialogTitle,
-  Loading,
-  Notice,
-} from '../ui/ui';
+import { Button } from '../ui/button';
+import { AlertDialog, DialogContent, DialogDescription, DialogTitle } from '../ui/dialog';
+import { Loading } from '../ui/loading';
+import { Notice } from '../ui/notice';
 import './vault-details.css';
 
 function hasChanges(form: HTMLFormElement, details: VaultEntryDetails) {
@@ -419,7 +414,7 @@ export function VaultDetails({
           <Button
             type="button"
             variant="ghost"
-            size="icon"
+            square
             aria-label={`${value === undefined ? 'Show' : 'Hide'} ${label.toLowerCase()}`}
             aria-pressed={value !== undefined}
             disabled={saving || (value === undefined && busy !== null)}
@@ -427,17 +422,17 @@ export function VaultDetails({
               value === undefined ? void performAction('show', name) : hideRevealed()
             }
           >
-            {value === undefined ? <Eye size={16} /> : <EyeOff size={16} />}
+            {value === undefined ? <EyeIcon /> : <EyeSlashIcon />}
           </Button>
           <Button
             type="button"
             variant="ghost"
-            size="icon"
+            square
             aria-label={`Copy ${label.toLowerCase()}`}
             disabled={saving || busy !== null}
             onClick={() => void performAction('copy', name)}
           >
-            <Copy size={16} aria-hidden="true" />
+            <CopyIcon aria-hidden="true" />
           </Button>
         </div>
       </>
@@ -466,12 +461,12 @@ export function VaultDetails({
     <Button
       type="button"
       variant="ghost"
-      size="icon"
+      square
       aria-label={`Copy ${label.toLowerCase()}`}
       disabled={saving || busy !== null}
       onClick={onClick}
     >
-      <Copy size={16} aria-hidden="true" />
+      <CopyIcon aria-hidden="true" />
     </Button>
   );
   const field = (label: string, value: React.ReactNode, actions?: React.ReactNode) => (
@@ -491,16 +486,10 @@ export function VaultDetails({
         <div className="vault-bar-actions">
           {editing ? (
             <>
-              <Button
-                type="button"
-                variant="ghost"
-                size="sm"
-                disabled={saving}
-                onClick={discardChanges}
-              >
+              <Button type="button" variant="ghost" disabled={saving} onClick={discardChanges}>
                 Cancel
               </Button>
-              <Button type="submit" size="sm" form={formId} disabled={saving || !dirty}>
+              <Button type="submit" form={formId} disabled={saving || !dirty}>
                 {saving ? 'Saving…' : 'Save'}
               </Button>
             </>
@@ -511,7 +500,6 @@ export function VaultDetails({
                   ref={deleteTrigger}
                   type="button"
                   variant="outline"
-                  size="sm"
                   className="vault-delete"
                   disabled={saving}
                   onClick={() => {
@@ -525,7 +513,6 @@ export function VaultDetails({
               <Button
                 type="button"
                 variant="outline"
-                size="sm"
                 data-vault-edit
                 disabled={!details || saving}
                 onClick={startEditing}
@@ -538,7 +525,7 @@ export function VaultDetails({
       </div>
       <div className="vault-hero">
         <span className="vault-hero-icon" aria-hidden="true">
-          <VaultEntryIcon entry={entry} size={56} />
+          <VaultEntryIcon entry={entry} size="xl" />
         </span>
         <VaultTitle>{name}</VaultTitle>
         <p>

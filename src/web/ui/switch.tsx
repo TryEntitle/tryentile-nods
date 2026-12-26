@@ -1,7 +1,6 @@
-import { Checkbox as CheckboxPrimitive } from '@base-ui/react/checkbox';
 import { Switch as SwitchPrimitive } from '@base-ui/react/switch';
 import { clsx as cn } from 'clsx';
-import { Check } from './icons';
+import './switch.css';
 
 export function Switch({
   className,
@@ -20,17 +19,5 @@ export function Switch({
     >
       <SwitchPrimitive.Thumb />
     </SwitchPrimitive.Root>
-  );
-}
-export function Checkbox({
-  className,
-  ...props
-}: Omit<CheckboxPrimitive.Root.Props, 'className'> & { className?: string }) {
-  return (
-    <CheckboxPrimitive.Root {...props} className={cn('checkbox', className)}>
-      <CheckboxPrimitive.Indicator>
-        <Check size={12} />
-      </CheckboxPrimitive.Indicator>
-    </CheckboxPrimitive.Root>
   );
 }

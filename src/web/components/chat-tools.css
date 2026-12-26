@@ -5,8 +5,6 @@
   gap: var(--chat-action-gap);
 }
 .chat-tools > .button {
-  width: var(--chat-action-size);
-  height: var(--chat-action-size);
   color: var(--color-text-tertiary);
 }
 .chat-tools > .button:hover {
@@ -23,5 +21,5 @@
 .chat-search-dialog h2 {
   flex: none;
   margin: 0 32px 20px 0;
-  font-size: 20px;
+  font-size: var(--font-size-title);
 }

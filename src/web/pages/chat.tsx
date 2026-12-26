@@ -19,7 +19,13 @@ import {
   type SetStateAction,
 } from 'react';
 import { createPortal, flushSync } from 'react-dom';
-import { ArrowDown, Check, CornerUpLeft, LoaderCircle, Repeat, Route } from '../ui/common-icons';
+import {
+  ArrowDownIcon,
+  CheckIcon,
+  ArrowBendUpLeftIcon,
+  CircleNotchIcon,
+  PathIcon,
+} from '../ui/common-icons';
 import { readUiPreference, writeUiPreference } from '../lib/ui-preferences';
 
 const TraceDrawer = lazy(() =>
@@ -65,7 +71,8 @@ const PhoneOfferCard = lazy(() =>
 import { BrandMark } from '../components/brand';
 import { BotAvatar, NodAvatar } from '../components/bot-avatar';
 import { FeedbackLauncher } from '../components/feedback-discovery';
-import { Button, Notice } from '../ui/ui';
+import { Button, ButtonLink } from '../ui/button';
+import { Notice } from '../ui/notice';
 import type { ModelSelection } from '../../shared/models';
 import { desktopSettingsAvailable } from '../lib/desktop';
 import { usePageData } from '../hooks/use-page-data';
@@ -348,7 +355,7 @@ function SenderOffer({ apps, standalone }: { apps: string[]; standalone?: boolea
               <ServiceLogo
                 slug={slug}
                 logoUrl={catalog.data?.find((entry) => entry.slug === slug)?.logoUrl}
-                size={14}
+                size="sm"
               />
               {senderApps[slug]!.name}
             </button>
@@ -493,7 +500,7 @@ function TaskCards({
                         task.source === 'telegram' ? '/logos/telegram.svg' : connection?.logoUrl
                       }
                       connectionId={connection?.connectionId}
-                      size={16}
+                      size="md"
                     />
                     <span className="sr-only">
                       {task.source === 'telegram'
@@ -506,23 +513,16 @@ function TaskCards({
               {task.source !== 'web' && task.kind === 'ongoing' && (
                 <span className="task-dot" aria-hidden="true" />
               )}
-              {task.kind === 'ongoing' && (
-                <>
-                  <Repeat size={12} aria-hidden="true" />
-                  Repeats
-                </>
-              )}
+              {task.kind === 'ongoing' && 'Repeats'}
               {state !== 'idle' && (
                 <>
                   {(task.source !== 'web' || task.kind === 'ongoing') && (
                     <span className="task-dot" aria-hidden="true" />
                   )}
                   <span className="task-state">
-                    {state === 'working' ? (
-                      <LoaderCircle size={12} className="spin" aria-hidden="true" />
-                    ) : state === 'done' || state === 'sent' ? (
-                      <Check size={12} aria-hidden="true" />
-                    ) : null}
+                    {(state === 'done' || state === 'sent') && (
+                      <CheckIcon size="xs" aria-hidden="true" />
+                    )}
                     {label}
                   </span>
                 </>
@@ -796,9 +796,9 @@ export function Chat({
           ? 'Reconnect your model to keep chatting'
           : 'Choose a model to start chatting'}
       </h2>
-      <Button variant="outline" render={<a href="/settings/models" />}>
+      <ButtonLink variant="outline" href="/settings/models">
         Open {appPages['/settings/models']}
-      </Button>
+      </ButtonLink>
     </div>
   );
   useEffect(() => {
@@ -3184,12 +3184,12 @@ export function Chat({
         <Tooltip content={tracing ? 'Hide trace' : 'Show trace'}>
           <Button
             variant="ghost"
-            size="icon"
+            square
             aria-label={tracing ? 'Hide trace' : 'Show trace'}
             aria-pressed={tracing}
             onClick={() => toggleTrace(!tracing)}
           >
-            <Route size={16} />
+            <PathIcon size="nav" />
           </Button>
         </Tooltip>
       )}
@@ -3283,7 +3283,6 @@ export function Chat({
                 </Tooltip>
                 <Button
                   variant="ghost"
-                  size="sm"
                   onClick={() => {
                     setUnreadFailure(null);
                     setUnreadAttempt((value) => value + 1);
@@ -3295,7 +3294,7 @@ export function Chat({
             )}
             {unreadPending && !unreadError && readCursor && (
               <div className="history-control" role="status">
-                <LoaderCircle size={16} className="spin" aria-hidden="true" />
+                <CircleNotchIcon className="spin" aria-hidden="true" />
                 Finding new messages
               </div>
             )}
@@ -3308,13 +3307,13 @@ export function Chat({
                         {historyError}
                       </span>
                     </Tooltip>
-                    <Button variant="ghost" size="sm" onClick={() => void history(true)}>
+                    <Button variant="ghost" onClick={() => void history(true)}>
                       Retry
                     </Button>
                   </>
                 ) : loadingHistory ? (
                   <span className="history-loading" role="status">
-                    <LoaderCircle size={16} className="spin" aria-hidden="true" />
+                    <CircleNotchIcon className="spin" aria-hidden="true" />
                     Loading earlier messages
                   </span>
                 ) : null}
@@ -3395,13 +3394,12 @@ export function Chat({
                 <Button
                   className="jump-latest"
                   variant="outline"
-                  size="sm"
                   onClick={() => {
                     cancelFocusedMessage();
                     onReturnToMemory();
                   }}
                 >
-                  <CornerUpLeft size={16} />
+                  <ArrowBendUpLeftIcon />
                   Back to Memory
                 </Button>
               )}
@@ -3409,7 +3407,6 @@ export function Chat({
                 <Button
                   className="jump-latest"
                   variant="outline"
-                  size="sm"
                   onClick={() => {
                     if (scroll.current && returnPosition.current !== null) {
                       stickToBottom.current = false;
@@ -3418,7 +3415,7 @@ export function Chat({
                     cancelFocusedMessage();
                   }}
                 >
-                  <CornerUpLeft size={16} />
+                  <ArrowBendUpLeftIcon />
                   Return to previous position
                 </Button>
               )}
@@ -3426,7 +3423,6 @@ export function Chat({
                 <Button
                   className={`jump-latest${unseen ? ' has-unseen' : ''}`}
                   variant="outline"
-                  size="sm"
                   aria-label={
                     unseen
                       ? `Back to latest, ${unseen} new ${unseen === 1 ? 'reply' : 'replies'}`
@@ -3441,7 +3437,7 @@ export function Chat({
                     bottom.current?.scrollIntoView({ block: 'end', behavior: scrollBehavior() });
                   }}
                 >
-                  <ArrowDown size={16} />
+                  <ArrowDownIcon />
                   {unseen
                     ? `${unseen > 99 ? '99+' : unseen} new ${unseen === 1 ? 'reply' : 'replies'}`
                     : 'Back to latest'}
@@ -3465,7 +3461,6 @@ export function Chat({
                 <span>This chat needs a restart. Your messages, files and tasks stay.</span>
                 <Button
                   variant="outline"
-                  size="sm"
                   disabled={!connected || sending || Boolean(chatWork) || recovering}
                   onClick={async () => {
                     const expectedThread = threadId;
@@ -3504,7 +3499,7 @@ export function Chat({
             state.configuration.modelChecking &&
             !state.configuration.modelIssue && (
               <div className="chat-model-check" role="status">
-                <LoaderCircle size={14} className="spin" aria-hidden="true" />
+                <CircleNotchIcon size="sm" className="spin" aria-hidden="true" />
                 Checking your model connection…
               </div>
             )}
@@ -3529,7 +3524,6 @@ export function Chat({
                     {modelAdvice && state.configuration.modelAlternative && (
                       <Button
                         type="button"
-                        size="sm"
                         variant="secondary"
                         disabled={recovering || working || sending}
                         onClick={() => void recover(state.configuration.modelAlternative)}
@@ -3540,7 +3534,6 @@ export function Chat({
                     {failedRequest && (
                       <Button
                         type="button"
-                        size="sm"
                         variant="ghost"
                         disabled={recovering || working || sending}
                         onClick={() => void recover()}

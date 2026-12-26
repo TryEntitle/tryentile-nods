@@ -1,19 +1,19 @@
 import { useContext, useEffect, useId, useRef, useState, type CSSProperties } from 'react';
 import { Autocomplete } from '@base-ui/react/autocomplete';
 import {
-  Brain,
-  Check,
-  ChevronDown,
-  ChevronRight,
-  CircleAlert,
-  Ellipsis,
-  ExternalLink,
-  FileAudio,
-  FileImage,
-  KeyRound,
-  Plus,
-  SlidersHorizontal,
+  BrainIcon,
+  CheckIcon,
+  CaretDownIcon,
+  CaretRightIcon,
+  WarningCircleIcon,
+  DotsThreeIcon,
+  ArrowSquareOutIcon,
+  EyeIcon,
+  MicrophoneIcon,
+  KeyIcon,
+  PlusIcon,
 } from '../ui/icons';
+import { iconSizes, type IconSize } from '../ui/core-icons';
 import type {
   ModelChoice,
   ModelConnection,
@@ -74,18 +74,13 @@ import { ActionMenu, ActionMenuItem } from '../ui/action-menu';
 import { Tooltip } from '../ui/tooltip';
 import { useSettingsDraft } from './settings-drafts';
 import { desktopRuntimeAvailable } from '../lib/desktop';
-import {
-  AlertDialog,
-  Button,
-  Dialog,
-  DialogContent,
-  DialogTitle,
-  Field,
-  Input,
-  Loading,
-  Notice,
-  SearchField,
-} from '../ui/ui';
+import { Button } from '../ui/button';
+import { AlertDialog, Dialog, DialogContent, DialogTitle } from '../ui/dialog';
+import { Field } from '../ui/field';
+import { Input } from '../ui/input';
+import { Loading } from '../ui/loading';
+import { Notice } from '../ui/notice';
+import { SearchField } from '../ui/search-field';
 import Select from '../ui/select';
 import './models.css';
 
@@ -160,17 +155,17 @@ function offersSignIn(provider: ModelProvider) {
 
 export function ModelProviderLogo({
   provider,
-  size = 16,
+  size = 'md',
 }: {
   provider: ModelProvider;
-  size?: number;
+  size?: IconSize;
 }) {
   return (
     <span
       className="model-provider-logo"
       style={{
-        width: size,
-        height: size,
+        width: iconSizes[size],
+        height: iconSizes[size],
         maskImage: `url('/logos/${modelProviderLogos[provider] ?? 'server'}.svg')`,
       }}
       aria-hidden="true"
@@ -300,7 +295,6 @@ export function CloudKeyFields({
     return (
       <Field label="API region" hint="Match the region of your OpenAI API project.">
         <Select
-          className="input"
           options={Object.entries(openAIRegions).map(([region, label]) => ({
             value: region,
             label,
@@ -317,7 +311,6 @@ export function CloudKeyFields({
         {workspaces.length > 0 && (
           <Field label="Workspace" hint="Choose the workspace Nod should use.">
             <Select
-              className="input"
               options={workspaces.map((workspace) => ({
                 value: workspace.id,
                 label: workspace.name,
@@ -444,7 +437,6 @@ function AzureKeyFields({
       </Field>
       <Field label="Model">
         <Select
-          className="input"
           options={models.map((model) => ({ value: model.id, label: model.name }))}
           value={value.model}
           placeholder={catalog.error ? 'Models couldn’t load' : 'Choose the model it runs'}
@@ -523,7 +515,6 @@ function ModelPricingForm({
     >
       <Field label="Model" hint={connectionName(connection)}>
         <Select
-          className="input"
           options={connection.models.map(({ id, name }) => ({ value: id, label: name }))}
           value={model.id}
           disabled={models.busy || panel.dirty}
@@ -535,7 +526,6 @@ function ModelPricingForm({
       </Field>
       <Field label="Pricing">
         <Select
-          className="input"
           options={[
             { value: 'automatic', label: 'Automatic' },
             { value: 'free', label: 'Free / included' },
@@ -622,7 +612,7 @@ function ModelChoices() {
             : 'When you talk to Nod'
         }
       >
-        <ModelPicker manageConnections={false} usage={work?.lanes.chat} />
+        <ModelPicker usage={work?.lanes.chat} />
       </SettingRow>
       {chat &&
         backupLabels.slice(0, Math.min(backups.length + 1, 3)).map((label, index) => {
@@ -639,7 +629,6 @@ function ModelChoices() {
               }
             >
               <ModelPicker
-                manageConnections={false}
                 target={backupTarget(data, index)}
                 value={
                   !choice
@@ -662,7 +651,6 @@ function ModelChoices() {
         }
       >
         <ModelPicker
-          manageConnections={false}
           target={laneTarget(
             data,
             'schedule',
@@ -743,12 +731,11 @@ function ModelOverrides() {
           <Button
             type="button"
             variant="ghost"
-            size="sm"
             aria-label={`Open ${row.title}: ${modelOf(data, row.model)?.name ?? 'Model unavailable'}`}
             onClick={() => openWork(row.kind, row.id, row.botId)}
           >
             {modelOf(data, row.model)?.name ?? 'Model unavailable'}
-            <ChevronRight size={14} aria-hidden="true" />
+            <CaretRightIcon size="sm" aria-hidden="true" />
           </Button>
         </SettingRow>
       ))}
@@ -900,7 +887,6 @@ export function ModelSettings({ onDirtyChange }: { onDirtyChange?(dirty: boolean
           ref={addButton}
           type="button"
           variant="secondary"
-          size="sm"
           disabled={busy}
           onClick={(event) => {
             trigger.current = event.currentTarget;
@@ -929,7 +915,7 @@ export function ModelSettings({ onDirtyChange }: { onDirtyChange?(dirty: boolean
           );
           return (
             <div className="model-service" key={provider}>
-              <ModelProviderLogo provider={provider} size={24} />
+              <ModelProviderLogo provider={provider} size="lg" />
               <div className="model-service-identity">
                 <strong>{modelProviderNames[provider]}</strong>
                 <span>
@@ -949,7 +935,7 @@ export function ModelSettings({ onDirtyChange }: { onDirtyChange?(dirty: boolean
               </div>
               <span className="model-service-status" data-attention={attention || undefined}>
                 {attention ? (
-                  <CircleAlert size={14} aria-hidden="true" />
+                  <WarningCircleIcon size="sm" aria-hidden="true" />
                 ) : (
                   <span className="model-service-dot" aria-hidden="true" />
                 )}
@@ -961,119 +947,112 @@ export function ModelSettings({ onDirtyChange }: { onDirtyChange?(dirty: boolean
                   <Button
                     type="button"
                     variant="ghost"
-                    size="icon"
+                    square
                     title="Manage"
                     onClick={(event) => {
                       trigger.current = event.currentTarget;
                       models.setError('');
                     }}
                   >
-                    <Ellipsis size={16} aria-hidden="true" />
+                    <DotsThreeIcon aria-hidden="true" />
                   </Button>
                 }
               >
-                {(close) =>
-                  accounts.flatMap((connection) => {
-                    const account = accounts.length > 1 ? connectionName(connection) : undefined;
-                    const actions: Array<{
-                      label: string;
-                      note?: string;
-                      destructive?: boolean;
-                      disabled?: boolean;
-                      run?(): void;
-                    }> = [];
-                    if (connection.status === 'reconnect' && !connection.managed)
-                      actions.push({
-                        label:
-                          connection.method !== 'api_key'
-                            ? 'Reconnect'
-                            : usesServerAddress(connection.provider)
-                              ? 'Add server'
-                              : 'Add key',
-                        run: () =>
-                          startConnection(
-                            connection.provider,
-                            connection.method !== 'api_key' ? connection.id : undefined,
-                          ),
-                      });
-                    if (
-                      connection.status === 'connected' ||
-                      connection.status === 'loading' ||
-                      (connection.managed && connection.status === 'reconnect')
-                    )
-                      actions.push({
-                        label:
-                          connection.status === 'connected'
-                            ? 'Reload models'
-                            : connection.status === 'loading'
-                              ? 'Load models'
-                              : 'Try again',
-                        run: () =>
-                          void models.change(
-                            `/api/models/connections/${connection.id}/refresh`,
-                            'POST',
-                          ),
-                      });
-                    if (
-                      connection.provider === 'compatible' &&
-                      connection.status === 'connected' &&
-                      connection.models.length > 0
-                    )
-                      actions.push({
-                        label: 'Pricing',
-                        run: () => {
-                          const selected =
-                            data.selection?.connectionId === connection.id
-                              ? connection.models.find(
-                                  (item) => item.id === data.selection?.modelId,
-                                )
-                              : undefined;
-                          setPanel({
-                            type: 'pricing',
-                            provider: 'compatible',
-                            connection,
-                            model: selected ?? connection.models[0]!,
-                            dirty: false,
-                          });
+                {accounts.flatMap((connection) => {
+                  const account = accounts.length > 1 ? connectionName(connection) : undefined;
+                  const actions: Array<{
+                    label: string;
+                    note?: string;
+                    destructive?: boolean;
+                    disabled?: boolean;
+                    run?(): void;
+                  }> = [];
+                  if (connection.status === 'reconnect' && !connection.managed)
+                    actions.push({
+                      label:
+                        connection.method !== 'api_key'
+                          ? 'Reconnect'
+                          : usesServerAddress(connection.provider)
+                            ? 'Add server'
+                            : 'Add key',
+                      run: () =>
+                        startConnection(
+                          connection.provider,
+                          connection.method !== 'api_key' ? connection.id : undefined,
+                        ),
+                    });
+                  if (
+                    connection.status === 'connected' ||
+                    connection.status === 'loading' ||
+                    (connection.managed && connection.status === 'reconnect')
+                  )
+                    actions.push({
+                      label:
+                        connection.status === 'connected'
+                          ? 'Reload models'
+                          : connection.status === 'loading'
+                            ? 'Load models'
+                            : 'Try again',
+                      run: () =>
+                        void models.change(
+                          `/api/models/connections/${connection.id}/refresh`,
+                          'POST',
+                        ),
+                    });
+                  if (
+                    connection.provider === 'compatible' &&
+                    connection.status === 'connected' &&
+                    connection.models.length > 0
+                  )
+                    actions.push({
+                      label: 'Pricing',
+                      run: () => {
+                        const selected =
+                          data.selection?.connectionId === connection.id
+                            ? connection.models.find((item) => item.id === data.selection?.modelId)
+                            : undefined;
+                        setPanel({
+                          type: 'pricing',
+                          provider: 'compatible',
+                          connection,
+                          model: selected ?? connection.models[0]!,
+                          dirty: false,
+                        });
+                      },
+                    });
+                  actions.push(
+                    connection.managed
+                      ? {
+                          label: 'Remove',
+                          note: `Delete ${serverSetting(connection.provider)} in server settings`,
+                          disabled: true,
+                        }
+                      : {
+                          label: 'Remove',
+                          destructive: true,
+                          run: () =>
+                            void models
+                              .change(`/api/models/connections/${connection.id}`, 'DELETE')
+                              .then((removed) => {
+                                if (removed) addButton.current?.focus();
+                              }),
                         },
-                      });
-                    actions.push(
-                      connection.managed
-                        ? {
-                            label: 'Remove',
-                            note: `Delete ${serverSetting(connection.provider)} in server settings`,
-                            disabled: true,
-                          }
-                        : {
-                            label: 'Remove',
-                            destructive: true,
-                            run: () =>
-                              void models
-                                .change(`/api/models/connections/${connection.id}`, 'DELETE')
-                                .then((removed) => {
-                                  if (removed) addButton.current?.focus();
-                                }),
-                          },
-                    );
-                    return actions.map((action) => (
-                      <ActionMenuItem
-                        key={`${connection.id}-${action.label}`}
-                        destructive={action.destructive}
-                        disabled={action.disabled || busy}
-                        textValue={action.label}
-                        onClick={() => {
-                          close();
-                          action.run?.();
-                        }}
-                      >
-                        <span>
-                          {action.label}
-                          {(action.note ?? account) && <small>{action.note ?? account}</small>}
-                        </span>
-                      </ActionMenuItem>
-                    ));
-                  })
-                }
+                  );
+                  return actions.map((action) => (
+                    <ActionMenuItem
+                      key={`${connection.id}-${action.label}`}
+                      destructive={action.destructive}
+                      disabled={action.disabled || busy}
+                      label={action.label}
+                      onClick={action.run}
+                    >
+                      <span>
+                        {action.label}
+                        {(action.note ?? account) && <small>{action.note ?? account}</small>}
+                      </span>
+                    </ActionMenuItem>
+                  ));
+                })}
               </ActionMenu>
             </div>
           );
@@ -1099,7 +1078,7 @@ export function ModelSettings({ onDirtyChange }: { onDirtyChange?(dirty: boolean
           finalFocus={() => (trigger.current?.isConnected ? trigger.current : false)}
         >
           <DialogTitle tabIndex={-1} className="model-dialog-title">
-            {panelProvider && <ModelProviderLogo provider={panelProvider} size={24} />}
+            {panelProvider && <ModelProviderLogo provider={panelProvider} size="lg" />}
             {panel?.type === 'providers'
               ? 'Add provider'
               : panel?.type === 'connect'
@@ -1127,12 +1106,12 @@ export function ModelSettings({ onDirtyChange }: { onDirtyChange?(dirty: boolean
                     key={provider}
                     onClick={() => startConnection(provider)}
                   >
-                    <ModelProviderLogo provider={provider} size={22} />
+                    <ModelProviderLogo provider={provider} size="md" />
                     <span>
                       <strong>{modelProviderNames[provider]}</strong>
                       <span>{providerDescription(provider)}</span>
                     </span>
-                    <Plus size={16} />
+                    <PlusIcon />
                   </button>
                 ))}
                 {!listedProviders.length && (
@@ -1177,7 +1156,7 @@ export function ModelSettings({ onDirtyChange }: { onDirtyChange?(dirty: boolean
                     disabled={busy}
                     onClick={() => setKeyForm(true)}
                   >
-                    <KeyRound size={16} />
+                    <KeyIcon />
                     Use an API key
                   </Button>
                 </div>
@@ -1279,15 +1258,14 @@ export function ModelSettings({ onDirtyChange }: { onDirtyChange?(dirty: boolean
               </p>
               <div className="model-service-actions">
                 {flow.signIn.url && (
-                  <Button type="button" variant="secondary" size="sm" onClick={flow.reopen}>
+                  <Button type="button" variant="secondary" onClick={flow.reopen}>
                     Open sign-in
-                    <ExternalLink size={16} />
+                    <ArrowSquareOutIcon />
                   </Button>
                 )}
                 <Button
                   type="button"
                   variant="ghost"
-                  size="sm"
                   disabled={flow.pending || models.busy}
                   onClick={() =>
                     void flow.cancel().then((done) => {
@@ -1317,7 +1295,7 @@ export function ModelSettings({ onDirtyChange }: { onDirtyChange?(dirty: boolean
                         type="url"
                       />
                     </Field>
-                    <Button type="submit" size="sm" disabled={models.busy || !callback.trim()}>
+                    <Button type="submit" disabled={models.busy || !callback.trim()}>
                       Complete sign-in
                     </Button>
                   </form>
@@ -1379,7 +1357,6 @@ export function workPrice(usage: WorkUsage | undefined, model: ModelChoice | und
 }
 
 export function ModelPicker({
-  manageConnections = true,
   surface = 'settings',
   label,
   target,
@@ -1387,7 +1364,6 @@ export function ModelPicker({
   appearance = 'button',
   value,
 }: {
-  manageConnections?: boolean;
   surface?: 'settings' | 'onboarding';
   label?: string;
   target?: ModelTarget;
@@ -1561,7 +1537,6 @@ export function ModelPicker({
         ref={trigger}
         type="button"
         variant={label && appearance !== 'quiet' ? 'secondary' : 'ghost'}
-        size="sm"
         className="model-picker-trigger"
         disabled={models.loading}
         onClick={openPicker}
@@ -1573,7 +1548,7 @@ export function ModelPicker({
             <span className="model-picker-name">
               {value ?? model?.name ?? (canChoose ? 'Choose a model' : 'Connect a model')}
             </span>
-            {model || value ? <ChevronDown size={12} /> : <Plus size={16} />}
+            {model || value ? <CaretDownIcon size="xs" /> : <PlusIcon />}
           </>
         )}
       </Button>
@@ -1610,14 +1585,7 @@ export function ModelPicker({
             <div className="model-picker-toolbar">
               <Autocomplete.Input
                 ref={searchInput}
-                render={
-                  <SearchField
-                    onClear={() => {
-                      setSearch('');
-                      searchInput.current?.focus();
-                    }}
-                  />
-                }
+                render={<SearchField onClear={() => setSearch('')} />}
                 placeholder="Search models or accounts"
                 aria-label="Search models or accounts"
                 onKeyDown={(event) => {
@@ -1644,14 +1612,7 @@ export function ModelPicker({
                     (value) => ({ value, label: modelProviderNames[value] }),
                   ),
                 ]}
-                labels={{
-                  choose: 'Filter model providers',
-                  search: 'Search model providers',
-                  placeholder: 'Search providers',
-                  clear: 'Clear provider search',
-                  list: 'Model providers',
-                  empty: 'No matching providers',
-                }}
+                noun="providers"
               />
             </div>
             <div
@@ -1699,7 +1660,7 @@ export function ModelPicker({
                               </span>
                             )}
                             <span className="model-option-status" aria-hidden="true">
-                              {selectedKey === item.key && <Check size={15} />}
+                              {selectedKey === item.key && <CheckIcon />}
                             </span>
                           </Autocomplete.Item>
                         );
@@ -1766,21 +1727,21 @@ export function ModelPicker({
                               {item.images && (
                                 <Tooltip content="Reads images">
                                   <span role="img" aria-label="Reads images">
-                                    <FileImage size={14} />
+                                    <EyeIcon size="sm" />
                                   </span>
                                 </Tooltip>
                               )}
                               {item.audio && (
                                 <Tooltip content="Audio input">
                                   <span role="img" aria-label="Audio input">
-                                    <FileAudio size={14} />
+                                    <MicrophoneIcon size="sm" />
                                   </span>
                                 </Tooltip>
                               )}
                               {item.efforts.some((effort) => effort !== 'off') && (
                                 <Tooltip content="Extra thinking">
                                   <span role="img" aria-label="Extra thinking">
-                                    <Brain size={14} />
+                                    <BrainIcon size="sm" />
                                   </span>
                                 </Tooltip>
                               )}
@@ -1798,7 +1759,7 @@ export function ModelPicker({
                               </span>
                             )}
                             <span className="model-option-status" aria-hidden="true">
-                              {selectedKey === key && <Check size={15} />}
+                              {selectedKey === key && <CheckIcon />}
                             </span>
                           </Autocomplete.Item>
                         );
@@ -1813,7 +1774,6 @@ export function ModelPicker({
                   <Button
                     type="button"
                     variant="ghost"
-                    size="sm"
                     onClick={() => {
                       setSearch('');
                       setProvider('all');
@@ -1837,20 +1797,6 @@ export function ModelPicker({
                     ? ' · Router prices in USD; rates can vary.'
                     : ''}
             </span>
-            {manageConnections && (
-              <Button
-                type="button"
-                variant="ghost"
-                size="sm"
-                onClick={() => {
-                  setOpen(false);
-                  setManage(true);
-                }}
-              >
-                <SlidersHorizontal size={15} />
-                Manage connections
-              </Button>
-            )}
           </div>
           {(targetError || models.error) && <Notice>{targetError || models.error}</Notice>}
         </DialogContent>

@@ -46,7 +46,7 @@ import {
 import { untrustedBlock } from '../src/shared/untrusted.ts';
 import { fakeComputer, fakeWorkspace } from './runtime-fixtures.ts';
 import { BrowserActionError } from '../src/ports/computer.ts';
-import { ScheduledAppReadError } from '../src/ports/integrations.ts';
+import { ScheduledAppReadError, ScheduledEmailError } from '../src/ports/integrations.ts';
 import { createMailCheck } from '../src/server/mail-check.ts';
 import type { MemoryCurator } from '../src/ports/memory-curator.ts';
 import { createMemoryRecall } from '../src/server/memory-recall.ts';
@@ -4891,6 +4891,140 @@ test('delegated tool failure limits do not stop the parent or carry into another
   });
   assert.equal(children, 2);
   assert.equal(result.result.status, 'succeeded');
+});
+
+test('a scheduled run fails when its email was not sent, keeps the message it wrote, and succeeds once that email is sent', async () => {
+  type Email = { to: string; body?: string; fails?: 'refused' | 'unclear' | 'rejected' };
+  const report = (emails: Email[], after: 'message' | 'browser' | 'corrected' = 'message') => {
+    const errors: string[] = [];
+    return fixture(
+      async (tools, emit) => {
+        for (const { to, body = 'Synthetic brief' } of emails)
+          await call(tools, 'apps', {
+            action: 'GMAIL_SEND_EMAIL',
+            args: { recipient_email: to, subject: 'Synthetic brief', body },
+          }).catch((error: Error) => errors.push(error.message));
+        if (after === 'browser') await call(tools, 'nod', { action: 'usage_get', args: {} });
+        const completed = { text: 'Synthetic brief.', intent: 'final', scheduleCompleted: true };
+        if (after !== 'message') await call(tools, 'send_message', completed);
+        else {
+          if (errors.length && emails.at(-1)!.fails)
+            await assert.rejects(call(tools, 'send_message', completed), /scheduleCompleted/);
+          await call(tools, 'send_message', { text: 'Synthetic brief.', intent: 'final' });
+        }
+        emit({ type: 'message_start' });
+        emit({ type: 'final', text: '' });
+        emit({ type: 'message_end', status: 'succeeded' });
+      },
+      {
+        background: true,
+        scheduledRun: true,
+        integration: async (_action, args, _signal, admit) => {
+          await admit?.(false, false);
+          const email = emails.find((item) => item.to === args.recipient_email && item.fails);
+          const fails = email?.fails;
+          if (email) delete email.fails;
+          if (fails)
+            throw new ScheduledEmailError(
+              `Synthetic ${fails}.`,
+              fails !== 'unclear',
+              fails !== 'rejected',
+            );
+          return { id: 'synthetic-email' };
+        },
+      },
+    ).then((run) => ({ ...run, errors }));
+  };
+  const ana = 'ana@example.test';
+  const ben = 'ben@example.test';
+  for (const [emails, cause] of [
+    [[{ to: ana, fails: 'refused' }], /^The email was not sent\. Synthetic refused\./],
+    [[{ to: ana, fails: 'unclear' }], /^The email may have reached its recipient/],
+    [[{ to: ana, fails: 'rejected' }], /^The email was not sent\. Synthetic rejected\./],
+    [[{ to: ana, fails: 'refused' }, { to: ben }], /Synthetic refused/],
+    [[{ to: ana, fails: 'rejected' }, { to: ben }], /Synthetic rejected/],
+    [
+      [
+        { to: ana, fails: 'refused' },
+        { to: ana, body: 'Other report' },
+      ],
+      /Synthetic refused/,
+    ],
+    [[{ to: ben }, { to: ana, fails: 'unclear' }], /may have reached/],
+  ] as Array<[Email[], RegExp]>) {
+    const lost = await report(emails);
+    assert.equal(lost.result.status, 'failed');
+    assert.match(lost.result.error ?? '', cause);
+    assert.deepEqual(lost.replies, ['Synthetic brief.']);
+    assert.equal(/Do not send it again\./.test(lost.errors[0]!), cause.source.includes('may have'));
+  }
+  for (const run of [
+    await report([{ to: ana }]),
+    await report([{ to: ana, fails: 'refused' }, { to: ana }]),
+    await report([{ to: ana, fails: 'rejected' }, { to: ana }]),
+    await report([{ to: 'ana', fails: 'rejected' }, { to: ana }], 'corrected'),
+    await report(
+      [
+        { to: ana, fails: 'rejected' },
+        { to: ana, body: 'Corrected' },
+      ],
+      'corrected',
+    ),
+    await report([{ to: ana, fails: 'refused' }], 'browser'),
+  ]) {
+    assert.equal(run.result.status, 'succeeded');
+    assert.deepEqual(run.replies, ['Synthetic brief.']);
+  }
+});
+
+test('scheduled reads recover only for the same account and never clear an uncertain email', async () => {
+  const action = 'GMAIL_FETCH_EMAILS';
+  const run = (end: 'unread' | 'recovered' | 'uncertain') =>
+    fixture(
+      async (tools, emit) => {
+        const read = (step: number) =>
+          call(tools, 'apps', { action: 'SCHEDULE_READ', args: { step, input: {} } });
+        await assert.rejects(read(1), /mailbox unavailable/);
+        await read(2);
+        if (end === 'uncertain')
+          await assert.rejects(
+            call(tools, 'apps', {
+              action: 'GMAIL_SEND_EMAIL',
+              args: { recipient_email: 'ana@example.test', body: 'Synthetic briefing' },
+            }),
+            /delivery uncertain/,
+          );
+        if (end !== 'unread')
+          await call(tools, 'apps', { action, args: { connectionId: 'first' } });
+        emit({ type: 'message_start' });
+        emit({ type: 'final', text: 'NO_REPLY' });
+        emit({ type: 'message_end', status: 'succeeded' });
+      },
+      {
+        background: true,
+        scheduledRun: true,
+        scheduleReadPlan: ['first', 'second'].map((connectionId) => ({
+          action,
+          connectionId,
+          inputSchema: {},
+        })),
+        integration: async (name, args, _signal, admit) => {
+          await admit?.(false, name !== 'GMAIL_SEND_EMAIL');
+          if (name === 'SCHEDULE_READ' && args.step === 1)
+            throw new ScheduledAppReadError('Synthetic mailbox unavailable.', false, true);
+          if (name === 'GMAIL_SEND_EMAIL')
+            throw new ScheduledEmailError('Synthetic delivery uncertain.', false, true);
+          return { items: [] };
+        },
+      },
+    );
+  const unread = await run('unread');
+  assert.equal(unread.result.status, 'failed');
+  assert.match(unread.result.error ?? '', /mailbox unavailable/);
+  assert.equal((await run('recovered')).result.status, 'succeeded');
+  const uncertain = await run('uncertain');
+  assert.equal(uncertain.result.status, 'failed');
+  assert.match(uncertain.result.error ?? '', /delivery uncertain/);
 });
 
 test('a scheduled run fails when no app read worked and succeeds once one did', async () => {
