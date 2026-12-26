@@ -10803,6 +10803,103 @@ describe('interface components', { concurrency: interfaceLanes }, () => {
     assert.equal(result.exitCode, 0, result.stdout + result.stderr);
   });
 
+  test('workspace shares reads on focus and rejects stale bot history across switches and resets', async () => {
+    const result = await runProcess(process.execPath, componentProcess, {
+      timeoutMs: 60_000,
+      input: String.raw`
+      import assert from 'node:assert/strict';
+      import { JSDOM } from 'jsdom';
+      const dom = new JSDOM('<div id="root"></div>', {
+        url: 'https://nod.fixture.invalid', pretendToBeVisual: true,
+      });
+      const { window } = dom;
+      Object.assign(globalThis, {
+        window, document: window.document, localStorage: window.localStorage,
+        IS_REACT_ACT_ENVIRONMENT: true, getComputedStyle: window.getComputedStyle.bind(window),
+        requestAnimationFrame: window.requestAnimationFrame.bind(window),
+        cancelAnimationFrame: window.cancelAnimationFrame.bind(window),
+      });
+      for (const name of ['Node', 'NodeFilter', 'Element', 'HTMLElement', 'HTMLInputElement',
+        'HTMLButtonElement', 'MutationObserver', 'Event', 'KeyboardEvent', 'CustomEvent', 'DOMParser'])
+        globalThis[name] = window[name];
+      Object.defineProperty(globalThis, 'navigator', { configurable: true, value: window.navigator });
+      globalThis.ResizeObserver = class { observe() {} disconnect() {} };
+      window.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {} });
+      HTMLElement.prototype.scrollTo = () => {};
+      HTMLElement.prototype.scrollIntoView = () => {};
+      const bot = { id: '00000000-0000-4000-8000-000000000910', name: 'Synthetic helper', avatar: '', status: 'idle' };
+      const path = '/bot/' + bot.id;
+      const prefs = [];
+      const reads = [];
+      globalThis.fetch = async (url, {signal}) => {
+        if (url === '/api/preferences') return new Promise(resolve => prefs.push({ resolve, signal }));
+        if (url === '/api/bots/' + bot.id + '/messages')
+          return new Promise(resolve => reads.push({ resolve, signal }));
+        if (url === '/api/schedules' || url === '/api/apps') return Response.json([]);
+        if (url === '/api/trust' || url === '/api/speech') return Response.json({});
+        throw new Error('Unexpected request: ' + url);
+      };
+      const { createElement, act } = await import('react');
+      const { createRoot } = await import('react-dom/client');
+      const { default: Workspace } = await import('./src/web/workspace.tsx');
+      await import('./src/web/pages/bot-chat.tsx');
+      const root = createRoot(document.getElementById('root'));
+      const settled = [];
+      const open = (route, threadId = 'thread', owner = 'owner') => act(async () => {
+        root.render(createElement(Workspace, {
+          path: route, session: { user: { id: owner }, capabilities: {} },
+          account: { botsIntroSeen: true }, appState: {
+            state: { threadId, bots: [bot], turns: [], messages: [], tasks: [], activity: [],
+              configuration: { llmReady: true } },
+            connected: true, streams: {}, refresh: async () => {},
+            persistBotStreams: (_, messages) => settled.push(messages[0]?.id),
+          },
+        }));
+      });
+      const complete = (read, id) => act(async () => read.resolve(Response.json({
+        messages: [{ id, text: 'Synthetic reply', role: 'assistant', attachments: [],
+          turnId: null, createdAt: '2026-11-19T12:00:00Z' }], hasMore: false,
+      })));
+      const focus = () => act(async () => window.dispatchEvent(new Event('focus')));
+      try {
+        await open(path);
+        assert.equal(prefs.length, 1);
+        await act(async () => prefs[0].resolve(Response.json({})));
+        await focus();
+        assert.equal(prefs.length, 2);
+        await focus();
+        assert.equal(prefs.length, 2);
+        assert.equal(prefs[1].signal.aborted, false);
+        await act(async () => prefs[1].resolve(Response.json({})));
+        await open('/');
+        await open(path);
+        assert.equal(reads.length, 2);
+        assert.equal(reads[0].signal.aborted, true);
+        await complete(reads[1], 'current');
+        await complete(reads[0], 'late');
+        assert.deepEqual(settled, ['current']);
+        await open('/');
+        await open(path);
+        assert.ok(document.querySelector('[data-message-id="current"]'));
+        assert.equal(document.querySelector('[data-message-id="late"]'), null);
+        await open(path, 'reset');
+        assert.equal(reads[2].signal.aborted, true);
+        assert.equal(document.querySelector('[data-message-id="current"]'), null);
+        await complete(reads.at(-1), 'reset-reply');
+        await complete(reads[2], 'pre-reset');
+        assert.deepEqual(settled, ['current', 'reset-reply']);
+        assert.ok(document.querySelector('[data-message-id="reset-reply"]'));
+        await open(path, 'reset', 'another-owner');
+        assert.equal(document.querySelector('[data-message-id="reset-reply"]'), null);
+      } finally {
+        await act(async () => root.unmount());
+        window.close();
+      }
+    `,
+    });
+    assert.equal(result.exitCode, 0, result.stdout + result.stderr);
+  });
+
   test('chat state reads make progress during refresh events and reject late replies after reset', async () => {
     const result = await runProcess(process.execPath, componentProcess, {
       timeoutMs: 60_000,

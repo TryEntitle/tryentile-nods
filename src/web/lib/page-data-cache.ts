@@ -26,6 +26,12 @@ function createPageDataCache(
   refreshIntervalMs = 2000,
 ) {
   const entries = new Map<string, Entry>();
+  let activePaths = 0;
+  function refreshActive() {
+    for (const [path, value] of entries) {
+      if (value.listeners.size) void refresh(path);
+    }
+  }
   function entry(path: string) {
     let value = entries.get(path);
     if (!value) {
@@ -114,11 +120,15 @@ function createPageDataCache(
       expirePrefetch(value);
       const prefetched = !value.visited && !value.snapshot.error && value.fetchedAt !== undefined;
       value.visited = true;
-      if (!value.listeners.size && !prefetched) void refresh(path);
+      if (!value.listeners.size) {
+        if (++activePaths === 1) window.addEventListener('focus', refreshActive);
+        if (!prefetched) void refresh(path);
+      }
       value.listeners.add(listener);
       return () => {
-        value.listeners.delete(listener);
+        if (!value.listeners.delete(listener)) return;
         if (!value.listeners.size) {
+          if (--activePaths === 0) window.removeEventListener('focus', refreshActive);
           clearTimeout(value.timer);
           value.timer = undefined;
         }
