@@ -19,7 +19,6 @@ export function ActionMenuPopup({
   return (
     <Menu.Portal>
       <Menu.Positioner
-        className="action-menu-positioner"
         align={align}
         side={side}
         sideOffset={sideOffset}

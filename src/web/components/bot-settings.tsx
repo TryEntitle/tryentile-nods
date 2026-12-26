@@ -324,12 +324,7 @@ function AvatarField({
           </span>
         </Popover.Trigger>
         <Popover.Portal>
-          <Popover.Positioner
-            className="avatar-positioner"
-            align="start"
-            sideOffset={6}
-            collisionPadding={8}
-          >
+          <Popover.Positioner align="start" sideOffset={6} collisionPadding={8}>
             <Popover.Popup
               className="avatar-menu"
               aria-label="Change avatar"

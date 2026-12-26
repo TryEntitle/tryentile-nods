@@ -1435,7 +1435,6 @@ export const MessageBubble = memo(function MessageBubble({
                       </TooltipTrigger>
                       <Popover.Portal>
                         <Popover.Positioner
-                          className="chat-emoji-positioner"
                           anchor={panel?.kind === 'reactions' ? panel.anchor : undefined}
                           align={panel?.kind === 'reactions' && panel.fromMenu ? 'start' : 'end'}
                           sideOffset={4}
@@ -1568,7 +1567,7 @@ export const MessageBubble = memo(function MessageBubble({
               type="button"
               variant="outline"
               className="selection-reply"
-              style={{ position: 'fixed', ...quotePoint, zIndex: 60 }}
+              style={{ position: 'fixed', ...quotePoint }}
               onMouseDown={(event) => event.preventDefault()}
               onClick={() => reply('button')}
             >

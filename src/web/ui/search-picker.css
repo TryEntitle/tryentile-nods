@@ -24,9 +24,6 @@
   font-size: var(--font-size-caption);
   font-variant-numeric: tabular-nums;
 }
-.search-picker-positioner {
-  z-index: 55;
-}
 .search-picker-panel {
   display: flex;
   flex-direction: column;

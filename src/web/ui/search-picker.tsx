@@ -82,12 +82,7 @@ export function SearchPicker(props: SearchPickerProps) {
         </Combobox.Trigger>
       </Tooltip>
       <Combobox.Portal>
-        <Combobox.Positioner
-          className="search-picker-positioner"
-          align="end"
-          sideOffset={7}
-          collisionPadding={12}
-        >
+        <Combobox.Positioner align="end" sideOffset={7} collisionPadding={12}>
           <Combobox.Popup className="search-picker-panel menu" aria-label={search}>
             <Combobox.Input
               render={<SearchField onClear={() => setQuery('')} />}

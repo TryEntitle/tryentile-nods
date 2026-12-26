@@ -347,9 +347,6 @@ button.message-work:is(:hover, :focus-visible) {
 .delegated-speaker:hover {
   text-decoration: underline;
 }
-.chat-emoji-positioner {
-  z-index: 100;
-}
 .chat-emoji-popover {
   display: flex;
   width: min(328px, calc(100vw - 16px));

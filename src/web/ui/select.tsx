@@ -56,7 +56,6 @@ export default function Select<Value extends string>({
       </Tooltip>
       <SelectPrimitive.Portal>
         <SelectPrimitive.Positioner
-          className="action-menu-positioner"
           alignItemWithTrigger={false}
           align="start"
           sideOffset={6}

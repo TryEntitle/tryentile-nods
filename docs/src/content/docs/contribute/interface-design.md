@@ -227,6 +227,8 @@ Short confirmations that leave on their own, such as a saved schedule or sent fe
 
 Confirm a delete, disconnect, reset or discard with `AlertDialog` and `DialogContent` from `ui/dialog.tsx`. A click outside doesn't dismiss it, so the person answers with a button or Escape.
 
+Don't set a `z-index` on a dialog, menu, picker, popover or tooltip. `#root` is isolated, so a `z-index` inside the page never competes with a popup, and Base UI places each popup after the one it opened from, so the newest is on top. Toasts are the exception: their portal stays mounted, so they use `z-index: 1` to stay above dialogs that open later.
+
 Use `Select` from `ui/select.tsx` for a short list where one option is picked, and place it in a `Field` so its label and hint reach the trigger. Keep searchable selection in `SearchPicker`. Form popovers, editor tools, emoji pickers and native system menus retain their own interaction rules.
 
 <details>

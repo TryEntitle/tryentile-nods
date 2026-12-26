@@ -364,11 +364,9 @@
   inset: 0;
   background: var(--scrim);
   backdrop-filter: blur(3px);
-  z-index: 50;
 }
 .browser-handoff-expanded {
   position: fixed;
-  z-index: 51;
   top: calc(50% + var(--desktop-titlebar-height, 0px) / 2);
   left: 50%;
   transform: translate(-50%, -50%);

@@ -98,11 +98,7 @@ export function TimePicker({
           </Combobox.Trigger>
         </Combobox.InputGroup>
         <Combobox.Portal>
-          <Combobox.Positioner
-            className="action-menu-positioner"
-            sideOffset={6}
-            collisionPadding={12}
-          >
+          <Combobox.Positioner sideOffset={6} collisionPadding={12}>
             <Combobox.Popup className="menu action-menu-surface time-picker-popup">
               <Combobox.List>
                 {(time: string) => (

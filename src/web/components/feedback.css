@@ -151,7 +151,7 @@
 }
 .feedback-toast {
   position: fixed;
-  z-index: 60;
+  z-index: 1;
   right: 24px;
   bottom: 24px;
   display: flex;

@@ -67,13 +67,7 @@ export function MessageLinkTooltip({ preview }: { preview: LinkPreview }) {
       {({ payload }) =>
         payload && (
           <PreviewCard.Portal>
-            <PreviewCard.Positioner
-              className="message-link-positioner"
-              side="top"
-              align="start"
-              sideOffset={6}
-              collisionPadding={8}
-            >
+            <PreviewCard.Positioner side="top" align="start" sideOffset={6} collisionPadding={8}>
               <PreviewCard.Popup
                 ref={card}
                 id={preview.id}

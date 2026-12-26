@@ -23,6 +23,9 @@
 * {
   box-sizing: border-box;
 }
+#root {
+  isolation: isolate;
+}
 body {
   margin: 0;
   min-width: 320px;

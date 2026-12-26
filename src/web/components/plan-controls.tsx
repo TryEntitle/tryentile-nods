@@ -101,9 +101,11 @@ export function PlanToast() {
   useEffect(() => () => showToast(null), []);
   return (
     <Toast.Provider toastManager={planToasts}>
-      <Toast.Viewport className="plan-toast">
-        <PlanToasts />
-      </Toast.Viewport>
+      <Toast.Portal>
+        <Toast.Viewport className="plan-toast">
+          <PlanToasts />
+        </Toast.Viewport>
+      </Toast.Portal>
     </Toast.Provider>
   );
 }

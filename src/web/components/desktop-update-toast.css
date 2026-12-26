@@ -79,9 +79,6 @@ body:has(.composer) .desktop-toasts {
   gap: 8px;
   margin-top: 12px;
 }
-.desktop-update-card-positioner {
-  z-index: 400;
-}
 .desktop-update-card {
   width: min(320px, calc(100vw - 24px));
   padding: 14px 16px;

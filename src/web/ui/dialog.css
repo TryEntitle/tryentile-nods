@@ -12,13 +12,11 @@ body:has(> .dialog-portal > .dialog-content[data-open]) {
   position: fixed;
   inset: 0;
   background: var(--scrim);
-  z-index: 50;
   backdrop-filter: blur(3px);
 }
 .dialog-content {
   --dialog-viewport-height: calc(100dvh - var(--desktop-titlebar-height, 0px));
   position: fixed;
-  z-index: 51;
   top: calc(50% + var(--desktop-titlebar-height, 0px) / 2);
   left: 50%;
   transform: translate(-50%, -50%);

@@ -63,9 +63,6 @@
 .avatar-button:focus-visible {
   outline-offset: 6px;
 }
-.avatar-positioner {
-  z-index: 90;
-}
 .avatar-menu {
   display: flex;
   flex-direction: column;

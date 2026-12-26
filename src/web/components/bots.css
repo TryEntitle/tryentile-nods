@@ -484,7 +484,7 @@
   position: fixed;
   bottom: calc(24px + env(safe-area-inset-bottom, 0px));
   left: 50%;
-  z-index: 400;
+  z-index: 1;
   max-width: calc(100vw - 32px);
   padding: 10px 16px;
   border-radius: 12px;

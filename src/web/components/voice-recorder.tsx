@@ -116,7 +116,6 @@ export function MicrophonePicker({
       <Popover.Root open={setupOpen} onOpenChange={onSetupOpenChange}>
         <Popover.Portal>
           <Popover.Positioner
-            className="microphone-setup-positioner"
             anchor={anchor}
             align="end"
             side="top"
