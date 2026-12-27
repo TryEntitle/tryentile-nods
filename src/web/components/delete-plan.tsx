@@ -139,8 +139,10 @@ export function DeletePlan({ id, title }: { id: string; title: string }) {
         initialFocus={() => document.querySelector<HTMLButtonElement>('[data-keep-plan]')}
       >
         <DialogTitle>Delete schedule?</DialogTitle>
-        <DialogDescription>{title}</DialogDescription>
-        <p>Future runs will stop. Past activity stays in Usage.</p>
+        <DialogDescription>
+          {title}
+          <span>Future runs will stop. Past activity stays in Usage.</span>
+        </DialogDescription>
         {error && <Notice kind={uncertain ? 'info' : 'error'}>{error}</Notice>}
         <DialogActions>
           <Button variant="ghost" data-keep-plan disabled={busy} onClick={close}>

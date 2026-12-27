@@ -44,11 +44,11 @@ export function ResetChat({ onReset }: { onReset(): Promise<unknown> }) {
         <DialogTitle>Reset chat?</DialogTitle>
         <DialogDescription>
           Starts an empty chat and forgets every memory note and learned skill.
+          <span>
+            Running work stops. Past tasks, files, connected accounts, schedules and settings stay.
+            Dev mode only.
+          </span>
         </DialogDescription>
-        <p>
-          Running work stops. Past tasks, files, connected accounts, schedules and settings stay.
-          Dev mode only.
-        </p>
         {error && <Notice kind="error">{error}</Notice>}
         <DialogActions>
           <Button variant="ghost" disabled={busy} onClick={() => setOpen(false)}>

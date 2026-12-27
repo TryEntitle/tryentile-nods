@@ -54,6 +54,10 @@ body:has(> .dialog-portal > .dialog-content[data-open]) {
 .dialog-content:not(.dialog-bare) > h2 + p {
   margin-top: 8px;
 }
+.dialog-content > p > span {
+  display: block;
+  margin-top: 8px;
+}
 .dialog-content:not(.dialog-bare) > :is(.sr-only + *, .dialog-close) {
   margin-top: 0;
 }
