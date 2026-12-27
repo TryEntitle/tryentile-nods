@@ -112,7 +112,7 @@ interface ComposerProps {
   onAttachmentHandled?(id: string): void;
 }
 
-const stopGuardMs = 1000;
+const doubleClickGuardMs = 1000;
 
 export const Composer = forwardRef<ComposerHandle, ComposerProps>(function Composer(
   {
@@ -191,7 +191,7 @@ export const Composer = forwardRef<ComposerHandle, ComposerProps>(function Compo
   const [error, setError] = useState('');
   const fileInput = useRef<HTMLInputElement>(null);
   const sendButton = useRef<HTMLButtonElement>(null);
-  const stopShownAt = useRef(0);
+  const sendClickedAt = useRef(-Infinity);
   const form = useRef<HTMLFormElement>(null);
   const mounted = useRef(true);
   const attachmentValues = useRef<DraftAttachment[]>([]);
@@ -905,9 +905,6 @@ export const Composer = forwardRef<ComposerHandle, ComposerProps>(function Compo
   const hasRecording = recorder.phase !== 'idle';
   const lengthError = text.length > messageTextLimit ? messageTooLongError : '';
   const showStop = Boolean(onStop && !text.trim() && !attachments.length && !hasRecording);
-  useLayoutEffect(() => {
-    if (showStop) stopShownAt.current = performance.now();
-  }, [showStop]);
   function releaseRecording() {
     const press = recordingPress.current;
     recordingPress.current = null;
@@ -1392,7 +1389,7 @@ export const Composer = forwardRef<ComposerHandle, ComposerProps>(function Compo
                 title="Stop all work"
                 disabled={stopping}
                 onClick={() => {
-                  if (performance.now() - stopShownAt.current >= stopGuardMs) onStop?.();
+                  if (performance.now() - sendClickedAt.current >= doubleClickGuardMs) onStop?.();
                 }}
               >
                 <StopFillIcon />
@@ -1408,6 +1405,9 @@ export const Composer = forwardRef<ComposerHandle, ComposerProps>(function Compo
                 title={sendDisabled ? undefined : sendLabel}
                 aria-label={sendLabel}
                 disabled={sendDisabled}
+                onClick={() => {
+                  sendClickedAt.current = performance.now();
+                }}
               >
                 {sendingAudio ? <CircleNotchIcon className="spin" /> : <ArrowUpIcon />}
               </Button>

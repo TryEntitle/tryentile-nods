@@ -8671,6 +8671,11 @@ describe('interface components', { concurrency: interfaceLanes }, () => {
         await act(async () => new Promise((resolve) => setTimeout(resolve, 600)));
         await click('Stop all work');
         assert.equal(workStops, 1);
+        await act(async () => replaceText('Synthetic follow-up'));
+        assert.equal(document.querySelector('[aria-label="Stop all work"]'), null);
+        await act(async () => replaceText(''));
+        await click('Stop all work');
+        assert.equal(workStops, 2);
         await act(async () => replaceText('Keep this synthetic draft'));
         assert.equal(document.querySelector('[aria-label="Stop all work"]'), null);
         assert.equal(document.querySelector('[aria-label="Send message"]').disabled, false);
