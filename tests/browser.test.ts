@@ -10803,6 +10803,49 @@ describe('interface components', { concurrency: interfaceLanes }, () => {
     assert.equal(result.exitCode, 0, result.stdout + result.stderr);
   });
 
+  test('a stalled page read releases the queued refresh and cannot replace its result', async () => {
+    const result = await runProcess(process.execPath, componentProcess, {
+      timeoutMs: 60_000,
+      input: String.raw`
+      import assert from 'node:assert/strict';
+      import { mock } from 'node:test';
+      import { setImmediate } from 'node:timers/promises';
+      import { pageDataCache } from './src/web/lib/page-data-cache.ts';
+      globalThis.window = new EventTarget();
+      mock.timers.enable({ apis: ['Date', 'setTimeout'], now: Date.now() });
+      const reads = [];
+      globalThis.fetch = (_, { signal }) => new Promise(resolve => reads.push({ signal, resolve }));
+      const path = '/api/memory';
+      const snapshot = () => pageDataCache.getSnapshot(path);
+      const unsubscribe = pageDataCache.subscribe(path, () => {});
+      await setImmediate();
+      window.dispatchEvent(new Event('focus'));
+      pageDataCache.revalidateActive(path);
+      await setImmediate();
+      assert.equal(reads.length, 1);
+      mock.timers.tick(15_000);
+      await setImmediate();
+      assert.equal(reads[0].signal.aborted, true);
+      assert.equal(reads[0].signal.reason.name, 'TimeoutError');
+      assert.ok(snapshot().error);
+      assert.equal(snapshot().loading, false);
+      assert.equal(snapshot().refreshing, false);
+      mock.timers.tick(1);
+      await setImmediate();
+      assert.equal(reads.length, 2);
+      reads[1].resolve(Response.json({ notes: [] }));
+      await setImmediate();
+      reads[0].resolve(Response.json({ notes: [{ text: 'Stale synthetic note' }] }));
+      await setImmediate();
+      assert.deepEqual(snapshot().data, { notes: [] });
+      assert.equal(snapshot().error, '');
+      unsubscribe();
+      mock.timers.reset();
+    `,
+    });
+    assert.equal(result.exitCode, 0, result.stdout + result.stderr);
+  });
+
   test('workspace shares reads on focus and rejects stale bot history across switches and resets', async () => {
     const result = await runProcess(process.execPath, componentProcess, {
       timeoutMs: 60_000,

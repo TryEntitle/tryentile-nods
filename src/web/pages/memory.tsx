@@ -2270,23 +2270,19 @@ export function Memory({
   return (
     <BackLabel.Provider value={skillsSection ? 'Skills' : listTitle}>
       <div className="memory-panel" ref={panelRef} data-analytics-private>
-        {!skillsSection ? (
-          view ? (
-            notesScreen
-          ) : (
-            <>
-              <h2 id={headingId} tabIndex={-1} className="settings-page-title">
-                Memory
-              </h2>
-              {loadError && <Notice>Could not load your memory. {loadError}</Notice>}
-              {loading && <Loading label="Loading memory…" />}
-            </>
-          )
-        ) : !view ? (
-          <>
-            {loadError && <Notice>Could not load your skills. {loadError}</Notice>}
-            {loading && <Loading label="Loading skills…" />}
-          </>
+        {!view && !skillsSection && (
+          <h2 id={headingId} tabIndex={-1} className="settings-page-title">
+            Memory
+          </h2>
+        )}
+        {loadError && (
+          <Notice>
+            Could not load your {skillsSection ? 'skills' : 'memory'}. {loadError}
+          </Notice>
+        )}
+        {loading && <Loading label={skillsSection ? 'Loading skills…' : 'Loading memory…'} />}
+        {!view ? null : !skillsSection ? (
+          notesScreen
         ) : pageMode ? (
           detail
         ) : (
