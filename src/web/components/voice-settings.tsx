@@ -22,7 +22,6 @@ import {
 import { Button } from '../ui/button';
 import { AlertDialog, Dialog, DialogContent, DialogTitle } from '../ui/dialog';
 import { Notice } from '../ui/notice';
-import { SegmentedControl } from '../ui/segmented-control';
 import './voice-settings.css';
 
 interface SpeechSettings {
@@ -351,7 +350,6 @@ export function VoiceSettings({ onBusyChange }: { onBusyChange(busy: boolean): v
             <Button
               type="button"
               variant="outline"
-              className="voice-access-button"
               disabled={!recorder.supported || recorder.discovering}
               onClick={() =>
                 permission === 'denied'
@@ -450,7 +448,7 @@ export function VoiceSettings({ onBusyChange }: { onBusyChange(busy: boolean): v
             labelId={`${id}-replies`}
             description="When Nod reads its replies aloud."
           >
-            <SegmentedControl
+            <Select
               aria-labelledby={`${id}-replies`}
               value={pendingReply ?? data.speechReply}
               options={replyOptions}

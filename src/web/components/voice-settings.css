@@ -18,9 +18,6 @@
     justify-content: flex-start;
   }
 }
-.voice-access-button {
-  min-width: 142px;
-}
 .voice-settings .voice-picker-trigger {
   display: flex;
   align-items: center;

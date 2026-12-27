@@ -2142,7 +2142,7 @@ export function Memory({
               }
             >
               <Button
-                variant="secondary"
+                variant="outline"
                 disabled={locked}
                 onClick={() => {
                   setBrowsing(true);
@@ -2161,7 +2161,7 @@ export function Memory({
             >
               <Button
                 ref={importButton}
-                variant="secondary"
+                variant="outline"
                 disabled={locked}
                 onClick={() => setImporting(true)}
               >
@@ -2172,7 +2172,7 @@ export function Memory({
               label="Export memory"
               description="Download everything Nod remembers as a text file."
             >
-              <Button variant="secondary" disabled={locked || exporting} onClick={exportMemory}>
+              <Button variant="outline" disabled={locked || exporting} onClick={exportMemory}>
                 Download
               </Button>
             </SettingRow>

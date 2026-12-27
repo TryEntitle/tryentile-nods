@@ -115,7 +115,7 @@ Each run is one line with its time, status, the start of its result and its cost
 
 ## Work Nod starts on its own
 
-Nod watches Gmail and Google Calendar on its own, prepares useful work privately and messages you only when it's worth it. See [Nudges](/use/nudges/). Turn on **Proactive work** in **Settings → Notifications**. New profiles start with it off. It needs a model with a known price. See [Proactive work limit](/use/spending/#proactive-work-limit). At any time, you can say what's worth interrupting you for, such as "tell me when a client emails", and Nod uses it to choose what to flag.
+Nod watches Gmail and Google Calendar on its own, prepares useful work privately and messages you only when it's worth it. See [Nudges](/use/nudges/). Turn on **Proactive work** in **Settings → General**. New profiles start with it off. It needs a model with a known price. See [Proactive work limit](/use/spending/#proactive-work-limit). At any time, you can say what's worth interrupting you for, such as "tell me when a client emails", and Nod uses it to choose what to flag.
 
 How Nod checks:
 

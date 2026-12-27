@@ -318,6 +318,7 @@ function AuthenticatedApp({
   const account: AccountControls = {
     user: session.user!,
     analyticsId: session.analyticsId,
+    appVersion: session.analytics?.appVersion,
     theme: session.settings!.theme,
     usageData: session.settings!.usageData,
     traces: session.capabilities.traces ? session.settings!.traces : undefined,

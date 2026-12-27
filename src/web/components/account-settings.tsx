@@ -54,9 +54,9 @@ const Vault = lazy(() => import('../pages/vault').then((m) => ({ default: m.Vaul
 
 const toolOutputRetentionChoices: readonly SelectOption<`${ToolOutputRetentionDays}`>[] = [
   { value: '0', label: 'Never' },
-  { value: '7', label: '7 days' },
-  { value: '30', label: '30 days' },
-  { value: '90', label: '90 days' },
+  { value: '7', label: 'After 7 days' },
+  { value: '30', label: 'After 30 days' },
+  { value: '90', label: 'After 90 days' },
 ];
 
 export function AccountSettings({
@@ -295,16 +295,15 @@ export function AccountSettings({
                   <h2 id={`${id}-general`} tabIndex={-1}>
                     General
                   </h2>
-                  <GeneralPreferences account={account} native={native} desktop={desktop} />
-                  {onReplayOnboarding && (
-                    <section className="account-region">
-                      <SettingRow label="Onboarding">
-                        <Button variant="secondary" onClick={() => requestExit(onReplayOnboarding)}>
-                          Replay onboarding
-                        </Button>
-                      </SettingRow>
-                    </section>
-                  )}
+                  <GeneralPreferences
+                    account={account}
+                    native={native}
+                    desktop={desktop}
+                    versionLabel={remoteDesktop ? 'Server version' : 'Version'}
+                    onReplayOnboarding={
+                      onReplayOnboarding && (() => requestExit(onReplayOnboarding))
+                    }
+                  />
                 </section>
                 <section
                   className="settings-category"
@@ -451,7 +450,7 @@ export function AccountSettings({
                   <section className="account-region">
                     <SettingRow
                       label="Share usage data"
-                      description="Share how you use Nod, including your onboarding answers and your email if you gave it, without your messages or screen recordings."
+                      description="Help improve Nod by sharing how you use the app, your onboarding answers, and your email if you gave it. Chat messages and screen recordings are excluded."
                     >
                       <Switch
                         checked={account.usageData}
@@ -489,72 +488,62 @@ export function AccountSettings({
                   {account.analyticsId && (
                     <section className="account-region">
                       <SettingRow
-                        className="settings-analytics-id-row"
                         label={remoteDesktop ? 'Server Analytics ID' : 'Analytics ID'}
                         description={
                           <>
-                            Include this ID when you write to{' '}
-                            {desktop ? (
-                              <code>privacy@n8n.io</code>
-                            ) : (
-                              <a href="mailto:privacy@n8n.io">privacy@n8n.io</a>
-                            )}{' '}
-                            (and your email, if used) to delete your usage data or conversation
+                            Use this ID to request deletion of your usage data or conversation
                             traces.{' '}
                             {remoteDesktop
                               ? 'Also include your Desktop Analytics ID (from Nod → Copy Desktop Analytics ID in the menu bar) to remove desktop app events.'
-                              : 'Removing local data erases this ID, so copy it first.'}
+                              : 'Copy your ID before clearing local data. Clearing it also removes your ID.'}{' '}
+                            <a href="mailto:privacy@n8n.io">Request deletion</a>
                           </>
                         }
                       >
-                        <div className="settings-analytics-id">
-                          <code>{account.analyticsId}</code>
-                          <Button
-                            variant="outline"
-                            onClick={() => {
-                              setPrivacyError('');
-                              const copy = navigator.clipboard?.writeText(account.analyticsId!);
-                              if (!copy) {
-                                setPrivacyError(
-                                  'Copy is not available here. Select the ID to copy it.',
-                                );
-                                return;
-                              }
-                              void copy.then(
-                                () => {
-                                  if (active.current) setAnalyticsIdCopied(true);
-                                },
-                                () => {
-                                  if (active.current)
-                                    setPrivacyError(
-                                      'Could not copy Analytics ID. Select the ID to copy it.',
-                                    );
-                                },
-                              );
-                            }}
-                          >
-                            {analyticsIdCopied ? (
-                              <CheckIcon size="sm" aria-hidden="true" />
-                            ) : (
-                              <CopyIcon size="sm" aria-hidden="true" />
-                            )}
-                            {analyticsIdCopied ? 'Copied' : 'Copy'}
-                          </Button>
-                        </div>
+                        <Button
+                          variant="outline"
+                          onClick={() => {
+                            setPrivacyError('');
+                            const id = account.analyticsId!;
+                            const copy = navigator.clipboard?.writeText(id);
+                            if (!copy) {
+                              setPrivacyError(`Copy is not available here. Your ID is ${id}`);
+                              return;
+                            }
+                            void copy.then(
+                              () => {
+                                if (active.current) setAnalyticsIdCopied(true);
+                              },
+                              (cause) => {
+                                if (active.current)
+                                  setPrivacyError(
+                                    `Could not copy your ID: ${errorMessage(cause)} Your ID is ${id}`,
+                                  );
+                              },
+                            );
+                          }}
+                        >
+                          {analyticsIdCopied ? (
+                            <CheckIcon size="sm" aria-hidden="true" />
+                          ) : (
+                            <CopyIcon size="sm" aria-hidden="true" />
+                          )}
+                          {analyticsIdCopied ? 'Copied' : 'Copy ID'}
+                        </Button>
                       </SettingRow>
                     </section>
                   )}
                   <LocalFilesSettings />
                   <section className="account-region">
                     <SettingRow
-                      label="Saved tool outputs"
-                      description="Permanently delete saved workspace tool outputs older than this, including existing ones right away. Conversations and memory are unaffected."
+                      label="Automatically delete tool outputs"
+                      description="Choose how long to keep saved tool outputs. This won't affect your conversations or memory."
                     >
                       <Select
                         options={toolOutputRetentionChoices}
                         value={`${account.toolOutputRetentionDays ?? 0}`}
                         disabled={account.saving}
-                        aria-label="Saved tool outputs"
+                        aria-label="Automatically delete tool outputs"
                         onValueChange={(value) => {
                           setPrivacyError('');
                           void account

@@ -1,6 +1,6 @@
 .dialog-content.settings-dialog {
   display: grid;
-  grid-template-columns: 232px minmax(0, 1fr);
+  grid-template-columns: 200px minmax(0, 1fr);
   width: min(950px, calc(100vw - 48px));
   height: min(820px, calc(var(--dialog-viewport-height) - 48px));
   max-height: none;
@@ -138,35 +138,6 @@
 }
 .settings-data-sharing {
   font-size: var(--font-size-body);
-}
-.settings-analytics-id-row {
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 12px;
-}
-.settings-analytics-id-row .setting-row-control {
-  max-width: 100%;
-  justify-content: flex-start;
-}
-.settings-analytics-id {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  max-width: 100%;
-  min-width: 0;
-}
-.settings-analytics-id code {
-  padding: 6px 10px;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  background: var(--color-bg-subtle);
-  color: var(--color-text-secondary);
-  font-family: var(--font-mono);
-  font-size: var(--font-size-caption);
-  line-height: 1.4;
-  user-select: all;
-  overflow-x: auto;
-  white-space: nowrap;
 }
 .account-settings-body .notice {
   margin-top: 12px;
