@@ -421,7 +421,7 @@
   position: relative;
   width: min(320px, calc(100vw - 24px));
   max-height: min(560px, var(--available-height));
-  padding: 8px 8px 0;
+  padding: 0;
   outline: none;
   -webkit-app-region: no-drag;
 }
@@ -430,10 +430,15 @@
   height: auto;
   min-height: 0;
   max-height: var(--model-results-height);
-  margin-top: 8px;
-  padding: 4px 0 8px;
+  margin-top: 0;
+  padding: 4px 8px 8px;
   border-bottom: 0;
+  scrollbar-gutter: auto;
   scroll-padding-block: 4px;
+}
+.model-picker-popup > .search-field {
+  flex: none;
+  padding: 6px;
 }
 .model-picker-popup .model-option {
   min-height: 34px;
