@@ -352,14 +352,10 @@
   align-items: center;
   border-radius: var(--radius-full);
   padding: 1px 7px;
-  background: var(--accent-soft);
-  color: var(--accent);
+  background: var(--fill-hover);
+  color: var(--color-text-secondary);
   font-size: var(--font-size-caption);
-  font-weight: 550;
   line-height: 1.5;
-}
-.model-option[aria-selected='true'] .model-option-recommended {
-  background: var(--surface-overlay);
 }
 .model-option-detail {
   display: block;
