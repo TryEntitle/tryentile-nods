@@ -1674,7 +1674,9 @@ export function ModelPicker({
     >
       <Autocomplete.Input
         ref={searchInput}
-        render={<SearchField onClear={() => setSearch('')} />}
+        render={
+          <SearchField variant={narrow ? undefined : 'ghost'} onClear={() => setSearch('')} />
+        }
         placeholder="Search models or accounts"
         aria-label="Search models or accounts"
         onKeyDown={(event) => {

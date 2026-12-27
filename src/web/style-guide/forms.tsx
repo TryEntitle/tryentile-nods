@@ -77,6 +77,9 @@ export function InputPage() {
           <Cell label="Invalid">
             <Input aria-label="Invalid input" aria-invalid="true" defaultValue="not-an-email" />
           </Cell>
+          <Cell label="Ghost">
+            <Input aria-label="Ghost input" variant="ghost" placeholder="Search models" />
+          </Cell>
           <Cell label="Read only">
             <Input aria-label="Read only input" readOnly defaultValue="owner@example.com" />
           </Cell>

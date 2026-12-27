@@ -148,6 +148,7 @@ Buttons, fields, selects and tabs share three sizes, set in `src/web/theme.css`.
 - `Select` looks like a field and takes a `size`. Use `plain` for one that reads as text, such as the file picker in a drawer's header. A plain one follows the text around it, not the scale.
 - A new control takes its height from `--size-control`, its side padding from `--size-control-padding` and its text size from `--font-size-control`. Don't set a control's height in a page's CSS.
 - A button inside a field is `sm`.
+- `Input` and `SearchField` take `variant="ghost"` for a field with no border or background, such as the search at the top of a menu or popover.
 - A segmented control's whole track takes `--size-control`, so it lines up with a button or field beside it. Its segments fit inside.
 - Don't add a size for one screen. If several screens need one, add it to the scale.
 

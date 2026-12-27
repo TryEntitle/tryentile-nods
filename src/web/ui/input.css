@@ -15,7 +15,13 @@
 .input::placeholder {
   color: var(--color-text-placeholder);
 }
-.input:hover:not(:disabled, :focus-visible, [data-popup-open], [aria-invalid='true']) {
+.input:hover:not(
+    :disabled,
+    :focus-visible,
+    [data-popup-open],
+    [aria-invalid='true'],
+    [data-variant='ghost']
+  ) {
   border-color: var(--border-strong);
 }
 .input:disabled {
@@ -28,6 +34,10 @@ textarea.input {
 .input:focus-visible {
   border-color: var(--border-active);
   outline: none;
+}
+.input[data-variant='ghost'] {
+  border-color: transparent;
+  background: transparent;
 }
 .input[aria-invalid='true'] {
   border-color: var(--error);
