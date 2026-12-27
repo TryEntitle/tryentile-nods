@@ -1376,6 +1376,8 @@ type ModelInfo = {
 };
 
 const narrowPicker = '(max-width: 720px), (hover: none)';
+const pickerWidth = 320;
+const detailsRoom = 252;
 
 function useNarrowPicker() {
   const [narrow, setNarrow] = useState(() => window.matchMedia(narrowPicker).matches);
@@ -1431,7 +1433,9 @@ export function ModelPicker({
   value?: string;
 }) {
   const models = useModels();
-  const narrow = useNarrowPicker();
+  const narrowScreen = useNarrowPicker();
+  const [cramped, setCramped] = useState(false);
+  const narrow = narrowScreen || cramped;
   const [saving, setSaving] = useState(false);
   const [targetError, setTargetError] = useState('');
   const busy = models.busy || saving;
@@ -1520,11 +1524,6 @@ export function ModelPicker({
       model: source?.models.find((item) => item.id === choice?.modelId),
     };
   };
-  const priceNote = pricedUsage
-    ? 'Last 30 days of this work'
-    : target
-      ? 'USD per million tokens'
-      : 'Router price in USD; rates can vary';
   const info = new Map<string, ModelInfo>();
   for (const item of leading) {
     const { model: chosen } = describe(item.model);
@@ -1542,7 +1541,13 @@ export function ModelPicker({
         : target || item.ownerPricing || listsPrices(source.provider)
           ? tokenPrice(item.pricing)
           : null,
-      priceNote,
+      priceNote: pricedUsage
+        ? 'Last 30 days of this work'
+        : item.ownerPricing
+          ? 'Prices you set, in USD'
+          : listsPrices(source.provider)
+            ? 'Router price in USD; rates can vary'
+            : 'USD per million tokens',
       capabilities: modelCapabilities(item).map((capability) => capability.label),
       notes: modelNotes(source, item),
     });
@@ -1621,6 +1626,9 @@ export function ModelPicker({
   };
   const openPicker = () => {
     if (open) return changeOpen(false);
+    const anchor = trigger.current?.getBoundingClientRect();
+    const right = Math.min(window.innerWidth - 12, Math.max(anchor?.right ?? 0, pickerWidth + 12));
+    setCramped(right - pickerWidth < detailsRoom && window.innerWidth - right < detailsRoom);
     setTargetError('');
     setSearch('');
     setHighlighted(undefined);
