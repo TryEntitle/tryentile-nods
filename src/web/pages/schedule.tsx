@@ -675,7 +675,9 @@ function ScheduleRunDetail({
               <ModelFailureInline failure={failure} />
             </div>
           ) : (
-            <p className="schedule-run-error">{run.error}</p>
+            <p className={run.status === 'succeeded' ? 'saved-plan-note' : 'schedule-run-error'}>
+              {run.error}
+            </p>
           );
         })()}
       {run.observation && (
