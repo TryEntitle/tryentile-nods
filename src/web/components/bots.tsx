@@ -597,6 +597,9 @@ export function PanelProvider({
   const needs = work.open.filter(
     (task) => task.status === 'needs_you' || task.status === 'failed',
   ).length;
+  const running = work.open.filter(
+    (task) => task.status === 'queued' || task.status === 'working',
+  ).length;
   const [view, setView] = useState<WorkView | null>(null);
   if (view && !available) setView(null);
   useEffect(() => {
@@ -632,9 +635,7 @@ export function PanelProvider({
     };
   }, [available]);
   return (
-    <PanelContext.Provider
-      value={{ shown, toggle, needs, running: work.open.length - needs, open: work.open }}
-    >
+    <PanelContext.Provider value={{ shown, toggle, needs, running, open: work.open }}>
       {children}
       {(shown || leavingFrom === path) && (
         <BotPanel
