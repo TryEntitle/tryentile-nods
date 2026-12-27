@@ -307,7 +307,8 @@
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto minmax(0, 1fr);
     width: 100vw;
-    height: var(--dialog-viewport-height);
+    top: calc(50% + var(--desktop-titlebar-height, 0px) / 2);
+    height: calc(100dvh - var(--desktop-titlebar-height, 0px));
     border: 0;
     border-radius: 0;
   }

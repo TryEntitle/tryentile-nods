@@ -9,7 +9,7 @@
 .clay-dialog-form {
   display: grid;
   grid-template-rows: auto minmax(0, 1fr) auto;
-  height: min(720px, calc(100dvh - 48px));
+  height: min(720px, calc(var(--dialog-viewport-height) - 48px));
 }
 
 .clay-dialog-head {

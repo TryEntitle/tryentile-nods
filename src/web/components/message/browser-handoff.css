@@ -112,11 +112,11 @@
 }
 .browser-handoff-expanded {
   position: fixed;
-  top: calc(50% + var(--desktop-titlebar-height, 0px) / 2);
+  top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
   width: calc(100vw - 48px);
-  max-height: calc(100dvh - var(--desktop-titlebar-height, 0px) - 48px);
+  max-height: calc(100dvh - 2 * var(--desktop-titlebar-height, 0px) - 48px);
   display: flex;
   flex-direction: column;
   margin: 0;
@@ -157,7 +157,7 @@
 .browser-handoff-expanded .browser-handoff-screen img {
   width: 100%;
   height: auto;
-  max-height: calc(100dvh - var(--desktop-titlebar-height, 0px) - 160px);
+  max-height: calc(100dvh - 2 * var(--desktop-titlebar-height, 0px) - 160px);
   object-fit: contain;
 }
 .browser-handoff-expanded .browser-handoff-bar {
@@ -176,6 +176,6 @@
   }
   .browser-handoff-expanded {
     max-width: calc(100vw - 16px);
-    max-height: calc(100dvh - var(--desktop-titlebar-height, 0px) - 16px);
+    max-height: calc(100dvh - 2 * var(--desktop-titlebar-height, 0px) - 16px);
   }
 }
