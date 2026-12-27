@@ -491,12 +491,11 @@ export function AccountSettings({
                         label={remoteDesktop ? 'Server Analytics ID' : 'Analytics ID'}
                         description={
                           <>
-                            Use this ID to request deletion of your usage data or conversation
-                            traces.{' '}
+                            To request deletion of your usage data or conversation traces, email
+                            this ID to <a href="mailto:privacy@n8n.io">privacy@n8n.io</a>.{' '}
                             {remoteDesktop
                               ? 'Also include your Desktop Analytics ID (from Nod → Copy Desktop Analytics ID in the menu bar) to remove desktop app events.'
-                              : 'Copy your ID before clearing local data. Clearing it also removes your ID.'}{' '}
-                            <a href="mailto:privacy@n8n.io">Request deletion</a>
+                              : 'Copy your ID before clearing local data. Clearing it also removes your ID.'}
                           </>
                         }
                       >
