@@ -102,7 +102,7 @@ Note edits appear in the Settings save review. Save or discard them before selec
 
 When you bring back a note you corrected, Nod moves its replacement to **Archived**. You can bring that version back too. Each version keeps its own sources.
 
-If Nod can’t verify a single unchanged replacement, it leaves your notes alone. This can happen if you edited the replacement, one correction replaced several notes, or an older note has no record of which version replaced it. Review your current notes and edit the one you want to change.
+If Nod can’t verify a single unchanged replacement, it leaves your notes alone. This can happen if you edited the replacement or one correction replaced several notes. Older notes without a record of which version replaced them stay archived, even if the replacement has moved. You can still read the archived note and edit your current one.
 
 You can also tell Nod in chat, for example "forget my old address" or "stop remembering things".
 

@@ -477,7 +477,6 @@ export function createMemoryService(options: {
         item.reason === 'superseded' ? locate(tree, item.by ?? input.path) : undefined;
       if (
         item.reason === 'superseded' &&
-        (item.by || item.successor || successor) &&
         (!item.successor || successor?.revision !== item.successor)
       )
         fail(
@@ -485,9 +484,11 @@ export function createMemoryService(options: {
           409,
         );
       duplicate(tree, item.area, item.text, successor);
+      const moved = current && current !== successor;
       const entry: Entry = {
         area: item.area,
-        slug: current && current !== successor ? freeSlug(tree, item.area, item.slug) : item.slug,
+        slug: moved ? freeSlug(tree, item.area, item.slug) : item.slug,
+        ...(moved || item.originalPath ? { originalPath: item.originalPath ?? input.path } : {}),
         ...(item.revision ? { revision: item.revision } : {}),
         ...(item.bot ? { bot: item.bot } : {}),
         text: item.text,

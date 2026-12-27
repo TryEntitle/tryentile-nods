@@ -74,7 +74,11 @@ export function applyOps(
         continue;
       if (
         saved.revision &&
-        tree.archive.some((item) => item.successor === saved.revision && pathOf(item) === previous)
+        tree.archive.some(
+          (item) =>
+            item.successor === saved.revision &&
+            (pathOf(item) === previous || item.originalPath === previous),
+        )
       )
         continue;
       const single =

@@ -3096,17 +3096,13 @@ test('bringing back a chat correction swaps only the linked note and keeps both 
   const current = 'preferences/updates-2';
   const memory = await corrected();
   await memory.restate([{ area: 'preferences', slug: 'updates', text: 'Uses metric units.' }]);
-  await memory.edit(
-    (tree) =>
-      applyOps(
-        tree,
-        [add],
-        [{ id: ids[2], text: add.quote }],
-        '2026-01-02T00:00:00.000Z',
-        'stated',
-      ),
-    { chat: null },
-  );
+  const repeat = (id: string) =>
+    memory.edit(
+      (tree) =>
+        applyOps(tree, [add], [{ id, text: add.quote }], '2026-01-02T00:00:00.000Z', 'stated'),
+      { chat: null },
+    );
+  await repeat(ids[2]);
   const repeated = await memory.load();
   assert.equal(repeated.archive.length, 1);
   assert.equal(repeated.archive[0].by, current);
@@ -3145,6 +3141,16 @@ test('bringing back a chat correction swaps only the linked note and keeps both 
   assert.deepEqual(after.entries[2].sources, [ids[1], ids[2]]);
   assert.equal(after.entries[2].quote, add.quote);
   assert.equal(after.archive[0].text, original.text);
+  await repeat(ids[3]);
+  const replay = await memory.load();
+  assert.deepEqual(replay.archive, after.archive);
+  assert.deepEqual(replay.entries.slice(0, 2), after.entries.slice(0, 2));
+  assert.deepEqual(replay.entries[2].sources, [ids[1], ids[2], ids[3]]);
+  await memory.restore({ path: restored, archived: replay.archive[0].archived });
+  const again = await memory.load();
+  assert.deepEqual(again.entries[1], after.entries[1]);
+  assert.deepEqual(again.entries[2].sources, original.sources);
+  assert.deepEqual(again.archive[0].sources, replay.entries[2].sources);
 
   const refused = async (service: typeof memory) => {
     const snapshot = await service.load();
@@ -3177,6 +3183,46 @@ test('bringing back a chat correction swaps only the linked note and keeps both 
     delete tree.archive[0].successor;
   });
   await refused(legacy);
+});
+
+test('an unlinked correction cannot return alongside a newer preference after its path is vacated', async () => {
+  const store = memoryObjectStore();
+  const tree = treeOf(entry({ slug: 'updates', text: 'Prefers phone updates.' }));
+  tree.archive.push({
+    ...entry({ slug: 'updates', text: 'Prefers email updates.' }),
+    reason: 'superseded',
+    archived: when,
+  });
+  await store.write('memory/MEMORY.md', render(tree), { expectedVersion: null });
+  const memory = createMemoryService({ pool: {} as pg.Pool, ownerId: 'owner', store });
+  const previous = { path: 'about/updates', archived: when };
+  await assert.rejects(memory.restore(previous), { statusCode: 409 });
+  await memory.edit((fresh) => {
+    applyOps(
+      fresh,
+      [
+        {
+          op: 'add',
+          area: 'about',
+          slug: 'alerts',
+          text: 'Prefers SMS updates.',
+          replaces: [previous.path],
+          m: [1],
+          sensitive: false,
+        },
+      ],
+      [{ id: ids[1], text: 'Use SMS for updates.' }],
+      '2026-01-02T00:00:00.000Z',
+      'stated',
+    );
+  });
+  const before = await memory.load();
+  assert.deepEqual(
+    before.entries.map((note) => note.text),
+    ['Prefers SMS updates.'],
+  );
+  await assert.rejects(memory.restore(previous), { statusCode: 409 });
+  assert.deepEqual(await memory.load(), before);
 });
 
 test('manual archive preserves facts and evidence, restores the note and stays separate from forgetting', async () => {

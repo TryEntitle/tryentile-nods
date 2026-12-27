@@ -108,6 +108,7 @@ const entryFields = z.object({
   quote: lines(400).optional().catch(undefined),
   bot: z.uuid().optional(),
   revision: id.optional().catch(undefined),
+  originalPath: path.optional().catch(undefined),
 });
 const evidenced = (entry: z.infer<typeof entryFields>) =>
   entry.sources.length > 0 || !!entry.edited || entry.origin === 'email';
