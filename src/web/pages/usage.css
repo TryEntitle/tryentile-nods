@@ -129,23 +129,6 @@
 .usage-limit-actions > .button-ghost {
   margin-right: auto;
 }
-.usage-history-heading {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 28px;
-}
-.usage-history-heading > .button:first-child {
-  margin-left: -10px;
-}
-.usage-history-heading > .button:last-child {
-  margin-right: -12px;
-}
-.usage-history-heading > h2 {
-  margin: 0;
-  flex: 1;
-  min-width: 0;
-}
 .usage-load-more {
   display: flex;
   align-items: center;
