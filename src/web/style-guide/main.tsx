@@ -7,7 +7,7 @@ import '../styles.css';
 import '../ui/tabs.css';
 import '../theme.css';
 import '../components/connect-row.css';
-import '../ui/search-picker.css';
+import '../ui/select.css';
 import '../ui/action-menu.css';
 import '../ui/tooltip.css';
 import { StyleGuide } from './page';

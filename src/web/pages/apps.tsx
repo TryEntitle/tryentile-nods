@@ -8,7 +8,7 @@ import { AppConnectionDialog, type AppSignIn } from '../components/app-connectio
 import { AppDiscoveryDialog } from '../components/app-discovery-dialog';
 import { ManualMcpDialog } from '../components/manual-mcp-dialog';
 import { IntegrationCard } from '../components/integration-card';
-import { SearchPicker } from '../ui/search-picker';
+import Select from '../ui/select';
 import { Tabs, TabsList, TabsPanel } from '../ui/tabs';
 import { Tooltip } from '../ui/tooltip';
 import { PageHeader } from '../components/page-title';
@@ -702,14 +702,15 @@ export function Apps({
                   { value: 'connected', label: 'Connected', count: connectedCount },
                 ]}
               />
-              <SearchPicker
+              <Select
                 multiple
-                triggerLabel="Categories"
+                aria-label="Categories"
+                placeholder="Categories"
                 icon={<FilterIcon aria-hidden="true" />}
                 value={selectedCategories}
                 options={categories.map((value) => ({ value, label: categoryLabel(value) }))}
-                noun="categories"
-                onChange={(values) => {
+                filter="categories"
+                onValueChange={(values) => {
                   setSelectedCategories(values);
                   setVisibleCount(24);
                 }}

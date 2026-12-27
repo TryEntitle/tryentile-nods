@@ -168,9 +168,6 @@
   overflow-x: auto;
   white-space: nowrap;
 }
-.account-settings-body :is(.search-picker-trigger, .setting-row-control > .select-trigger) {
-  width: 260px;
-}
 .account-settings-body .notice {
   margin-top: 12px;
 }
@@ -370,9 +367,6 @@
   }
 }
 @container account-settings (max-width: 400px) {
-  .account-settings-body :is(.search-picker-trigger, .setting-row-control > .select-trigger) {
-    width: 100%;
-  }
   .account-settings-body .segmented-control {
     max-width: 100%;
   }

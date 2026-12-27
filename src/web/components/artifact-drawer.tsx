@@ -513,6 +513,7 @@ export default function ArtifactDrawer({
               {items.length > 1 ? (
                 <Suspense fallback={<span>{current.name}</span>}>
                   <Select
+                    filter="files"
                     plain
                     className="artifact-drawer-picker"
                     aria-label="Choose a file"

@@ -66,7 +66,6 @@ import {
   type KeySettings,
 } from '../hooks/use-models';
 import { usePageData } from '../hooks/use-page-data';
-import { SearchPicker } from '../ui/search-picker';
 import { SettingRow } from '../ui/setting-row';
 import { openWork } from '../lib/open-work';
 import { ChatBots } from '../lib/bots';
@@ -295,6 +294,7 @@ export function CloudKeyFields({
     return (
       <Field label="API region" hint="Match the region of your OpenAI API project.">
         <Select
+          filter="regions"
           options={Object.entries(openAIRegions).map(([region, label]) => ({
             value: region,
             label,
@@ -311,6 +311,7 @@ export function CloudKeyFields({
         {workspaces.length > 0 && (
           <Field label="Workspace" hint="Choose the workspace Nod should use.">
             <Select
+              filter="workspaces"
               options={workspaces.map((workspace) => ({
                 value: workspace.id,
                 label: workspace.name,
@@ -437,6 +438,7 @@ function AzureKeyFields({
       </Field>
       <Field label="Model">
         <Select
+          filter="models"
           options={models.map((model) => ({ value: model.id, label: model.name }))}
           value={value.model}
           placeholder={catalog.error ? 'Models couldn’t load' : 'Choose the model it runs'}
@@ -515,6 +517,7 @@ function ModelPricingForm({
     >
       <Field label="Model" hint={connectionName(connection)}>
         <Select
+          filter="models"
           options={connection.models.map(({ id, name }) => ({ value: id, label: name }))}
           value={model.id}
           disabled={models.busy || panel.dirty}
@@ -1601,10 +1604,11 @@ export function ModelPicker({
                   if (key) void choose(key);
                 }}
               />
-              <SearchPicker
+              <Select
                 className="model-provider-filter"
+                aria-label="Provider"
                 value={provider}
-                onChange={setProvider}
+                onValueChange={setProvider}
                 disabled={busy}
                 options={[
                   { value: 'all', label: 'All providers' },
@@ -1612,7 +1616,7 @@ export function ModelPicker({
                     (value) => ({ value, label: modelProviderNames[value] }),
                   ),
                 ]}
-                noun="providers"
+                filter="providers"
               />
             </div>
             <div

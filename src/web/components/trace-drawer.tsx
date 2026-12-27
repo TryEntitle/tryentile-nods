@@ -647,6 +647,7 @@ export function TraceDrawer({ changed, onClose }: { changed: unknown; onClose():
           <div className="artifact-drawer-title">
             <h2>Trace</h2>
             <Select
+              filter="turns"
               plain
               className="trace-turn-picker"
               aria-label="Turn"

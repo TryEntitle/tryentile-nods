@@ -31,23 +31,11 @@ import '../components/task-mark.css';
 import '../components/task-stack.css';
 import '../components/work-dialog.css';
 import '../pages/tasks.css';
-import {
-  useEffect,
-  useLayoutEffect,
-  useState,
-  useSyncExternalStore,
-  type ComponentType,
-} from 'react';
+import { useEffect, useLayoutEffect, useState, useSyncExternalStore } from 'react';
 import { Button } from '../ui/button';
 import { SegmentedControl } from '../ui/segmented-control';
 import { BrandMark } from '../components/brand';
-import { CardsPage } from './cards';
-import { ControlsPage } from './controls';
-import { FeedbackPage } from './feedback';
-import { FoundationsPage } from './foundations';
-import { IconsPage } from './icons';
-import { OverlaysPage } from './overlays';
-import { pages, type PageId } from './parts';
+import { groups, pages } from './pages';
 
 const pseudoStates = {
   hover: 'pseudo-hover',
@@ -133,43 +121,18 @@ const themes = [
   { value: 'dark', label: 'Dark' },
 ];
 
-const content: Record<Exclude<PageId, 'icons'>, ComponentType> = {
-  foundations: FoundationsPage,
-  controls: ControlsPage,
-  overlays: OverlaysPage,
-  feedback: FeedbackPage,
-  cards: CardsPage,
-};
-
-function GuidePage({ id, title }: { id: Exclude<PageId, 'icons'>; title: string }) {
-  const Content = content[id];
-  return (
-    <main className="gallery-main">
-      <header className="gallery-intro">
-        <h1>{title}</h1>
-      </header>
-      <Content />
-    </main>
-  );
-}
-
 export function StyleGuide() {
   usePseudoStates();
   const hash = useHash();
-  const page =
-    pages.find(
-      ({ id, sections }) => id === hash || sections.some(([section]) => section === hash),
-    ) ?? pages[0];
+  const { id, title, source, Page } = pages.find((page) => page.id === hash) ?? pages[0];
   const [theme, setTheme] = useState(document.documentElement.dataset.theme ?? 'light');
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
     document.documentElement.style.colorScheme = theme;
   }, [theme]);
   useLayoutEffect(() => {
-    const section = hash === page.id ? null : document.getElementById(hash);
-    if (section) section.scrollIntoView();
-    else window.scrollTo(0, 0);
-  }, [hash, page.id]);
+    window.scrollTo(0, 0);
+  }, [id]);
   return (
     <div className="gallery">
       <nav className="gallery-nav" aria-label="Style guide">
@@ -184,29 +147,31 @@ export function StyleGuide() {
           options={themes}
           onValueChange={setTheme}
         />
-        <ol>
-          {pages.map(({ id, title, sections }) => (
-            <li key={id}>
-              <a href={`#${id}`} aria-current={id === page.id ? 'page' : undefined}>
-                {title}
-              </a>
-              {sections.length > 0 && (
-                <ol>
-                  {sections.map(([section, label]) => (
-                    <li key={section}>
-                      <a href={`#${section}`}>{label}</a>
-                    </li>
-                  ))}
-                </ol>
-              )}
-            </li>
-          ))}
-        </ol>
+        {groups.map((group) => (
+          <section key={group.title} aria-label={group.title}>
+            <h2>{group.title}</h2>
+            <ul>
+              {group.pages.map((page) => (
+                <li key={page.id}>
+                  <a href={`#${page.id}`} aria-current={page.id === id ? 'page' : undefined}>
+                    {page.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
       </nav>
-      {page.id === 'icons' ? (
-        <IconsPage />
+      {source ? (
+        <main key={id} className="gallery-main">
+          <header className="gallery-intro">
+            <h1>{title}</h1>
+            <code>{source}</code>
+          </header>
+          <Page />
+        </main>
       ) : (
-        <GuidePage key={page.id} id={page.id} title={page.title} />
+        <Page />
       )}
     </div>
   );

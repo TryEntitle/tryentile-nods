@@ -10,7 +10,7 @@ import { Button } from '../ui/button';
 import { Loading } from '../ui/loading';
 import { Notice } from '../ui/notice';
 import { SegmentedControl } from '../ui/segmented-control';
-import { SearchPicker } from '../ui/search-picker';
+import Select from '../ui/select';
 import { TimeZonePicker } from '../ui/time-zone-picker';
 import { TimePicker } from '../ui/time-picker';
 import { useSettingsDraft } from './settings-drafts';
@@ -274,13 +274,13 @@ export function GeneralPreferences({
               labelId={`${id}-region`}
               description="Date and number formatting."
             >
-              <SearchPicker
+              <Select
                 value={region}
                 options={regionOptions}
-                noun="regions"
-                labelledBy={`${id}-region`}
+                filter="regions"
+                aria-labelledby={`${id}-region`}
                 readOnly={busy}
-                onChange={(value) => {
+                onValueChange={(value) => {
                   if (value !== region)
                     void save({ locale: value === 'auto' ? null : regionLocale(value) });
                 }}
@@ -302,9 +302,9 @@ export function GeneralPreferences({
             >
               <TimeZonePicker
                 value={format.timeZone}
-                labelledBy={`${id}-zone`}
+                aria-labelledby={`${id}-zone`}
                 readOnly={busy}
-                onChange={(timeZone) => {
+                onValueChange={(timeZone) => {
                   if (timeZone !== data.timeZone) void save({ timeZone });
                 }}
               />

@@ -11972,7 +11972,7 @@ describe('interface components', { concurrency: interfaceLanes }, () => {
     assert.equal(result.exitCode, 0, result.stderr || result.stdout);
   });
 
-  test('SearchPicker selects empty-string options with keyboard navigation and filtering', async () => {
+  test('Select selects empty-string options with keyboard navigation and filtering', async () => {
     const result = await runProcess(process.execPath, componentProcess, {
       timeoutMs: 60_000,
       input: String.raw`
@@ -11993,7 +11993,7 @@ describe('interface components', { concurrency: interfaceLanes }, () => {
       window.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {} });
       const { createElement, act } = await import('react');
       const { createRoot } = await import('react-dom/client');
-      const { SearchPicker } = await import('./src/web/ui/search-picker.tsx');
+      const { default: Select } = await import('./src/web/ui/select.tsx');
       const selected = [];
       const root = createRoot(document.getElementById('root'));
       const tick = () => act(async () => { await new Promise((resolve) => setTimeout(resolve, 20)); });
@@ -12006,8 +12006,8 @@ describe('interface components', { concurrency: interfaceLanes }, () => {
           } else trigger().click();
         });
         await tick();
-        const input = document.querySelector('input[role="combobox"]');
-        assert.equal(document.activeElement, input);
+        const input = document.querySelector('input[aria-label="Search microphones"]');
+        assert.ok(document.activeElement === input);
         return input;
       };
       const key = (input, value) => act(async () => {
@@ -12019,11 +12019,11 @@ describe('interface components', { concurrency: interfaceLanes }, () => {
       });
       const activeOption = (input) => document.getElementById(input.getAttribute('aria-activedescendant'));
       try {
-        await act(async () => root.render(createElement(SearchPicker, {
+        await act(async () => root.render(createElement(Select, {
           value: 'mic-1',
-          onChange: (value) => selected.push(value),
+          onValueChange: (value) => selected.push(value),
           options: [{ value: '', label: 'System default' }, { value: 'mic-1', label: 'Studio microphone' }],
-          noun: 'microphones',
+          filter: 'microphones',
         })));
         let search = await open(true);
         await key(search, 'ArrowUp');
@@ -12031,8 +12031,8 @@ describe('interface components', { concurrency: interfaceLanes }, () => {
         await key(search, 'Enter');
         await tick();
         assert.deepEqual(selected, ['']);
-        assert.equal(document.querySelector('input[role="combobox"]'), null);
-        assert.equal(document.activeElement, trigger());
+        assert.equal(trigger().getAttribute('aria-expanded'), 'false');
+        assert.ok(document.activeElement === trigger());
         search = await open();
         await key(search, 'ArrowUp');
         assert.equal(activeOption(search)?.textContent, 'System default');
@@ -12052,10 +12052,11 @@ describe('interface components', { concurrency: interfaceLanes }, () => {
         assert.equal(search.getAttribute('aria-activedescendant'), null);
         await key(search, 'ArrowDown');
         await key(search, 'Enter');
+        await key(search, 'Escape');
         await tick();
         assert.deepEqual(selected, ['', 'mic-1', '']);
-        assert.equal(document.querySelector('input[role="combobox"]'), null);
-        assert.equal(document.activeElement, trigger());
+        assert.equal(trigger().getAttribute('aria-expanded'), 'false');
+        assert.ok(document.activeElement === trigger());
       } finally {
         await act(async () => root.unmount());
         dom.window.close();

@@ -9,7 +9,7 @@ import './tones.css';
 import './pages/secondary-pages.css';
 import './components/desktop-update-toast.css';
 import './components/connect-row.css';
-import './ui/search-picker.css';
+import './ui/select.css';
 import './ui/action-menu.css';
 import './ui/tooltip.css';
 import { accessReady } from './bootstrap';

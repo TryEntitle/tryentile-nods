@@ -7,7 +7,7 @@ import { useVoiceRecorder } from './composer/use-voice-recorder';
 import { api, apiResponse, errorMessage, responseError } from '../lib/api';
 import { desktopSettingsAvailable } from '../lib/desktop';
 import { savePreferences } from '../lib/preferences';
-import { SearchPicker } from '../ui/search-picker';
+import Select from '../ui/select';
 import { SettingRow } from '../ui/setting-row';
 import { useSettingsDraft } from './settings-drafts';
 import { VoiceConnections } from './voice-connections';
@@ -334,11 +334,10 @@ export function VoiceSettings({ onBusyChange }: { onBusyChange(busy: boolean): v
       >
         <div className="voice-microphone-control">
           {access ? (
-            <SearchPicker
-              className="voice-microphone-picker"
-              labelledBy={`${id}-microphone`}
+            <Select
+              aria-labelledby={`${id}-microphone`}
               value={recorder.microphoneId}
-              onChange={recorder.selectMicrophone}
+              onValueChange={recorder.selectMicrophone}
               options={[
                 { value: '', label: 'System default' },
                 ...recorder.microphones.map((device, index) => ({
@@ -346,7 +345,7 @@ export function VoiceSettings({ onBusyChange }: { onBusyChange(busy: boolean): v
                   label: device.label || `Microphone ${index + 1}`,
                 })),
               ]}
-              noun="microphones"
+              filter="microphones"
             />
           ) : (
             <Button

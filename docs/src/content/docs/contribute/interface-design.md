@@ -123,7 +123,7 @@ Buttons, fields, selects and tabs share three sizes, set in `src/web/theme.css`.
 | `md`, the default | 32px   | 12px         | 14px | Everything else                                        |
 | `lg`              | 36px   | 16px         | 14px | The main action on a page, and onboarding              |
 
-- Set a size with the `size` prop, or with `data-size` on a group to size every control in it. A control's own `size` wins over its group's. Menus and dialogs open outside the group, so they keep the default.
+- Set a size with the `size` prop, or with `data-size` on a group to size every control in it. A control's own `size` wins over its group's. Menus and dialogs open outside the group, so they keep the default. A select's menu is the exception: its rows match the height of the control.
 - Use `square` for an icon button. It works at every size.
 - `Select` looks like a field and takes a `size`. Use `plain` for one that reads as text, such as the file picker in a drawer's header. A plain one follows the text around it, not the scale.
 - A new control takes its height from `--size-control`, its side padding from `--size-control-padding` and its text size from `--font-size-control`. Don't set a control's height in a page's CSS.
@@ -245,7 +245,7 @@ Two cases do need a `z-index`:
 - **Toasts:** their portal stays mounted, so they use `z-index: 1` to stay above dialogs that open later.
 - **Popups inside the page:** the feedback hint in `feedback-discovery.tsx` opens inside `#root` so that full-screen panels on phones can cover it. It competes with the page's own layers there, so its `z-index` keeps it above the sidebar and below those panels.
 
-Use `Select` from `ui/select.tsx` for a short list where one option is picked, and place it in a `Field` so its label and hint reach the trigger. Keep searchable selection in `SearchPicker`. Form popovers, editor tools, emoji pickers and native system menus retain their own interaction rules.
+Use `Select` from `ui/select.tsx` for a short list where one option is picked, and place it in a `Field` so its label and hint reach the trigger. Turn on filtering with `filter` when the list has more than about 10 options or grows with the owner's data, such as time zones, models and files. Its value names what the list holds, such as `filter="time zones"`, and labels the search field above the options. Add `keywords` for search words that the label doesn't show, and `multiple` to pick several. A select fills its field or form, and in a `SettingRow` it is as wide as its chosen option. A row is as tall as the control that opened the menu, uses `--fill-hover` under the pointer, and marks the chosen option with a check. Form popovers, editor tools, emoji pickers and native system menus retain their own interaction rules.
 
 <details>
 <summary>Rules for each surface</summary>
@@ -281,7 +281,7 @@ flowchart TD
 ```
 
 - Run `pnpm run check:ui` to catch missing relative style sheet imports and classes or `@keyframes` that a component uses before they load. It also checks for conflicting selectors across independent sheets, including those loaded at startup.
-- Run `pnpm style-guide`, or open `/style-guide.html` while `pnpm dev` runs, to see the colour tokens, the surfaces, each border on each surface, the text sizes, and every shared component with its variants and its hover, focus, pressed and disabled states, in light and dark. The style guide lives in `src/web/style-guide` and uses made-up data. Each of its pages has its own file, and `parts.tsx` lists the pages and their sections. Add a component or variant there when you add one to `src/web/ui`. Production builds only include `index.html`, `chat.html` and `access.html`, so the style guide never ships.
+- Run `pnpm style-guide`, or open `/style-guide.html` while `pnpm dev` runs, to see the colour tokens, the surfaces, each border on each surface, the text sizes, and every shared component with its variants and its hover, focus, pressed and disabled states, in light and dark. The style guide lives in `src/web/style-guide` and uses made-up data. Each component has its own page, and the sidebar groups the pages. Each group has its own file, and `pages.tsx` lists the groups and their pages. When you add a component to `src/web/ui`, add a page for it. Show a new variant as a section on its component's page. Production builds only include `index.html`, `chat.html` and `access.html`, so the style guide never ships.
 - Check light and dark themes at desktop and phone sizes.
 - Open menus and dialogs. Check selected tabs, keyboard focus, disabled controls, long text, tables and errors.
 - Check empty and populated states.

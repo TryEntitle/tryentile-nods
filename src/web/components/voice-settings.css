@@ -18,9 +18,6 @@
     justify-content: flex-start;
   }
 }
-.voice-microphone-picker {
-  width: 100%;
-}
 .voice-access-button {
   min-width: 142px;
 }
