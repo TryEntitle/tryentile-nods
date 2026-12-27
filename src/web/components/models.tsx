@@ -1375,7 +1375,7 @@ type ModelInfo = {
   notes: string[];
 };
 
-const narrowPicker = '(max-width: 720px)';
+const narrowPicker = '(max-width: 720px), (hover: none)';
 
 function useNarrowPicker() {
   const [narrow, setNarrow] = useState(() => window.matchMedia(narrowPicker).matches);
@@ -1616,8 +1616,11 @@ export function ModelPicker({
     } else capture('ui_error', { area: 'models', action: 'save' });
   }
   let optionIndex = 0;
+  const changeOpen = (value: boolean) => {
+    if (!busy) setOpen(value);
+  };
   const openPicker = () => {
-    if (open) return setOpen(false);
+    if (open) return changeOpen(false);
     setTargetError('');
     setSearch('');
     setHighlighted(undefined);
@@ -1632,9 +1635,6 @@ export function ModelPicker({
       ),
     );
     canChoose ? setOpen(true) : setManage(true);
-  };
-  const changeOpen = (value: boolean) => {
-    if (!busy) setOpen(value);
   };
   const shown = value ?? model?.name;
   const modelLabel = shown
