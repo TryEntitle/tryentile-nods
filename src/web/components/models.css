@@ -426,11 +426,14 @@
   -webkit-app-region: no-drag;
 }
 .model-picker-popup .model-options {
+  flex: 0 1 auto;
   height: auto;
-  max-height: min(var(--model-results-height), calc(var(--available-height) - 110px));
+  min-height: 0;
+  max-height: var(--model-results-height);
   margin-top: 8px;
-  padding: 4px 0;
+  padding: 4px 0 0;
   border-bottom: 0;
+  scroll-padding-block: 4px;
 }
 .model-picker-popup .model-option {
   min-height: 34px;
