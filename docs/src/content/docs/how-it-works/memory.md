@@ -123,7 +123,7 @@ This is one call to the memory model per save, about $0.0002 with GPT-6 Luna, ma
 
 So a fact from a web page, an email, a tool result or Nod's own reply can't be saved, even when it fools Pi, and neither can an event or scheduled run, or a session that started from one.
 
-Nod saves notes without a notice in chat, Telegram or WhatsApp. The memory model keeps an exception as a separate note. For example, a different start time on Fridays keeps the usual start time for the other days. When you correct a fact or report a completed change, Nod can archive the old note and save the new one. A note about where you live now can replace an outdated address, but not a record of a past move, a future plan or another person's address.
+Nod saves notes without a notice in chat, Telegram or WhatsApp. The memory model keeps an exception as a separate note. For example, a different start time on Fridays keeps the usual start time for the other days. When you correct a fact or report a completed change, Nod can archive the old note and save the new one. If you restore a note and correct it again, Nod uses the address of the note you corrected, not an address it used to have. Replaying the same correction won’t archive a different note that now uses that address. A note about where you live now can replace an outdated address, but not a record of a past move, a future plan or another person's address.
 
 A note that repeats an existing one adds the new message as evidence to it, and confirms it if it was only learned in the background.
 

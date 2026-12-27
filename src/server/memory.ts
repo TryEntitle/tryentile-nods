@@ -438,6 +438,7 @@ export function createMemoryService(options: {
         area: entry.area,
         slug: entry.slug,
         text,
+        ...(!rewritten && entry.corrections ? { corrections: entry.corrections } : {}),
         ...(!rewritten && entry.abstract ? { abstract: entry.abstract } : {}),
         ...(!rewritten && entry.fact ? { fact: entry.fact } : {}),
         ...(!rewritten && entry.quote ? { quote: entry.quote } : {}),
@@ -488,7 +489,7 @@ export function createMemoryService(options: {
       const entry: Entry = {
         area: item.area,
         slug: moved ? freeSlug(tree, item.area, item.slug) : item.slug,
-        ...(moved || item.originalPath ? { originalPath: item.originalPath ?? input.path } : {}),
+        ...(item.corrections ? { corrections: item.corrections } : {}),
         ...(item.revision ? { revision: item.revision } : {}),
         ...(item.bot ? { bot: item.bot } : {}),
         text: item.text,

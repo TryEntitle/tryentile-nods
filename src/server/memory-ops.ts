@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { z } from 'zod';
 import {
   archive,
@@ -66,29 +67,28 @@ export function applyOps(
     op: Extract<z.infer<typeof reflectOp>, { op: 'add' }>,
     saved: Entry,
     created: boolean,
+    evidence: typeof messages,
   ) => {
+    if (!op.replaces?.length) return;
     const target = pathOf(saved);
-    for (const previous of op.replaces ?? []) {
+    const support = [...new Set(evidence.map(({ text }) => foldQuote(text)))].sort();
+    for (const previous of op.replaces) {
       const entry = locate(tree, previous);
       if (!entry || previous === target || (origin === 'inferred' && entry.origin !== 'inferred'))
         continue;
-      if (
-        saved.revision &&
-        tree.archive.some(
-          (item) =>
-            item.successor === saved.revision &&
-            (pathOf(item) === previous || item.originalPath === previous),
-        )
-      )
-        continue;
+      const correction = createHash('sha256')
+        .update(JSON.stringify([previous, support]))
+        .digest('hex');
+      if (saved.corrections?.includes(correction)) continue;
       const single =
         created &&
-        op.replaces?.length === 1 &&
+        op.replaces.length === 1 &&
         !ops.some(
           (other) => other !== op && other.op === 'add' && other.replaces?.includes(previous),
         );
       if (!single) delete saved.revision;
       archive(tree, entry, 'superseded', now, single ? saved : target);
+      saved.corrections = [...(saved.corrections ?? []), correction];
       applied.push({ operation: 'archive', path: previous, text: entry.text });
     }
   };
@@ -153,7 +153,7 @@ export function applyOps(
       };
       tree.entries = [...tree.entries, entry];
     }
-    replace(op, entry, !match);
+    replace(op, entry, !match, quoted.length ? quoted : cited);
     if (!fits(tree)) {
       tree.entries = previous.entries;
       tree.archive = previous.archive;
