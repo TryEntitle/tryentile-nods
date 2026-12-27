@@ -17,7 +17,7 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle } from '../ui/dia
 import { Notice } from '../ui/notice';
 import { DataSharing } from './data-sharing';
 import { SettingRow } from '../ui/setting-row';
-import Select, { type SelectOption } from '../ui/select';
+import { ToolOutputRetention } from './tool-output-retention';
 import { LocalFilesSettings } from './local-files-settings';
 import { ChromeBrowserSettings } from './chrome-browser-settings';
 import { ComputerUseSettings } from './computer-use-settings';
@@ -41,7 +41,6 @@ import {
 import { guardNavigation, navigate } from '../lib/navigation';
 import { SettingsNav } from './settings-nav';
 import { captureAnalytics, type AnalyticsProperties } from '../lib/analytics';
-import type { ToolOutputRetentionDays } from '../../shared/account';
 import { errorMessage } from '../lib/api';
 
 import { isSettingsPage, settingsSections } from '../lib/settings-sections';
@@ -51,13 +50,6 @@ import '../pages/usage.css';
 
 const Usage = lazy(() => import('../pages/usage').then((m) => ({ default: m.Usage })));
 const Vault = lazy(() => import('../pages/vault').then((m) => ({ default: m.Vault })));
-
-const toolOutputRetentionChoices: readonly SelectOption<`${ToolOutputRetentionDays}`>[] = [
-  { value: '0', label: 'Never' },
-  { value: '7', label: 'After 7 days' },
-  { value: '30', label: 'After 30 days' },
-  { value: '90', label: 'After 90 days' },
-];
 
 export function AccountSettings({
   account,
@@ -491,8 +483,9 @@ export function AccountSettings({
                         label={remoteDesktop ? 'Server Analytics ID' : 'Analytics ID'}
                         description={
                           <>
-                            To request deletion of your usage data or conversation traces, email
-                            this ID to <a href="mailto:privacy@n8n.io">privacy@n8n.io</a>.{' '}
+                            To request deletion of your usage data or conversation traces, send this
+                            ID, and your email if you shared it, to{' '}
+                            <a href="mailto:privacy@n8n.io">privacy@n8n.io</a>.{' '}
                             {remoteDesktop
                               ? 'Also include your Desktop Analytics ID (from Nod → Copy Desktop Analytics ID in the menu bar) to remove desktop app events.'
                               : 'Copy your ID before clearing local data. Clearing it also removes your ID.'}
@@ -533,27 +526,13 @@ export function AccountSettings({
                     </section>
                   )}
                   <LocalFilesSettings />
-                  <section className="account-region">
-                    <SettingRow
-                      label="Automatically delete tool outputs"
-                      description="Choose how long to keep saved tool outputs. This won't affect your conversations or memory."
-                    >
-                      <Select
-                        options={toolOutputRetentionChoices}
-                        value={`${account.toolOutputRetentionDays ?? 0}`}
-                        disabled={account.saving}
-                        aria-label="Automatically delete tool outputs"
-                        onValueChange={(value) => {
-                          setPrivacyError('');
-                          void account
-                            .onToolOutputRetention?.(Number(value) as ToolOutputRetentionDays)
-                            .catch((cause) => {
-                              if (active.current) setPrivacyError(errorMessage(cause));
-                            });
-                        }}
-                      />
-                    </SettingRow>
-                  </section>
+                  {account.onToolOutputRetention && (
+                    <ToolOutputRetention
+                      days={account.toolOutputRetentionDays ?? 0}
+                      disabled={account.saving}
+                      onSave={account.onToolOutputRetention}
+                    />
+                  )}
                   {desktopRuntimeAvailable() && (
                     <section className="account-region">
                       <SettingRow
