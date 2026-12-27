@@ -458,8 +458,8 @@
 .model-info {
   position: absolute;
   display: grid;
-  gap: 4px;
-  width: 248px;
+  gap: 8px;
+  width: 232px;
   padding: 12px 14px;
   font-size: var(--font-size-body);
   line-height: 1.5;
@@ -471,11 +471,6 @@
 .model-info[data-side='right'] {
   left: calc(100% + 8px);
 }
-.model-info > strong {
-  font-weight: 500;
-  overflow-wrap: anywhere;
-}
-.model-info > span,
 .model-info > p,
 .model-info small {
   margin: 0;
@@ -484,16 +479,13 @@
 }
 .model-info-price {
   display: grid;
-  margin-top: 6px;
-  padding-top: 8px;
-  border-top: 1px solid var(--border);
   font-variant-numeric: tabular-nums;
 }
 .model-info ul {
   display: flex;
   flex-wrap: wrap;
   gap: 4px;
-  margin: 6px 0 0;
+  margin: 0;
   padding: 0;
   list-style: none;
 }

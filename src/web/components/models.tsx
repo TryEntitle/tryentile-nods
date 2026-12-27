@@ -1369,8 +1369,6 @@ export function workPrice(usage: WorkUsage | undefined, model: ModelChoice | und
 }
 
 type ModelInfo = {
-  name: string;
-  source: string;
   price?: string | null;
   priceNote?: string;
   capabilities: string[];
@@ -1529,22 +1527,16 @@ export function ModelPicker({
       : 'Router price in USD; rates can vary';
   const info = new Map<string, ModelInfo>();
   for (const item of leading) {
-    const { source, model: chosen } = describe(item.model);
+    const { model: chosen } = describe(item.model);
     info.set(item.key, {
-      name: item.label,
-      source: chosen && source ? `${chosen.name} · ${modelProviderNames[source.provider]}` : '',
       price: workPrice(usage, chosen),
       priceNote: 'Last 30 days of this work',
       capabilities: chosen ? modelCapabilities(chosen).map((capability) => capability.label) : [],
-      notes: chosen ? [] : ['No model available'],
+      notes: [],
     });
   }
   for (const { source, item, key } of choices)
     info.set(key, {
-      name: item.name,
-      source: [modelProviderNames[source.provider], connectionName(source, true)]
-        .filter(Boolean)
-        .join(' · '),
       price: pricedUsage
         ? workPrice(usage, item)
         : target || item.ownerPricing || listsPrices(source.provider)
@@ -1555,7 +1547,9 @@ export function ModelPicker({
       notes: modelNotes(source, item),
     });
   const shownKey = highlighted ?? '';
-  const shownInfo = !narrow && open ? info.get(shownKey) : undefined;
+  const found = !narrow && open ? info.get(shownKey) : undefined;
+  const shownInfo =
+    found && (found.price || found.capabilities.length || found.notes.length) ? found : undefined;
   useEffect(() => {
     if (results.current) results.current.scrollTop = 0;
   }, [search, open]);
@@ -1935,8 +1929,6 @@ export function ModelPicker({
                     style={{ top: panel?.top ?? 0, visibility: panel ? undefined : 'hidden' }}
                     aria-hidden="true"
                   >
-                    <strong>{shownInfo.name}</strong>
-                    {shownInfo.source && <span>{shownInfo.source}</span>}
                     {shownInfo.price && (
                       <div className="model-info-price">
                         <span>{shownInfo.price}</span>
