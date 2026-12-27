@@ -331,7 +331,7 @@ export function ScheduleEditor({
         Edit schedule
       </DialogTrigger>
       {editing && (
-        <DialogContent className="schedule-editor-dialog" aria-busy={change.busy}>
+        <DialogContent bare className="schedule-editor-dialog" aria-busy={change.busy}>
           <DialogTitle>Edit schedule</DialogTitle>
           <ScheduleEditorForm schedule={editing} change={change} onClose={() => setEditing(null)} />
         </DialogContent>

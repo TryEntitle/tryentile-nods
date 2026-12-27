@@ -153,19 +153,10 @@
   visibility: hidden;
 }
 
-.channel-remove-actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 8px;
-  margin-top: 24px;
-}
-
 .channel-delivery-address {
   display: grid;
   gap: 4px;
   min-width: 0;
-  margin-bottom: 16px;
   font-size: var(--font-size-body);
 }
 
@@ -196,7 +187,6 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  margin-bottom: 24px;
   padding-right: 24px;
   font-size: var(--font-size-body);
   font-weight: 500;
@@ -212,21 +202,12 @@
 .channel-wizard-step {
   display: grid;
   gap: 16px;
-  margin: 24px 0;
 }
 
 .channel-wizard-step > p {
   color: var(--color-text-tertiary);
   font-size: var(--font-size-body);
   line-height: 1.65;
-}
-
-.channel-wizard-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 8px;
 }
 
 .channel-external-link {
@@ -251,14 +232,6 @@
   color: var(--color-text-tertiary);
   font-size: var(--font-size-body);
   line-height: 1.6;
-}
-
-.channel-wizard > .telegram-setup {
-  margin: 24px 0;
-}
-
-.channel-authorized-account {
-  margin-top: 16px;
 }
 
 .channel-authorized-account + .button-ghost {

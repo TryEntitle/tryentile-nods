@@ -20,7 +20,7 @@ import {
   type LocalVoiceStatus,
 } from './voice-picker';
 import { Button } from '../ui/button';
-import { AlertDialog, Dialog, DialogContent, DialogTitle } from '../ui/dialog';
+import { AlertDialog, Dialog, DialogActions, DialogContent, DialogTitle } from '../ui/dialog';
 import { Notice } from '../ui/notice';
 import './voice-settings.css';
 
@@ -527,7 +527,7 @@ export function VoiceSettings({ onBusyChange }: { onBusyChange(busy: boolean): v
         <DialogContent>
           <DialogTitle>Discard connection details?</DialogTitle>
           <p className="field-hint">These details haven’t been saved.</p>
-          <div className="dialog-actions">
+          <DialogActions>
             <Button type="button" variant="secondary" onClick={() => setDiscardConnection(false)}>
               Keep editing
             </Button>
@@ -540,7 +540,7 @@ export function VoiceSettings({ onBusyChange }: { onBusyChange(busy: boolean): v
             >
               Discard
             </Button>
-          </div>
+          </DialogActions>
         </DialogContent>
       </AlertDialog>
       <Dialog open={permissionHelp} onOpenChange={setPermissionHelp}>
@@ -553,9 +553,9 @@ export function VoiceSettings({ onBusyChange }: { onBusyChange(busy: boolean): v
                 : 'Allow microphone access for Nod in your device’s privacy settings.'
               : 'Allow Microphone in this site’s browser permissions, then return here.'}
           </p>
-          <div className="dialog-actions">
+          <DialogActions>
             <Button onClick={() => setPermissionHelp(false)}>Done</Button>
-          </div>
+          </DialogActions>
         </DialogContent>
       </Dialog>
     </section>

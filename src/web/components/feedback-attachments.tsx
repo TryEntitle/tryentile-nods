@@ -34,7 +34,7 @@ import {
   type FeedbackPoint as Point,
 } from '../lib/feedback-attachment';
 import { Button } from '../ui/button';
-import { AlertDialog, Dialog, DialogContent, DialogTitle } from '../ui/dialog';
+import { AlertDialog, Dialog, DialogActions, DialogContent, DialogTitle } from '../ui/dialog';
 import { Toggle } from '@base-ui/react/toggle';
 import { ToggleGroup } from '@base-ui/react/toggle-group';
 import { isPrimaryModifier } from '../lib/navigation';
@@ -1008,6 +1008,7 @@ function AttachmentEditor({
         }}
       >
         <DialogContent
+          bare
           className="feedback-image-dialog"
           aria-describedby={description}
           data-busy={saving}
@@ -1651,7 +1652,7 @@ function AttachmentEditor({
                   ? 'Your comment has unsaved changes.'
                   : 'Your image has unsaved changes.'}
               </p>
-              <div>
+              <DialogActions>
                 <Button type="button" variant="ghost" onClick={() => setDiscard(undefined)}>
                   Keep editing
                 </Button>
@@ -1666,7 +1667,7 @@ function AttachmentEditor({
                 >
                   Discard changes
                 </Button>
-              </div>
+              </DialogActions>
             </DialogContent>
           </AlertDialog>
         </DialogContent>

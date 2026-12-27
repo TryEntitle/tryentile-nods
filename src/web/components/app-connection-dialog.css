@@ -89,7 +89,6 @@
   font-size: var(--font-size-body);
 }
 .app-connect-waiting {
-  margin: 24px 0 16px;
   color: var(--color-text-tertiary);
   font-size: var(--font-size-body);
 }
@@ -98,5 +97,4 @@
   justify-content: center;
   flex-wrap: wrap;
   gap: 12px;
-  margin-top: 24px;
 }

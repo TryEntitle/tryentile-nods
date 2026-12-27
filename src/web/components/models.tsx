@@ -74,7 +74,7 @@ import { Tooltip } from '../ui/tooltip';
 import { useSettingsDraft } from './settings-drafts';
 import { desktopRuntimeAvailable } from '../lib/desktop';
 import { Button } from '../ui/button';
-import { AlertDialog, Dialog, DialogContent, DialogTitle } from '../ui/dialog';
+import { AlertDialog, Dialog, DialogActions, DialogContent, DialogTitle } from '../ui/dialog';
 import { Field } from '../ui/field';
 import { Input } from '../ui/input';
 import { Loading } from '../ui/loading';
@@ -580,14 +580,14 @@ function ModelPricingForm({
           </div>
         </>
       )}
-      <div className="model-dialog-actions">
+      <DialogActions>
         <Button type="button" variant="secondary" disabled={models.busy} onClick={back}>
           Cancel
         </Button>
         <Button type="submit" disabled={models.busy || !panel.dirty}>
           Save pricing
         </Button>
-      </div>
+      </DialogActions>
     </form>
   );
 }
@@ -1236,7 +1236,7 @@ export function ModelSettings({ onDirtyChange }: { onDirtyChange?(dirty: boolean
                       reliably.
                     </p>
                   )}
-                  <div className="model-dialog-actions">
+                  <DialogActions>
                     <Button type="button" variant="ghost" disabled={busy} onClick={closePanel}>
                       Cancel
                     </Button>
@@ -1247,7 +1247,7 @@ export function ModelSettings({ onDirtyChange }: { onDirtyChange?(dirty: boolean
                           ? 'Save key'
                           : 'Connect'}
                     </Button>
-                  </div>
+                  </DialogActions>
                 </form>
               )}
             </>
@@ -1319,14 +1319,14 @@ export function ModelSettings({ onDirtyChange }: { onDirtyChange?(dirty: boolean
           <p id={`${keyErrorId}-discard`} className="model-intro">
             These details haven’t been saved.
           </p>
-          <div className="model-dialog-actions">
+          <DialogActions>
             <Button type="button" variant="secondary" onClick={() => setDiscard(false)}>
               Keep editing
             </Button>
             <Button type="button" onClick={closePanel}>
               Discard
             </Button>
-          </div>
+          </DialogActions>
         </DialogContent>
       </AlertDialog>
     </div>
@@ -1570,6 +1570,7 @@ export function ModelPicker({
         }}
       >
         <DialogContent
+          bare
           className="model-picker-dialog"
           initialFocus={searchInput}
           finalFocus={() => (manage ? false : (trigger.current ?? false))}

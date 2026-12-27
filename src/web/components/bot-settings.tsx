@@ -13,7 +13,7 @@ import { NodAvatar, BotAvatar } from './bot-avatar';
 import { toast } from './bot-toast';
 import { ClayAvatarDialog } from './clay-avatar-dialog';
 import { Button } from '../ui/button';
-import { Dialog, DialogContent, DialogTitle, DialogDescription } from '../ui/dialog';
+import { Dialog, DialogActions, DialogContent, DialogDescription, DialogTitle } from '../ui/dialog';
 import { Input, Textarea } from '../ui/input';
 import { Loading } from '../ui/loading';
 import { Notice } from '../ui/notice';
@@ -125,9 +125,11 @@ export function EditBotDialog({ bot, onClose }: { bot: Bot; onClose(): void }) {
             />
           </div>
           {error && <Notice kind="error">{error}</Notice>}
-          <Button type="submit" disabled={busy || !name.trim()}>
-            {busy ? 'Saving…' : 'Save'}
-          </Button>
+          <DialogActions>
+            <Button type="submit" disabled={busy || !name.trim()}>
+              {busy ? 'Saving…' : 'Save'}
+            </Button>
+          </DialogActions>
         </form>
       </DialogContent>
     </Dialog>
@@ -460,9 +462,11 @@ export function CreateBotDialog({
             />
           </div>
           {error && <Notice kind="error">{error}</Notice>}
-          <Button type="submit" disabled={busy || !name.trim()}>
-            {busy ? 'Creating…' : 'Create'}
-          </Button>
+          <DialogActions>
+            <Button type="submit" disabled={busy || !name.trim()}>
+              {busy ? 'Creating…' : 'Create'}
+            </Button>
+          </DialogActions>
         </form>
       </DialogContent>
     </Dialog>
@@ -584,14 +588,14 @@ function InstructionsDialog({ bot, onClose }: { bot: Bot; onClose(): void }) {
             }}
           />
           {error && <Notice kind="error">{error}</Notice>}
-          <div className="instructions-dialog-actions">
+          <DialogActions>
             <Button type="button" variant="ghost" disabled={busy} onClick={onClose}>
               Cancel
             </Button>
             <Button type="submit" disabled={busy || !changed}>
               {busy ? 'Saving…' : 'Save'}
             </Button>
-          </div>
+          </DialogActions>
         </form>
       </DialogContent>
     </Dialog>

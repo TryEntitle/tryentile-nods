@@ -765,6 +765,7 @@ function FeedbackDraftDialog({
         }}
       >
         <DialogContent
+          bare
           className="feedback-dialog"
           data-busy={(!!busy && busy !== 'checking') || discarding}
           initialFocus={() => {

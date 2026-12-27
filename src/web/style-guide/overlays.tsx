@@ -6,6 +6,7 @@ import {
   AlertDialog,
   AlertDialogTrigger,
   Dialog,
+  DialogActions,
   DialogContent,
   DialogDescription,
   DialogTitle,
@@ -28,10 +29,10 @@ export function DialogPage() {
               <Field label="Name">
                 <Input defaultValue="Weekly review" />
               </Field>
-              <div className="dialog-actions">
+              <DialogActions>
                 <Button variant="ghost">Cancel</Button>
                 <Button>Save</Button>
-              </div>
+              </DialogActions>
             </DialogContent>
           </Dialog>
         </Cell>
@@ -40,13 +41,13 @@ export function DialogPage() {
             <AlertDialogTrigger render={<Button variant="destructive" />}>
               Delete plan
             </AlertDialogTrigger>
-            <DialogContent className="delete-plan-dialog">
+            <DialogContent>
               <DialogTitle>Delete this plan?</DialogTitle>
               <DialogDescription>It stops running and can’t be restored.</DialogDescription>
-              <div className="delete-plan-actions">
+              <DialogActions>
                 <Button variant="ghost">Cancel</Button>
                 <Button variant="destructive">Delete</Button>
-              </div>
+              </DialogActions>
             </DialogContent>
           </AlertDialog>
         </Cell>
@@ -56,9 +57,9 @@ export function DialogPage() {
             <DialogContent>
               <DialogTitle>Connect Gmail</DialogTitle>
               <Notice kind="error">Google refused the sign-in: access_denied.</Notice>
-              <div className="dialog-actions">
+              <DialogActions>
                 <Button>Try again</Button>
-              </div>
+              </DialogActions>
             </DialogContent>
           </Dialog>
         </Cell>

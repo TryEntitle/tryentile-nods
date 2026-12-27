@@ -19,7 +19,13 @@ import {
 import { useSettingsDraft } from './settings-drafts';
 import { VaultBackButton, VaultEntryIcon, VaultSurface, VaultTitle } from './vault-surface';
 import { Button } from '../ui/button';
-import { AlertDialog, DialogContent, DialogDescription, DialogTitle } from '../ui/dialog';
+import {
+  AlertDialog,
+  DialogActions,
+  DialogContent,
+  DialogDescription,
+  DialogTitle,
+} from '../ui/dialog';
 import { Loading } from '../ui/loading';
 import { Notice } from '../ui/notice';
 import './vault-details.css';
@@ -633,7 +639,7 @@ export function VaultDetails({
           <DialogTitle>Delete this {item}?</DialogTitle>
           <DialogDescription>{removal}</DialogDescription>
           {error && <Notice>{error}</Notice>}
-          <div ref={footer} className="vault-confirm-actions">
+          <DialogActions ref={footer}>
             <Button
               variant="secondary"
               disabled={saving}
@@ -647,7 +653,7 @@ export function VaultDetails({
             <Button variant="destructive" disabled={saving} onClick={() => void remove()}>
               {saving ? 'Deleting…' : `Delete ${item}`}
             </Button>
-          </div>
+          </DialogActions>
         </DialogContent>
       </AlertDialog>
     </VaultSurface>

@@ -100,6 +100,7 @@ export function ClayAvatarDialog({
   return (
     <Dialog open={open} onOpenChange={(next) => !busy && onOpenChange(next)}>
       <DialogContent
+        bare
         className="clay-dialog"
         aria-describedby={undefined}
         finalFocus={finalFocus}

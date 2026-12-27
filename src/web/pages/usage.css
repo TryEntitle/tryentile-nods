@@ -116,16 +116,6 @@
 .usage-limit-dialog {
   max-width: 400px;
 }
-.usage-limit-dialog .notice {
-  margin-top: 12px;
-}
-.usage-limit-actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 8px;
-  margin-top: 24px;
-}
 .usage-limit-actions > .button-ghost {
   margin-right: auto;
 }

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { LinkIcon } from '../ui/icons';
 import { api, errorMessage } from '../lib/api';
 import { Button } from '../ui/button';
-import { Dialog, DialogContent, DialogDescription, DialogTitle } from '../ui/dialog';
+import { Dialog, DialogActions, DialogContent, DialogDescription, DialogTitle } from '../ui/dialog';
 import { Field } from '../ui/field';
 import { Input } from '../ui/input';
 import { Notice } from '../ui/notice';
@@ -102,9 +102,11 @@ export function ManualMcpDialog({
             />
           </Field>
           {error && <Notice>{error}</Notice>}
-          <Button type="submit" disabled={saving}>
-            {saving ? 'Checking server…' : 'Continue'}
-          </Button>
+          <DialogActions>
+            <Button type="submit" disabled={saving}>
+              {saving ? 'Checking server…' : 'Continue'}
+            </Button>
+          </DialogActions>
         </form>
       </DialogContent>
     </Dialog>

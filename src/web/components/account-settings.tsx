@@ -13,7 +13,7 @@ import { ArrowUpRightIcon, CheckIcon, CopyIcon } from '../ui/icons';
 import type { AccountControls, AccountTab } from './account-menu';
 import { Switch } from '../ui/switch';
 import { Button } from '../ui/button';
-import { Dialog, DialogContent, DialogDescription, DialogTitle } from '../ui/dialog';
+import { Dialog, DialogActions, DialogContent, DialogDescription, DialogTitle } from '../ui/dialog';
 import { Notice } from '../ui/notice';
 import { DataSharing } from './data-sharing';
 import { SettingRow } from '../ui/setting-row';
@@ -259,6 +259,7 @@ export function AccountSettings({
         }}
       >
         <DialogContent
+          bare
           className="account-settings settings-dialog"
           initialFocus={() => document.getElementById(`${id}-${selected.id}`)}
           finalFocus={false}
@@ -626,7 +627,7 @@ export function AccountSettings({
                 ))}
               </dl>
               {error && <Notice>{error}</Notice>}
-              <div className="dialog-actions">
+              <DialogActions>
                 <Button
                   variant="ghost"
                   disabled={busy}
@@ -644,7 +645,7 @@ export function AccountSettings({
                 <Button disabled={busy} onClick={() => void saveAll(leaving)}>
                   {saving ? 'Saving…' : leaving ? 'Save and continue' : 'Save changes'}
                 </Button>
-              </div>
+              </DialogActions>
             </DialogContent>
           </Dialog>
         </DialogContent>

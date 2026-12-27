@@ -48,7 +48,7 @@ import {
 import { memoryImportPrompt, parseMemoryImport, type ImportedNote } from '../lib/memory-import';
 import { Switch } from '../ui/switch';
 import { Button } from '../ui/button';
-import { Dialog, DialogContent, DialogDescription, DialogTitle } from '../ui/dialog';
+import { Dialog, DialogActions, DialogContent, DialogDescription, DialogTitle } from '../ui/dialog';
 import { Field } from '../ui/field';
 import { Input, Textarea } from '../ui/input';
 import { Loading } from '../ui/loading';
@@ -1019,7 +1019,17 @@ function ImportSkill({
           <div className="memory-form">
             <AddedSkillReview preview={preview} />
             {error && <Notice>{error}</Notice>}
-            <div className="memory-actions">
+            <DialogActions>
+              <Button
+                variant="ghost"
+                disabled={busy}
+                onClick={() => {
+                  setPreview(null);
+                  setError('');
+                }}
+              >
+                Back
+              </Button>
               <Button
                 disabled={busy}
                 onClick={() =>
@@ -1044,17 +1054,7 @@ function ImportSkill({
               >
                 {preview.replaces ? 'Update skill' : 'Add skill'}
               </Button>
-              <Button
-                variant="ghost"
-                disabled={busy}
-                onClick={() => {
-                  setPreview(null);
-                  setError('');
-                }}
-              >
-                Back
-              </Button>
-            </div>
+            </DialogActions>
           </div>
         ) : (
           <form
@@ -1136,9 +1136,11 @@ function ImportSkill({
               />
             </Field>
             {error && <Notice>{error}</Notice>}
-            <Button type="submit" disabled={busy || !text.trim()}>
-              Review
-            </Button>
+            <DialogActions>
+              <Button type="submit" disabled={busy || !text.trim()}>
+                Review
+              </Button>
+            </DialogActions>
           </form>
         )}
       </DialogContent>
@@ -1205,12 +1207,14 @@ function AddSkill({
             />
           </Field>
           {error && <Notice>{error}</Notice>}
-          <Button
-            type="submit"
-            disabled={busy || !title.trim() || !description.trim() || !body.trim()}
-          >
-            Save skill
-          </Button>
+          <DialogActions>
+            <Button
+              type="submit"
+              disabled={busy || !title.trim() || !description.trim() || !body.trim()}
+            >
+              Save skill
+            </Button>
+          </DialogActions>
         </form>
       </DialogContent>
     </Dialog>
@@ -1281,14 +1285,14 @@ function AddNote({
             />
           </Field>
           {error && <Notice>{error}</Notice>}
-          <div className="dialog-actions">
+          <DialogActions>
             <Button variant="ghost" disabled={busy} onClick={onClose}>
               Cancel
             </Button>
             <Button type="submit" disabled={busy || !text.trim()}>
               {busy ? 'Adding…' : 'Add note'}
             </Button>
-          </div>
+          </DialogActions>
         </form>
       </DialogContent>
     </Dialog>
@@ -1395,11 +1399,11 @@ function ImportNotes({
           </p>
         )}
         {result ? (
-          <div className="memory-form">
+          <DialogActions>
             <Button autoFocus onClick={onFinish}>
               Continue using Nod
             </Button>
-          </div>
+          </DialogActions>
         ) : (
           <form className="memory-form" onSubmit={submit}>
             {reviewing ? (
@@ -1472,7 +1476,7 @@ function ImportNotes({
             )}
             {error && <Notice>{error}</Notice>}
             {(reviewing || text.trim()) && (
-              <div className="memory-import-actions">
+              <DialogActions>
                 {reviewing && (
                   <Button
                     type="button"
@@ -1493,7 +1497,7 @@ function ImportNotes({
                       : 'Review notes'
                     : `${reviewing ? 'Import' : 'Review'} ${noteCount(kept.length)}`}
                 </Button>
-              </div>
+              </DialogActions>
             )}
           </form>
         )}

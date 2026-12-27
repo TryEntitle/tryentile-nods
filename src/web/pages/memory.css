@@ -248,9 +248,6 @@
 .memory-dialog {
   width: min(480px, calc(100vw - 32px));
 }
-.memory-dialog > h2 {
-  margin-bottom: 20px;
-}
 .memory-short-input {
   width: min(220px, 100%);
 }
@@ -309,13 +306,6 @@
 .memory-import-note.is-removed span {
   color: var(--color-text-tertiary);
   text-decoration: line-through;
-}
-.memory-import-actions {
-  display: flex;
-  gap: 8px;
-}
-.memory-import-actions > :last-child {
-  flex: 1;
 }
 .memory-import-prompt {
   display: grid;

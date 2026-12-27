@@ -26,6 +26,7 @@ import { Button, ButtonLink } from '../ui/button';
 import {
   AlertDialog,
   Dialog,
+  DialogActions,
   DialogContent,
   DialogDescription,
   DialogTitle,
@@ -635,7 +636,7 @@ export function Channels() {
               Nod will stop receiving messages here. You can connect again later.
             </DialogDescription>
             {removeError && <Notice>{removeError}</Notice>}
-            <div className="channel-remove-actions">
+            <DialogActions>
               <Button
                 data-keep-channel
                 variant="secondary"
@@ -647,7 +648,7 @@ export function Channels() {
               <Button variant="destructive" disabled={busy} onClick={() => void disconnect()}>
                 {busy ? 'Disconnecting…' : 'Disconnect'}
               </Button>
-            </div>
+            </DialogActions>
           </DialogContent>
         </AlertDialog>
         <Dialog
@@ -753,7 +754,7 @@ export function Channels() {
                 {editing === 'telegram' && telegramUrl ? (
                   <TelegramChat key={telegramUrl} url={telegramUrl} />
                 ) : editing === 'whatsapp' ? (
-                  <div className="dialog-actions app-manage-actions">
+                  <DialogActions className="app-manage-actions">
                     <Button
                       variant="secondary"
                       disabled={busy}
@@ -765,7 +766,7 @@ export function Channels() {
                     >
                       Update connection
                     </Button>
-                  </div>
+                  </DialogActions>
                 ) : null}
               </>
             ) : editing === 'telegram' ? (
@@ -788,7 +789,7 @@ export function Channels() {
                   onVerify={(event) => void submit(event)}
                   onNewLink={() => void newTelegramLink()}
                 />
-                <div className="channel-wizard-actions">
+                <DialogActions>
                   {telegramSetup?.enabled && (
                     <Button
                       variant="ghost"
@@ -807,7 +808,7 @@ export function Channels() {
                       {loading ? 'Retrying…' : 'Retry loading'}
                     </Button>
                   )}
-                </div>
+                </DialogActions>
               </>
             ) : !whatsappCloud ? (
               <>
@@ -869,7 +870,7 @@ export function Channels() {
                       onPolicy={setPolicy}
                     />
                   </div>
-                  <div className="channel-wizard-actions">
+                  <DialogActions>
                     <Button
                       type="button"
                       variant="ghost"
@@ -887,7 +888,7 @@ export function Channels() {
                           : 'Continue'}
                       {!busy && step < whatsappSteps.length - 1 && <ArrowRightIcon />}
                     </Button>
-                  </div>
+                  </DialogActions>
                 </form>
               </>
             )}

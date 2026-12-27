@@ -68,7 +68,7 @@ export default function MeetNods({ onDone, onCreate }: { onDone(): void; onCreat
   };
   return (
     <Dialog open onOpenChange={(open) => !open && answer('close')}>
-      <DialogContent className="meet-nods">
+      <DialogContent bare className="meet-nods">
         <Parade />
         <div className="meet-nods-body">
           <div className="meet-nods-head">

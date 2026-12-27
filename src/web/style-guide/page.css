@@ -208,7 +208,7 @@
   font-size: var(--font-size-title);
 }
 
-.gallery-section h3 {
+.gallery-section > h3 {
   margin: 8px 0 0;
   color: var(--color-text-secondary);
   font-size: var(--font-size-body);

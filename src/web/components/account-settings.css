@@ -218,7 +218,6 @@
   max-height: min(400px, 45dvh);
   overflow-y: auto;
   scrollbar-width: thin;
-  margin: 20px 0;
 }
 .settings-change-list > div {
   display: grid;
@@ -248,12 +247,6 @@
 }
 .settings-change-list strong {
   font-weight: 450;
-}
-.settings-review-dialog .dialog-actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 8px;
 }
 @keyframes settings-appear {
   from {

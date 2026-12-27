@@ -4,6 +4,7 @@ import { Button } from '../../ui/button';
 import {
   AlertDialog,
   AlertDialogTrigger,
+  DialogActions,
   DialogContent,
   DialogDescription,
   DialogTitle,
@@ -39,24 +40,24 @@ export function ResetChat({ onReset }: { onReset(): Promise<unknown> }) {
           <ArrowCounterClockwiseIcon size="nav" />
         </AlertDialogTrigger>
       </Tooltip>
-      <DialogContent className="delete-plan-dialog">
+      <DialogContent>
         <DialogTitle>Reset chat?</DialogTitle>
         <DialogDescription>
           Starts an empty chat and forgets every memory note and learned skill.
-          <span>
-            Running work stops. Past tasks, files, connected accounts, schedules and settings stay.
-            Dev mode only.
-          </span>
         </DialogDescription>
+        <p>
+          Running work stops. Past tasks, files, connected accounts, schedules and settings stay.
+          Dev mode only.
+        </p>
         {error && <Notice kind="error">{error}</Notice>}
-        <div className="delete-plan-actions">
+        <DialogActions>
           <Button variant="ghost" disabled={busy} onClick={() => setOpen(false)}>
             Cancel
           </Button>
           <Button variant="destructive" disabled={busy} onClick={() => void reset()}>
             {busy ? 'Resetting…' : 'Reset chat'}
           </Button>
-        </div>
+        </DialogActions>
       </DialogContent>
     </AlertDialog>
   );

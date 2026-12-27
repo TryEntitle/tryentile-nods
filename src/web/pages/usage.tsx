@@ -28,7 +28,14 @@ import {
 } from '../lib/date-format';
 import { SettingRow } from '../ui/setting-row';
 import { Button } from '../ui/button';
-import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from '../ui/dialog';
+import {
+  Dialog,
+  DialogActions,
+  DialogContent,
+  DialogDescription,
+  DialogTitle,
+  DialogTrigger,
+} from '../ui/dialog';
 import { Loading } from '../ui/loading';
 import { Notice } from '../ui/notice';
 import { SubpageHeading } from '../components/settings-subpage';
@@ -240,7 +247,7 @@ function LimitForm({
           </NumberField.Root>
         </div>
         {error && <Notice>{error}</Notice>}
-        <div className="usage-limit-actions">
+        <DialogActions className="usage-limit-actions">
           {optional && saved !== null && (
             <Button type="button" variant="ghost" disabled={busy} onClick={() => void save(null)}>
               Remove limit
@@ -252,7 +259,7 @@ function LimitForm({
           <Button type="submit" disabled={busy}>
             {busy ? 'Saving…' : 'Save'}
           </Button>
-        </div>
+        </DialogActions>
       </form>
     </>
   );

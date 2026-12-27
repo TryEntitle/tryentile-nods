@@ -142,6 +142,7 @@ export function ChatTools({ enabled = true, ...items }: SearchItems & { enabled?
         }}
       >
         <DialogContent
+          bare
           className="chat-search-dialog"
           closeButton={false}
           data-analytics-private

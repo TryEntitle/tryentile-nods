@@ -258,6 +258,8 @@ Short confirmations that leave on their own, such as a saved schedule or sent fe
 
 Confirm a delete, disconnect, reset or discard with `AlertDialog` and `DialogContent` from `ui/dialog.tsx`. A click outside doesn't dismiss it, so the person answers with a button or Escape.
 
+`DialogContent` spaces its direct children and a direct `form`, so don't set margins on a dialog's title, text, notices, fields or buttons. Put the buttons in `DialogActions`, with the main action last. A dialog that draws its own frame, such as Settings or an editor, passes `bare` and lays out its content itself.
+
 Don't set a `z-index` on a dialog, menu, picker, popover or tooltip that opens outside `#root`, which is where Base UI's portals put them. `#root` is isolated, so a `z-index` inside the page never competes with these popups, and Base UI places each one after the one it opened from, so the newest is on top.
 
 Two cases do need a `z-index`:

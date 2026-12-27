@@ -20,23 +20,6 @@
   align-items: center;
   gap: 4px;
 }
-.delete-plan-dialog {
-  max-width: 440px;
-  padding: 24px;
-}
-.delete-plan-dialog [id] > span {
-  display: block;
-  margin-top: 12px;
-  color: var(--color-text-secondary);
-  font-size: var(--font-size-body);
-}
-.delete-plan-actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 8px;
-  margin-top: 24px;
-}
 @media (max-width: 550px) {
   .content-page.secondary-page {
     padding: 24px var(--page-inline) 40px;

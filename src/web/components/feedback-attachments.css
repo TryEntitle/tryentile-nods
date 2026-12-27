@@ -376,20 +376,8 @@
 .feedback-image-discard {
   width: min(380px, calc(100vw - 32px));
 }
-.feedback-image-discard h2 {
-  margin: 0;
+.feedback-image-discard > h2 {
   padding-right: 24px;
-  font-size: var(--font-size-title);
-}
-.feedback-image-discard p {
-  margin: 0;
-  color: var(--color-text-tertiary);
-  font-size: var(--font-size-body);
-}
-.feedback-image-discard > div {
-  display: flex;
-  justify-content: flex-end;
-  gap: 8px;
 }
 @media (hover: none) {
   .feedback-thumbnail-edit {

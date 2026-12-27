@@ -1,6 +1,12 @@
 import { useState } from 'react';
 import { Button } from '../ui/button';
-import { AlertDialog, DialogContent, DialogDescription, DialogTitle } from '../ui/dialog';
+import {
+  AlertDialog,
+  DialogActions,
+  DialogContent,
+  DialogDescription,
+  DialogTitle,
+} from '../ui/dialog';
 import { Notice } from '../ui/notice';
 import Select, { type SelectOption } from '../ui/select';
 import { SettingRow } from '../ui/setting-row';
@@ -76,21 +82,21 @@ export function ToolOutputRetention({
           if (!open) cancel();
         }}
       >
-        <DialogContent className="delete-plan-dialog">
+        <DialogContent>
           <DialogTitle>Delete older tool outputs?</DialogTitle>
           <DialogDescription>
             Nod will start permanently deleting saved tool outputs older than {next} days, including
             existing ones. It keeps any that a chat still needs. This can’t be undone.
           </DialogDescription>
           {error && <Notice>{error}</Notice>}
-          <div className="delete-plan-actions">
+          <DialogActions>
             <Button variant="ghost" disabled={busy} onClick={cancel}>
               Cancel
             </Button>
             <Button variant="destructive" disabled={busy} onClick={() => void save(next)}>
               {busy ? 'Saving…' : 'Delete outputs'}
             </Button>
-          </div>
+          </DialogActions>
         </DialogContent>
       </AlertDialog>
     </section>

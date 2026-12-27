@@ -235,18 +235,7 @@
   font-size: var(--font-size-heading);
 }
 .vault-confirm > p {
-  margin-bottom: 0;
-  font-size: var(--font-size-body);
   overflow-wrap: anywhere;
-}
-.vault-confirm > .notice {
-  margin-top: 12px;
-}
-.vault-confirm-actions {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-  margin-top: 16px;
 }
 .vault-page.is-detail .vault-detail-column {
   max-width: 560px;
@@ -399,15 +388,6 @@ button.vault-use:focus-visible {
 .vault-dialog {
   width: min(480px, calc(100vw - 32px));
 }
-.vault-dialog form {
-  display: grid;
-  gap: 16px;
-  margin-top: 24px;
-}
-.vault-dialog form > .button {
-  justify-self: end;
-  margin-top: 8px;
-}
 .vault-dialog form > p {
   color: var(--color-text-tertiary);
   font-size: var(--font-size-body);
@@ -415,7 +395,6 @@ button.vault-use:focus-visible {
 .vault-dialog form > .vault-import-file {
   position: relative;
   justify-self: start;
-  margin-top: 0;
   max-width: 100%;
   overflow: hidden;
   text-overflow: ellipsis;

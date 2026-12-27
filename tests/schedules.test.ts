@@ -3368,16 +3368,13 @@ test('scheduled controls reconcile pause and delete after a client timeout', asy
   );
   assert.equal(switchState(), 'ready');
   await click('button[aria-label="Delete schedule Delayed schedule"]');
-  await click('.delete-plan-actions button.button-destructive');
-  assert.match(
-    dom.window.document.querySelector('.delete-plan-dialog')?.textContent ?? '',
-    /Deleting/,
-  );
+  await click('.dialog-actions button.button-destructive');
+  assert.match(dom.window.document.querySelector('.dialog-content')?.textContent ?? '', /Deleting/);
   await waitFor(
-    () => dom.window.document.querySelector('.delete-plan-dialog') === null,
+    () => dom.window.document.querySelector('.dialog-content') === null,
     'initial deletion',
   );
-  assert.equal(dom.window.document.querySelector('.delete-plan-dialog'), null);
+  assert.equal(dom.window.document.querySelector('.dialog-content'), null);
   assert.deepEqual(mutations, ['PATCH', 'DELETE']);
   current = schedule;
   mutationDelay = 1200;
@@ -3398,44 +3395,44 @@ test('scheduled controls reconcile pause and delete after a client timeout', asy
   assert.ok(reads > beforeReads);
   assert.deepEqual(mutations, ['PATCH', 'DELETE', 'PATCH']);
   await click('button[aria-label="Delete schedule Delayed schedule"]');
-  await click('.delete-plan-actions button.button-destructive');
+  await click('.dialog-actions button.button-destructive');
   await waitFor(
-    () => current === null && dom.window.document.querySelector('.delete-plan-dialog') === null,
+    () => current === null && dom.window.document.querySelector('.dialog-content') === null,
     'deletion after client timeout',
   );
-  assert.equal(dom.window.document.querySelector('.delete-plan-dialog'), null);
+  assert.equal(dom.window.document.querySelector('.dialog-content'), null);
   assert.equal(current, null);
   assert.deepEqual(mutations, ['PATCH', 'DELETE', 'PATCH', 'DELETE']);
   current = schedule;
   holdNextMutation = true;
   await click('button[aria-label="Delete schedule Delayed schedule"]');
-  await click('.delete-plan-actions button.button-destructive');
+  await click('.dialog-actions button.button-destructive');
   await waitFor(
     () =>
       dom.window.document
-        .querySelector('.delete-plan-dialog')
+        .querySelector('.dialog-content')
         ?.textContent?.includes('The deletion may still finish.') === true,
     'unresolved deletion',
   );
   assert.match(
-    dom.window.document.querySelector('.delete-plan-dialog')?.textContent ?? '',
+    dom.window.document.querySelector('.dialog-content')?.textContent ?? '',
     /deletion may still finish/i,
   );
   assert.equal(
     dom.window.document
-      .querySelector('.delete-plan-actions button.button-destructive')
+      .querySelector('.dialog-actions button.button-destructive')
       ?.hasAttribute('disabled'),
     true,
   );
   assert.deepEqual(mutations, ['PATCH', 'DELETE', 'PATCH', 'DELETE']);
   assert.equal(current, schedule);
   await release();
-  await click('.delete-plan-actions button.button-secondary');
+  await click('.dialog-actions button.button-secondary');
   await waitFor(
-    () => dom.window.document.querySelector('.delete-plan-dialog') === null,
+    () => dom.window.document.querySelector('.dialog-content') === null,
     'confirmed late deletion',
   );
-  assert.equal(dom.window.document.querySelector('.delete-plan-dialog'), null);
+  assert.equal(dom.window.document.querySelector('.dialog-content'), null);
   assert.equal(current, null);
   assert.deepEqual(mutations, ['PATCH', 'DELETE', 'PATCH', 'DELETE', 'DELETE']);
   current = schedule;
@@ -3466,11 +3463,11 @@ test('scheduled controls reconcile pause and delete after a client timeout', asy
   current = schedule;
   holdNextMutation = true;
   await click('button[aria-label="Delete schedule Delayed schedule"]');
-  await click('.delete-plan-actions button.button-destructive');
+  await click('.dialog-actions button.button-destructive');
   await waitFor(
     () =>
       dom.window.document
-        .querySelector('.delete-plan-dialog')
+        .querySelector('.dialog-content')
         ?.textContent?.includes('The deletion may still finish.') === true,
     'unresolved deletion before retry',
   );
@@ -3479,7 +3476,7 @@ test('scheduled controls reconcile pause and delete after a client timeout', asy
   await clickButton('Check status');
   await waitFor(() => Boolean(buttonByText('Try deleting again')), 'qualified deletion retry');
   assert.equal(
-    [...dom.window.document.querySelectorAll<HTMLButtonElement>('.delete-plan-actions button')]
+    [...dom.window.document.querySelectorAll<HTMLButtonElement>('.dialog-actions button')]
       .find((button) => button.textContent?.trim() === 'Delete schedule')
       ?.hasAttribute('disabled'),
     true,
@@ -3487,11 +3484,11 @@ test('scheduled controls reconcile pause and delete after a client timeout', asy
   mutationDelay = 650;
   await clickButton('Try deleting again');
   await waitFor(
-    () => current === null && dom.window.document.querySelector('.delete-plan-dialog') === null,
+    () => current === null && dom.window.document.querySelector('.dialog-content') === null,
     'retried deletion',
   );
   assert.equal(current, null);
-  assert.equal(dom.window.document.querySelector('.delete-plan-dialog'), null);
+  assert.equal(dom.window.document.querySelector('.dialog-content'), null);
   await release();
   assert.deepEqual(mutations, ['PATCH', 'DELETE', 'PATCH', 'DELETE', 'DELETE', 'PATCH', 'DELETE']);
   assert.equal(attempts.filter((method) => method === 'DELETE').length, 5);
