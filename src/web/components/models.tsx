@@ -1554,7 +1554,7 @@ export function ModelPicker({
       capabilities: modelCapabilities(item).map((capability) => capability.label),
       notes: modelNotes(source, item),
     });
-  const shownKey = highlighted ?? selectedKey;
+  const shownKey = highlighted ?? '';
   const shownInfo = !narrow && open ? info.get(shownKey) : undefined;
   useEffect(() => {
     if (results.current) results.current.scrollTop = 0;
