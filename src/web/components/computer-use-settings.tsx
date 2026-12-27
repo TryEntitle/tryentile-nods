@@ -86,7 +86,7 @@ export function ComputerUseSettings({ hidden, titleId }: { hidden: boolean; titl
       view === 'main'
         ? container.current?.querySelector<HTMLElement>(`[data-subpage="${viewPath(previous)}"]`)
         : container.current?.querySelector<HTMLElement>('h2');
-    target?.focus({ preventScroll: true });
+    target?.focus();
   }, [view, hidden]);
 
   if (view !== 'main')
@@ -245,6 +245,7 @@ function AppsSettings() {
 function BlockedApps() {
   const { data, loadError, busy, error, setError, save } = useStatus();
   const names = usePageData<{ names: Record<string, string> }>(namesPath).data?.names;
+  const apps = (data?.keptOut ?? []).map((bundle) => ({ bundle, name: names?.[bundle] ?? bundle }));
   return (
     <>
       <p className="computer-use-intro">
@@ -254,8 +255,9 @@ function BlockedApps() {
       {data && (
         <div className="computer-use-card">
           {!data.keptOut.length && <SettingRow compact label="No blocked apps" />}
-          {data.keptOut.map((bundle) => {
-            const name = names?.[bundle] ?? bundle;
+          {apps.map(({ bundle, name: shownName }) => {
+            const shared = apps.some((app) => app.bundle !== bundle && app.name === shownName);
+            const name = shared ? `${shownName} (${bundle})` : shownName;
             return (
               <SettingRow key={bundle} compact label={name}>
                 <Button
