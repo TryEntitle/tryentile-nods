@@ -2,8 +2,8 @@ import i18next from 'i18next';
 import ICU from 'i18next-icu';
 import { createRequire } from 'node:module';
 import {
+  canonicalLanguage,
   fallbackLanguage,
-  isLanguageCode,
   languages,
   type LanguageCode,
 } from '../shared/locales/index.ts';
@@ -67,7 +67,7 @@ void instance.init({
 export type ServerText = ReturnType<typeof instance.getFixedT>;
 
 export function serverTexts(language: string | null | undefined): ServerText {
-  const code = isLanguageCode(language) ? language : fallbackLanguage;
+  const code = canonicalLanguage(language) ?? fallbackLanguage;
   if (!loadedLanguages.has(code)) {
     const catalog = loadCatalog(code);
     for (const namespace of namespaces)
@@ -80,11 +80,11 @@ export function serverTexts(language: string | null | undefined): ServerText {
 let ownerLanguage: string | null = null;
 
 export function setOwnerLanguage(language: string | null | undefined) {
-  ownerLanguage = isLanguageCode(language) ? language : null;
+  ownerLanguage = canonicalLanguage(language);
 }
 
 export function ownerTextLanguage(): LanguageCode {
-  return isLanguageCode(ownerLanguage) ? ownerLanguage : fallbackLanguage;
+  return canonicalLanguage(ownerLanguage) ?? fallbackLanguage;
 }
 
 export function ownerFormatLocale(): string {
@@ -94,6 +94,13 @@ export function ownerFormatLocale(): string {
 
 export function ownerText(): ServerText {
   return serverTexts(ownerLanguage);
+}
+
+export function localizedError(key: string, statusCode?: number) {
+  return Object.assign(new Error(ownerText()(key)), {
+    ...(statusCode === undefined ? {} : { statusCode }),
+    messageKey: key,
+  });
 }
 
 export default instance;

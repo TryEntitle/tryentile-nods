@@ -1074,7 +1074,8 @@
     "showInFolder": "Visa i mapp",
     "useInMessage": "Använd {name} i meddelande",
     "pdfFile": "PDF",
-    "csvFile": "CSV filen"
+    "csvFile": "CSV filen",
+    "copyLinkAddress": "Kopiera Länkens URL"
   },
   "format": {
     "bold": "Fet",
@@ -1408,7 +1409,11 @@
       "onceNeedsExact": "Ett engångsschema behöver ett exakt datum och en exakt tid, med UTC-offset.",
       "runHasObservation": "Den här körningen har redan en sparad observation.",
       "watchRecurringOnly": "Bara ett återkommande schema kan övervaka konton.",
-      "watchUnavailable": "Ett av kontona har ingen ändringssignal, så det här schemat kan inte hoppa över oförändrade körningar. Spara det utan övervakning."
+      "watchUnavailable": "Ett av kontona har ingen ändringssignal, så det här schemat kan inte hoppa över oförändrade körningar. Spara det utan övervakning.",
+      "notFound": "Det här schemat finns inte här längre.",
+      "runNotFound": "Hittade inte.",
+      "runInProgress": "This schedule already has a run in progress or waiting for your answer.",
+      "changed": "Schemat har ändrats. Granska dess aktuella inställningar innan du försöker igen."
     },
     "thread": {
       "bugReportTitle": "Felrapport för Nod-teamet",
@@ -1559,7 +1564,10 @@
       "skillRules": "Endast en färdighet har en typ, bara en tillagd färdighet har en källa, och endast en inlärd färdighet har en förändring och en chatt.",
       "failedToolReason": "Endast ett misslyckat verktygsanrop har en felorsak.",
       "paymentOperationUnknown": "Den privata betalningsoperationen avslutades inte. Kortuppgifter eller betalningen kan ha nått {site}. Kontrollera order- och betalningsstatus. Upprepa inte denna operation.",
-      "paymentOperationUnknownDetail": "Den privata betalningsoperationen avslutades inte. Kortuppgifter eller betalningen kan ha nått {site}. {error} Kontrollera order- och betalningsstatus. Upprepa inte denna operation."
+      "paymentOperationUnknownDetail": "Den privata betalningsoperationen avslutades inte. Kortuppgifter eller betalningen kan ha nått {site}. {error} Kontrollera order- och betalningsstatus. Upprepa inte denna operation.",
+      "chooseFileUpload": "Välj en fil",
+      "chooseFileSave": "Välj en fil",
+      "botRemoved": "This bot was removed."
     }
   },
   "session": {
@@ -2099,5 +2107,6 @@
     "saving": "Sparar…",
     "save": "Spara",
     "cancel": "Avbryt"
-  }
+  },
+  "saving": "Sparar…"
 }

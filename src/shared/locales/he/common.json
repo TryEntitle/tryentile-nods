@@ -16,8 +16,8 @@
   "resizeSidebar": "שינוי גודל סרגל הצד",
   "tryAgain": "לנסות שוב",
   "audioMessage": "הודעה קולית",
-  "messagesCount": "{count, plural, one {# הודעה} other {# הודעות}}",
-  "commandsCount": "{count, plural, one {# פקודה} other {# פקודות}}",
+  "messagesCount": "{count, plural, one {# הודעה} other {# הודעות} two {# הודעות}}",
+  "commandsCount": "{count, plural, one {# פקודה} other {# פקודות} two {# פקודות}}",
   "navigateKeys": "↑ ↓ ניווט",
   "noCommands": "לא נמצאו פקודות.",
   "noMessagesFound": "אין הודעות תואמות",
@@ -82,8 +82,8 @@
   "back": "חזרה",
   "chat": {
     "backToLatest": "חזרה לאחרונה",
-    "backToLatestCount": "חזרה לאחרונה, {count, plural, one {# תגובה חדשה} other {# תגובות חדשות}}",
-    "newReplies": "{count, plural, one {# תגובה חדשה} other {# תגובות חדשות}}",
+    "backToLatestCount": "חזרה לאחרונה, {count, plural, one {# תגובה חדשה} other {# תגובות חדשות} two {# תגובות חדשות}}",
+    "newReplies": "{count, plural, one {# תגובה חדשה} other {# תגובות חדשות} two {# תגובות חדשות}}",
     "newRepliesPlus": "99+ תגובות חדשות",
     "returnToPrevious": "חזרה למיקום הקודם",
     "repeats": "חזרות",
@@ -144,7 +144,7 @@
     "taskFailed": "{title} נכשל",
     "taskNeedsYou": "{title} זקוק לכם",
     "taskRunning": "{title} פועל",
-    "tasksRunning": "{count, plural, one {# משימה פועלת} other {# משימות פועלות}}",
+    "tasksRunning": "{count, plural, one {# משימה פועלת} other {# משימות פועלות} two {# משימות פועלות}}",
     "unreadNotFound": "לא ניתן היה למצוא את ההודעה הראשונה שלא נקראה.",
     "retry": "ניסיון חוזר",
     "findingNew": "מציאת הודעות חדשות",
@@ -647,7 +647,7 @@
     "joinAnd": " ו־",
     "joinComma": ", ",
     "moreIdeas": "אם תרצה רעיונות נוספים, פשוט בקש ממני.",
-    "offerClose": "{count, plural, one {חבר אותה ואני יכול לעזור גם במה שקורה שם.} other {חבר אותם ואני יכול לעזור גם במה שקורה שם.}}"
+    "offerClose": "{count, plural, one {חבר אותה ואני יכול לעזור גם במה שקורה שם.} other {חבר אותם ואני יכול לעזור גם במה שקורה שם.} two {חבר אותם ואני יכול לעזור גם במה שקורה שם.}}"
   },
   "onboardingFrame": {
     "stepOf": "שלב {current} מתוך {total}",
@@ -676,7 +676,7 @@
     "no": "לא",
     "notRun": "לא בוצע",
     "pickOneOrMore": "בחרו אחד או יותר",
-    "selectedCount": "{count, plural, one {# נבחר} other {# נבחרו}}",
+    "selectedCount": "{count, plural, one {# נבחר} other {# נבחרו} two {# נבחרו}}",
     "sending": "שולח…",
     "sent": "נשלח",
     "skipStep": "דילוג על שלב זה",
@@ -735,14 +735,14 @@
     "fileContent": "תוכן הקובץ",
     "loadingPreview": "טוען תצוגה מקדימה",
     "page": "עמוד",
-    "pages": "{count, plural, one {# עמוד} other {# עמודים}}",
+    "pages": "{count, plural, one {# עמוד} other {# עמודים} two {# עמודים}}",
     "previewUnavailable": "התצוגה המקדימה אינה זמינה",
     "video": "וִידֵאוֹ"
   },
   "attachmentData": {
     "archiveEmpty": "הארכיון הזה ריק",
     "cellAria": "שורה {row}, עמודה {column}",
-    "changes": "{count, plural, one {# שינוי} other {# שינויים}}",
+    "changes": "{count, plural, one {# שינוי} other {# שינויים} two {# שינויים}}",
     "column": "עמודה",
     "convertTooLarge": "קובץ זה גדול מדי להמרה. אפשר להמיר קבצים עד 4MB.",
     "fileTooLarge": "הקובץ גדול מדי",
@@ -797,7 +797,7 @@
   "attachmentSlides": {
     "notPresentation": "זו אינה מצגת.",
     "slide": "שקופית {number}",
-    "slides": "{count, plural, one {# שקופית} other {# שקופיות}}"
+    "slides": "{count, plural, one {# שקופית} other {# שקופיות} two {# שקופיות}}"
   },
   "audioPlayer": {
     "changeSpeed": "שינוי מהירות הניגון",
@@ -1074,7 +1074,8 @@
     "showInFolder": "הצגה בתיקייה",
     "useInMessage": "שימוש ב-{name} בהודעה",
     "pdfFile": "PDF",
-    "csvFile": "קובץ CSV"
+    "csvFile": "קובץ CSV",
+    "copyLinkAddress": "העתקה כתובת קישור"
   },
   "format": {
     "bold": "מודגש",
@@ -1214,7 +1215,7 @@
     "titleResult": "לקבל גם את התוצאה בטלפון?"
   },
   "places": {
-    "count": "{count, plural, one {# מקום} other {# מקומות}}",
+    "count": "{count, plural, one {# מקום} other {# מקומות} two {# מקומות}}",
     "forName": "עבור {name}",
     "listAria": "מקומות",
     "map": "מפה",
@@ -1266,8 +1267,8 @@
     "openVisualAria": "פתיחת {title}",
     "pickOneOrMore": "בחרו אחד או יותר",
     "relativeLocations": "מיקומים יחסיים",
-    "reviewCount": "{count, plural, one {# ביקורת} other {# ביקורות}}",
-    "selectedCount": "{count, plural, one {# נבחר} other {# נבחרו}}",
+    "reviewCount": "{count, plural, one {# ביקורת} other {# ביקורות} two {# ביקורות}}",
+    "selectedCount": "{count, plural, one {# נבחר} other {# נבחרו} two {# נבחרו}}",
     "sendCount": "שליחה ({count})",
     "sendTo": "שליחה ל-{name}",
     "sending": "שולח…",
@@ -1408,7 +1409,11 @@
       "onceNeedsExact": "לוח זמנים חד-פעמי זקוק לתאריך ושעה מדויקים, כולל ההיסט של UTC.",
       "runHasObservation": "להרצה זו כבר יש תצפית שמורה.",
       "watchRecurringOnly": "רק לוח זמנים חוזר יכול לעקוב אחרי חשבונות.",
-      "watchUnavailable": "אחד החשבונות האלה אין אות שינוי, לכן לוח זמנים זה לא יכול לדלג על הרצות שלא השתנו. שמרו אותו בלי מעקב."
+      "watchUnavailable": "אחד החשבונות האלה אין אות שינוי, לכן לוח זמנים זה לא יכול לדלג על הרצות שלא השתנו. שמרו אותו בלי מעקב.",
+      "notFound": "התזמון הזה כבר לא כאן.",
+      "runNotFound": "לא נמצא.",
+      "runInProgress": "This schedule already has a run in progress or waiting for your answer.",
+      "changed": "לוח הזמנים השתנה. עברו על ההגדרות הנוכחיות לפני ניסיון חוזר."
     },
     "thread": {
       "bugReportTitle": "דוח באג לצוות Nod",
@@ -1448,8 +1453,8 @@
       "overLimit": ", מעל המגבלה שלכם",
       "runsTitle": "הרצות החודש הזה",
       "summary": "ב-7 הימים האחרונים, Nod ביצע {things}.{actions} הוא הוציא {spent}{beyond}.",
-      "summaryActions": "{count, plural, one { השתמש באפליקציות שלכם פעם אחת.} other { השתמש באפליקציות שלכם # פעמים.}}",
-      "summaryThings": "{count, plural, one {# דבר} other {# דברים}}",
+      "summaryActions": "{count, plural, one { השתמש באפליקציות שלכם פעם אחת.} other { השתמש באפליקציות שלכם # פעמים.} two { השתמש באפליקציות שלכם # פעמים.}}",
+      "summaryThings": "{count, plural, one {# דבר} other {# דברים} two {# דברים}}",
       "title": "שימוש ב-Nod"
     },
     "validation": {
@@ -1559,7 +1564,10 @@
       "skillRules": "רק למיומנות יש סוג, רק למיומנות נוספת יש מקור, ורק למיומנות נלמדת יש שינוי וצ'אט.",
       "failedToolReason": "רק לקריאת כלי נכשל יש סיבה לכישלון.",
       "paymentOperationUnknown": "פעולת התשלום הפרטית לא הסתיימה. ייתכן שפרטי הכרטיס או התשלום הגיעו ל-{site}. בדוק את מצב ההזמנה והתשלום. אל תחזור על פעולה זו.",
-      "paymentOperationUnknownDetail": "פעולת התשלום הפרטית לא הסתיימה. ייתכן שפרטי הכרטיס או התשלום הגיעו ל-{site}. {error} בדוק את מצב ההזמנה והתשלום. אל תחזור על פעולה זו."
+      "paymentOperationUnknownDetail": "פעולת התשלום הפרטית לא הסתיימה. ייתכן שפרטי הכרטיס או התשלום הגיעו ל-{site}. {error} בדוק את מצב ההזמנה והתשלום. אל תחזור על פעולה זו.",
+      "chooseFileUpload": "בחירת קובץ",
+      "chooseFileSave": "בחירת קובץ",
+      "botRemoved": "This bot was removed."
     }
   },
   "session": {
@@ -1591,7 +1599,7 @@
     "loadOsm": "טעינה מ-OpenStreetMap",
     "locationFile": "קובץ מיקום",
     "mapTitle": "מפת מיקום משותפת",
-    "moreContacts": "{count, plural, one {# איש קשר נוסף בקובץ} other {# אנשי קשר נוספים בקובץ}}",
+    "moreContacts": "{count, plural, one {# איש קשר נוסף בקובץ} other {# אנשי קשר נוספים בקובץ} two {# אנשי קשר נוספים בקובץ}}",
     "openOsm": "פתיחה ב-OpenStreetMap",
     "saveContact": "שמירת איש קשר",
     "sharedLocation": "מיקום משותף",
@@ -1669,8 +1677,8 @@
     "heading": "מעקב",
     "hide": "הסתרת מעקב",
     "inputSchema": "סכימת קלט",
-    "items": "{count, plural, one {# פריט} other {# פריטים}}",
-    "keys": "{count, plural, one {# מפתח} other {# מפתחות}}",
+    "items": "{count, plural, one {# פריט} other {# פריטים} two {# פריטים}}",
+    "keys": "{count, plural, one {# מפתח} other {# מפתחות} two {# מפתחות}}",
     "latestTurn": "הסיבוב האחרון",
     "latestTurnStatus": "הסיבוב האחרון · {status}",
     "loading": "טוען מעקב…",
@@ -2099,5 +2107,6 @@
     "saving": "שומר…",
     "save": "שמירה",
     "cancel": "ביטול"
-  }
+  },
+  "saving": "שומר…"
 }

@@ -1074,7 +1074,8 @@
     "showInFolder": "Megjelenítés mappában",
     "useInMessage": "{name} használata az üzenetben",
     "pdfFile": "PDF",
-    "csvFile": "CSV fájl"
+    "csvFile": "CSV fájl",
+    "copyLinkAddress": "Másolás Hivatkozás URL-címe"
   },
   "format": {
     "bold": "Félkövér",
@@ -1408,7 +1409,11 @@
       "onceNeedsExact": "Egyszeri ütemezéshez pontosan egy dátumra és időpontra van szükség, UTC-eltolással együtt.",
       "runHasObservation": "Ennek a futtatásnak már van mentett megfigyelése.",
       "watchRecurringOnly": "Csak ismétlődő ütemezés figyelheti a fiókokat.",
-      "watchUnavailable": "Ezeknek a fiókoknak az egyikénél nincs módosítási jel, ezért ez az ütemezés nem hagyhatja ki a változatlan futtatásokat. Mentse el figyelés nélkül."
+      "watchUnavailable": "Ezeknek a fiókoknak az egyikénél nincs módosítási jel, ezért ez az ütemezés nem hagyhatja ki a változatlan futtatásokat. Mentse el figyelés nélkül.",
+      "notFound": "Ez az ütemezés már nincs itt.",
+      "runNotFound": "Nem található.",
+      "runInProgress": "This schedule already has a run in progress or waiting for your answer.",
+      "changed": "Az ütemezés megváltozott. Az újrapróbálás előtt tekintse át aktuális beállításait."
     },
     "thread": {
       "bugReportTitle": "Hibajelentés a Nod csapatának",
@@ -1559,7 +1564,10 @@
       "skillRules": "Csak egy készségnek van típusa, csak egy hozzáadott készségnek van forrása, és csak a tanult készségnek van változása és csevegése.",
       "failedToolReason": "Csak a sikertelen szerszámhívásnak van hiba oka.",
       "paymentOperationUnknown": "A privát fizetési művelet nem fejeződött be. Előfordulhat, hogy a kártyaadatok vagy a fizetés elérte a következőt: {site}. Ellenőrizze a megrendelés és a fizetés állapotát. Ne ismételje meg ezt a műveletet.",
-      "paymentOperationUnknownDetail": "A privát fizetési művelet nem fejeződött be. Előfordulhat, hogy a kártyaadatok vagy a fizetés elérte a következőt: {site}. {error} Ellenőrizze a megrendelés és a fizetés állapotát. Ne ismételje meg ezt a műveletet."
+      "paymentOperationUnknownDetail": "A privát fizetési művelet nem fejeződött be. Előfordulhat, hogy a kártyaadatok vagy a fizetés elérte a következőt: {site}. {error} Ellenőrizze a megrendelés és a fizetés állapotát. Ne ismételje meg ezt a műveletet.",
+      "chooseFileUpload": "Fájl kiválasztása",
+      "chooseFileSave": "Fájl kiválasztása",
+      "botRemoved": "This bot was removed."
     }
   },
   "session": {
@@ -2099,5 +2107,6 @@
     "saving": "Mentés…",
     "save": "Mentés",
     "cancel": "Mégse"
-  }
+  },
+  "saving": "Mentés…"
 }

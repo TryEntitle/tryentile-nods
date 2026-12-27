@@ -232,6 +232,32 @@
     "waitSetup": "Poczekaj, aż Nod zakończy bieżący etap konfiguracji.",
     "setupUnavailable": "Ta czynność konfiguracyjna jest niedostępna.",
     "folderOutside": "Wybierz folder poza własnymi danymi Noda.",
-    "closing": "Nod się zamyka."
+    "closing": "Nod się zamyka.",
+    "menu": {
+      "checkForUpdates": "Sprawdzanie…",
+      "restartToUpdateVersion": "Uruchom ponownie, aby zaktualizować {version}…",
+      "needsAttention": "Nod needs attention",
+      "nextRun": "{title} · następnie {when}",
+      "view": "Pokaż",
+      "settings": "Ustawienia",
+      "reportBug": "Zgłoś błąd…",
+      "openNod": "Otwórz Nod",
+      "replayOnboarding": "Odtwórz konfigurację ponownie…",
+      "copyDesktopAnalyticsId": "Skopiuj identyfikator Analytics",
+      "removeAllData": "Usuń wszystkie dane…",
+      "turnOffNod": "Wyłącz Noda Nod",
+      "closeNod": "Zamknij Nod",
+      "connectedServer": "Połączono z Twoim serwerem.",
+      "updating": "Aktualizowanie Nod…",
+      "starting": "Uruchamianie Noda.",
+      "working": "Nod nadal działa.",
+      "on": "Nod is on",
+      "restartToUpdate": "Uruchom ponownie, aby zaktualizować…",
+      "waitingForInstaller": "Oczekiwanie…",
+      "downloadingUpdate": "Pobieranie…",
+      "checkingForUpdates": "Sprawdzanie…",
+      "preparingUpdate": "Przygotowywanie…",
+      "updateFailedTryAgain": "Nie udało się zaktualizować Nod"
+    }
   }
 }

@@ -232,6 +232,32 @@
     "waitSetup": "Várja meg, amíg a Nod befejezi az aktuális beállítási lépést.",
     "setupUnavailable": "Ez a beállítási művelet nem érhető el.",
     "folderOutside": "Válasszon egy mappát a Nod saját adatain kívül.",
-    "closing": "Nod bezárul."
+    "closing": "Nod bezárul.",
+    "menu": {
+      "checkForUpdates": "Ellenőrzés…",
+      "restartToUpdateVersion": "Újraindítás a frissítéshez {version}…",
+      "needsAttention": "Nod needs attention",
+      "nextRun": "{title} · következő: {when}",
+      "view": "Megjelenítés",
+      "settings": "Beállítások",
+      "reportBug": "Hiba jelentése…",
+      "openNod": "Megnyitás Nod",
+      "replayOnboarding": "Kezdeti beállítás lejátszása újra…",
+      "copyDesktopAnalyticsId": "Analytics-azonosító másolása",
+      "removeAllData": "Összes adat eltávolítása…",
+      "turnOffNod": "Kapcsolja ki Nod",
+      "closeNod": "Bezárás Nod",
+      "connectedServer": "Csatlakozva a szerveréhez.",
+      "updating": "A Nod frissítése…",
+      "starting": "A Nod elindul.",
+      "working": "A Nod még mindig működik.",
+      "on": "Nod is on",
+      "restartToUpdate": "Újraindítás a frissítéshez…",
+      "waitingForInstaller": "Várakozás…",
+      "downloadingUpdate": "Letöltés…",
+      "checkingForUpdates": "Ellenőrzés…",
+      "preparingUpdate": "Előkészítés…",
+      "updateFailedTryAgain": "Nem sikerült frissíteni a Nod alkalmazást"
+    }
   }
 }

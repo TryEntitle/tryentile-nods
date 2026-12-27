@@ -232,6 +232,32 @@
     "waitSetup": "Wacht tot Nod de huidige installatiestap heeft voltooid.",
     "setupUnavailable": "Deze instelactie is niet beschikbaar.",
     "folderOutside": "Kies een map buiten Nods eigen gegevens.",
-    "closing": "Nod gaat sluiten."
+    "closing": "Nod gaat sluiten.",
+    "menu": {
+      "checkForUpdates": "Controleren…",
+      "restartToUpdateVersion": "Opnieuw starten om bij te werken {version}…",
+      "needsAttention": "Nod needs attention",
+      "nextRun": "{title} · volgende {when}",
+      "view": "Tonen",
+      "settings": "Instellingen",
+      "reportBug": "Bug melden…",
+      "openNod": "Openen Nod",
+      "replayOnboarding": "Onboarding opnieuw afspelen…",
+      "copyDesktopAnalyticsId": "Kopieer Analytics-ID",
+      "removeAllData": "Alle gegevens verwijderen…",
+      "turnOffNod": "Schakel uit Nod",
+      "closeNod": "Sluiten Nod",
+      "connectedServer": "Verbonden met uw server.",
+      "updating": "Nod bijwerken…",
+      "starting": "Nod starten.",
+      "working": "Nod werkt nog steeds.",
+      "on": "Nod is on",
+      "restartToUpdate": "Opnieuw starten om bij te werken…",
+      "waitingForInstaller": "Wachten…",
+      "downloadingUpdate": "Downloaden…",
+      "checkingForUpdates": "Controleren…",
+      "preparingUpdate": "Voorbereiden…",
+      "updateFailedTryAgain": "Kan Nod niet updaten"
+    }
   }
 }

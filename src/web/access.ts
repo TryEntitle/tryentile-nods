@@ -47,7 +47,8 @@ function showAccess() {
   const guide = note.querySelector('a')!;
   let accessI18n: typeof import('./lib/i18n') | undefined;
   const ready = import('./lib/i18n')
-    .then((module) => {
+    .then(async (module) => {
+      await module.i18nReady;
       accessI18n = module;
       return module;
     })
@@ -181,10 +182,11 @@ function showAccess() {
       ? module.default.t('settings:apps.connect')
       : webText('settings:apps.connect', 'Connect');
   };
-  root.replaceChildren(page);
   language.value = initialAccessLanguage(language);
   void ready.then((module) => {
-    if (signal.aborted || !module) return;
+    if (signal.aborted) return;
+    root.replaceChildren(page);
+    if (!module) return;
     if (!languageEdited) language.value = module.currentLanguage();
     translate();
     module.default.on('languageChanged', languageChanged);

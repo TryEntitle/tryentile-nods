@@ -232,6 +232,32 @@
     "waitSetup": "Περιμένετε να ολοκληρώσει το Nod το τρέχον βήμα εγκατάστασης.",
     "setupUnavailable": "Αυτή η ενέργεια ρύθμισης δεν είναι διαθέσιμη.",
     "folderOutside": "Επιλέξτε έναν φάκελο εκτός των δεδομένων του Nod.",
-    "closing": "Το Nod κλείνει."
+    "closing": "Το Nod κλείνει.",
+    "menu": {
+      "checkForUpdates": "Έλεγχος…",
+      "restartToUpdateVersion": "Επανεκκίνηση για ενημέρωση {version}…",
+      "needsAttention": "Nod needs attention",
+      "nextRun": "{title} · επόμενο {when}",
+      "view": "Εμφάνιση",
+      "settings": "Ρυθμίσεις",
+      "reportBug": "Αναφορά σφάλματος…",
+      "openNod": "Άνοιγμα Nod",
+      "replayOnboarding": "Επαναπαραγωγή της αρχικής ρύθμισης…",
+      "copyDesktopAnalyticsId": "Αντιγράψτε το αναγνωριστικό του Analytics",
+      "removeAllData": "Κατάργηση όλων των δεδομένων…",
+      "turnOffNod": "Κλείνω Nod",
+      "closeNod": "Κλείσιμο Nod",
+      "connectedServer": "Συνδέθηκε στον διακομιστή σας.",
+      "updating": "Ενημέρωση του Nod…",
+      "starting": "Ξεκινώντας το Nod.",
+      "working": "Το Nod λειτουργεί ακόμα.",
+      "on": "Nod is on",
+      "restartToUpdate": "Επανεκκίνηση για ενημέρωση…",
+      "waitingForInstaller": "Αναμονή…",
+      "downloadingUpdate": "Λήψη…",
+      "checkingForUpdates": "Έλεγχος…",
+      "preparingUpdate": "Προετοιμασία…",
+      "updateFailedTryAgain": "Δεν ήταν δυνατή η ενημέρωση του Nod"
+    }
   }
 }

@@ -232,6 +232,32 @@
     "waitSetup": "Palaukite, kol Nod baigs dabartinį sąrankos veiksmą.",
     "setupUnavailable": "Šis sąrankos veiksmas nepasiekiamas.",
     "folderOutside": "Pasirinkite aplanką, esantį už pačių Nod duomenų.",
-    "closing": "Nod užsidaro."
+    "closing": "Nod užsidaro.",
+    "menu": {
+      "checkForUpdates": "Tikrinama…",
+      "restartToUpdateVersion": "Paleisti iš naujo atnaujinimui {version}…",
+      "needsAttention": "Nod needs attention",
+      "nextRun": "{title} · kitą {when}",
+      "view": "Rodyti",
+      "settings": "Nustatymai",
+      "reportBug": "Pranešti klaidą…",
+      "openNod": "Atidaryti Nod",
+      "replayOnboarding": "Perleisti pradinę sąranką…",
+      "copyDesktopAnalyticsId": "Nukopijuokite „Analytics“ ID",
+      "removeAllData": "Šalinti visus duomenis…",
+      "turnOffNod": "Išjungti Nod",
+      "closeNod": "Uždaryti Nod",
+      "connectedServer": "Prisijungta prie jūsų serverio.",
+      "updating": "Atnaujinamas Nod…",
+      "starting": "Pradedant Nod.",
+      "working": "Nod vis dar veikia.",
+      "on": "Nod is on",
+      "restartToUpdate": "Paleisti iš naujo atnaujinimui…",
+      "waitingForInstaller": "Laukiama…",
+      "downloadingUpdate": "Atsisiunčiama…",
+      "checkingForUpdates": "Tikrinama…",
+      "preparingUpdate": "Ruošiama…",
+      "updateFailedTryAgain": "Nepavyko atnaujinti Nod"
+    }
   }
 }

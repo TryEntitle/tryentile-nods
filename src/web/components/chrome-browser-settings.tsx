@@ -139,28 +139,7 @@ export function ChromeBrowserSettings() {
           <SettingRow
             label={connectionSummary}
             description={
-              data.connected ? (
-                'Nod Desktop pairs with the Chrome extension automatically.'
-              ) : (
-                <>
-                  {connecting === 'install' ? (
-                    <>
-                      In Chrome, go to <code>chrome://extensions</code> and turn on{' '}
-                      <strong>Developer mode</strong>. Then drag the <strong>Nod for Chrome</strong>{' '}
-                      folder that Nod just opened onto that page, and keep Developer mode on.
-                    </>
-                  ) : (
-                    'Add the Nod extension to Chrome once; it then connects automatically.'
-                  )}{' '}
-                  If you already added it and disconnected,{' '}
-                  {!connecting && (
-                    <>
-                      select <strong>Connect Chrome</strong>, then{' '}
-                    </>
-                  )}
-                  open the Nod extension in Chrome and select <strong>Reconnect</strong>.
-                </>
-              )
+              data.connected ? t('chromeBrowser.pairHint') : t('chromeBrowser.installHint')
             }
           >
             {data.connected ? (
@@ -180,10 +159,10 @@ export function ChromeBrowserSettings() {
                 onClick={() => void connect()}
               >
                 {connecting === 'install'
-                  ? 'Open folder again'
+                  ? t('common:fileActions.open')
                   : connecting
-                    ? 'Connecting...'
-                    : 'Connect Chrome'}
+                    ? t('chromeBrowser.connecting')
+                    : t('chromeBrowser.connectChrome')}
               </Button>
             )}
           </SettingRow>

@@ -336,7 +336,7 @@
     "disconnect": "Disconnect",
     "disconnectBody": "Nod will stop receiving messages here. You can connect again later.",
     "disconnectTitle": "Disconnect {name}?",
-    "disconnecting": "Déconnexion…",
+    "disconnecting": "Disconnecting…",
     "finishCallback": "Finish the callback in Meta and subscribe to messages.",
     "finishSetup": "Finish setup",
     "finishSetupTitle": "Finish {name} setup",

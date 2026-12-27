@@ -81,7 +81,7 @@
     "joinAnd": " i ",
     "joinComma": ", ",
     "moreIdeas": "Jeśli chcesz więcej pomysłów, po prostu mnie o nie poproś.",
-    "offerClose": "{count, plural, one {Połącz go, a pomogę Ci również z tym, co się tam wydarzy.} other {Połącz je, a pomogę Ci również z tym, co się tam wydarzy.}}"
+    "offerClose": "{count, plural, one {Połącz go, a pomogę Ci również z tym, co się tam wydarzy.} other {Połącz je, a pomogę Ci również z tym, co się tam wydarzy.} many {Połącz je, a pomogę Ci również z tym, co się tam wydarzy.} few {Połącz je, a pomogę Ci również z tym, co się tam wydarzy.}}"
   },
   "cancel": "Anuluj",
   "save": "Zapisz",
@@ -1003,7 +1003,8 @@
     "showInFolder": "Pokaż w folderze",
     "useInMessage": "Użyj {name} w wiadomości",
     "pdfFile": "PDF",
-    "csvFile": "plik CSV"
+    "csvFile": "plik CSV",
+    "copyLinkAddress": "Kopiuj Adres URL linku"
   },
   "format": {
     "bold": "Pogrubienie",
@@ -1468,7 +1469,11 @@
       "onceNeedsExact": "Harmonogram jednorazowy wymaga dokładnej daty i godziny wraz z przesunięciem UTC.",
       "runHasObservation": "To uruchomienie ma już zapisaną obserwację.",
       "watchRecurringOnly": "Tylko harmonogram cykliczny może obserwować konta.",
-      "watchUnavailable": "Jedno z tych kont nie ma sygnału zmiany, więc ten harmonogram nie może pomijać niezmienionych uruchomień. Zapisz go bez obserwacji."
+      "watchUnavailable": "Jedno z tych kont nie ma sygnału zmiany, więc ten harmonogram nie może pomijać niezmienionych uruchomień. Zapisz go bez obserwacji.",
+      "notFound": "Tego harmonogramu już tu nie ma.",
+      "runNotFound": "Nie znaleziono.",
+      "runInProgress": "This schedule already has a run in progress or waiting for your answer.",
+      "changed": "Harmonogram został zmieniony. Sprawdź jego bieżące ustawienia przed ponowną próbą."
     },
     "thread": {
       "bugReportTitle": "Raport błędu dla zespołu Nod",
@@ -1619,7 +1624,10 @@
       "skillRules": "Tylko umiejętność ma typ, tylko dodana umiejętność ma źródło i tylko wyuczona umiejętność ma zmianę i czat.",
       "failedToolReason": "Tylko nieudane wywołanie narzędzia ma przyczynę niepowodzenia.",
       "paymentOperationUnknown": "Prywatna operacja płatnicza nie została zakończona. Dane karty lub płatność mogły dotrzeć do {site}. Sprawdź status zamówienia i płatności. Nie powtarzaj tej operacji.",
-      "paymentOperationUnknownDetail": "Prywatna operacja płatnicza nie została zakończona. Dane karty lub płatność mogły dotrzeć do {site}. {error} Sprawdź status zamówienia i płatności. Nie powtarzaj tej operacji."
+      "paymentOperationUnknownDetail": "Prywatna operacja płatnicza nie została zakończona. Dane karty lub płatność mogły dotrzeć do {site}. {error} Sprawdź status zamówienia i płatności. Nie powtarzaj tej operacji.",
+      "chooseFileUpload": "Wybierz plik",
+      "chooseFileSave": "Wybierz plik",
+      "botRemoved": "This bot was removed."
     }
   },
   "telegram": {
@@ -2099,5 +2107,6 @@
     "saving": "Zapisywanie…",
     "save": "Zapisz",
     "cancel": "Anuluj"
-  }
+  },
+  "saving": "Zapisywanie…"
 }

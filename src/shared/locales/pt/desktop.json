@@ -232,6 +232,32 @@
     "waitSetup": "Aguarde o Nod concluir sua etapa de configuração atual.",
     "setupUnavailable": "Esta ação de configuração não está disponível.",
     "folderOutside": "Escolha uma pasta fora dos dados do próprio Nod.",
-    "closing": "Nod está fechando."
+    "closing": "Nod está fechando.",
+    "menu": {
+      "checkForUpdates": "A verificar…",
+      "restartToUpdateVersion": "Reinicie para atualizar {version}…",
+      "needsAttention": "Nod needs attention",
+      "nextRun": "{title} · próxima {when}",
+      "view": "Espetáculo",
+      "settings": "Definições",
+      "reportBug": "Reportar erro…",
+      "openNod": "Aberto Nod",
+      "replayOnboarding": "Repetir a configuração inicial…",
+      "copyDesktopAnalyticsId": "Copiar ID do Google Analytics",
+      "removeAllData": "Remover todos os dados…",
+      "turnOffNod": "Desligar Nod",
+      "closeNod": "Fechar Nod",
+      "connectedServer": "Conectado ao seu servidor.",
+      "updating": "Atualizando o Nod…",
+      "starting": "Iniciando o Nod.",
+      "working": "Nod ainda está trabalhando.",
+      "on": "Nod is on",
+      "restartToUpdate": "Reinicie para atualizar…",
+      "waitingForInstaller": "À espera…",
+      "downloadingUpdate": "Baixando…",
+      "checkingForUpdates": "A verificar…",
+      "preparingUpdate": "Preparando…",
+      "updateFailedTryAgain": "Não foi possível atualizar o Nod"
+    }
   }
 }

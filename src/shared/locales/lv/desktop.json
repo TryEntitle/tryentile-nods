@@ -232,6 +232,32 @@
     "waitSetup": "Pagaidiet, līdz Nod pabeidz pašreizējo iestatīšanas darbību.",
     "setupUnavailable": "Šī iestatīšanas darbība nav pieejama.",
     "folderOutside": "Izvēlieties mapi ārpus Nod datiem.",
-    "closing": "Nod aizveras."
+    "closing": "Nod aizveras.",
+    "menu": {
+      "checkForUpdates": "Pārbauda…",
+      "restartToUpdateVersion": "Restartējiet, lai atjauninātu {version}…",
+      "needsAttention": "Nod needs attention",
+      "nextRun": "{title} · nākamā {when}",
+      "view": "Rādīt",
+      "settings": "Iestatījumi",
+      "reportBug": "Paziņot par kļūdu…",
+      "openNod": "Atvērt Nod",
+      "replayOnboarding": "Atkārtot sākotnējo iestatīšanu…",
+      "copyDesktopAnalyticsId": "Kopējiet Analytics ID",
+      "removeAllData": "Noņemt visus datus…",
+      "turnOffNod": "Izslēgt Nod",
+      "closeNod": "Aizvērt Nod",
+      "connectedServer": "Izveidots savienojums ar jūsu serveri.",
+      "updating": "Nod atjaunināšana…",
+      "starting": "Nod sākas.",
+      "working": "Nod joprojām darbojas.",
+      "on": "Nod is on",
+      "restartToUpdate": "Restartējiet, lai atjauninātu…",
+      "waitingForInstaller": "Gaida…",
+      "downloadingUpdate": "Notiek lejupielāde…",
+      "checkingForUpdates": "Pārbauda…",
+      "preparingUpdate": "Notiek sagatavošana…",
+      "updateFailedTryAgain": "Nevarēja atjaunināt Nod"
+    }
   }
 }

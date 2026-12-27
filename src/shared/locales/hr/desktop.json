@@ -232,6 +232,32 @@
     "waitSetup": "Pričekajte da Nod završi trenutni korak postavljanja.",
     "setupUnavailable": "Ova radnja postavljanja nije dostupna.",
     "folderOutside": "Odaberite mapu izvan Nodovih vlastitih podataka.",
-    "closing": "Nod se zatvara."
+    "closing": "Nod se zatvara.",
+    "menu": {
+      "checkForUpdates": "Provjera…",
+      "restartToUpdateVersion": "Ponovno pokreni radi ažuriranja {version}…",
+      "needsAttention": "Nod needs attention",
+      "nextRun": "{title} · sljedeće {when}",
+      "view": "Prikaži",
+      "settings": "Postavke",
+      "reportBug": "Prijavi grešku…",
+      "openNod": "Otvori Nod",
+      "replayOnboarding": "Ponovno prikaži početno postavljanje…",
+      "copyDesktopAnalyticsId": "Kopiraj Analytics ID",
+      "removeAllData": "Ukloni sve podatke…",
+      "turnOffNod": "Isključiti Nod",
+      "closeNod": "Zatvori Nod",
+      "connectedServer": "Povezan s vašim poslužiteljem.",
+      "updating": "Ažuriranje Noda…",
+      "starting": "Pokretanje Nod.",
+      "working": "Nod još radi.",
+      "on": "Nod is on",
+      "restartToUpdate": "Ponovno pokreni radi ažuriranja…",
+      "waitingForInstaller": "Čekanje…",
+      "downloadingUpdate": "Preuzimanje…",
+      "checkingForUpdates": "Provjera…",
+      "preparingUpdate": "Priprema…",
+      "updateFailedTryAgain": "Nije moguće ažurirati Nod"
+    }
   }
 }

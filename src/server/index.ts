@@ -13,7 +13,7 @@ import {
 import { accessKey } from './access.ts';
 import { createApplication, createDefaultAdapters } from './composition.ts';
 import { createComputerReadiness } from './computer-readiness.ts';
-import { setOwnerLanguage } from './texts.ts';
+import { ownerText, setOwnerLanguage } from './texts.ts';
 
 let stopping = false;
 let closeApplication: (() => Promise<void>) | undefined;
@@ -115,7 +115,10 @@ if (!desktopMode && process.env.NODE_ENV !== 'production') {
   });
   app.setNotFoundHandler((request, reply) =>
     request.url.startsWith('/api/')
-      ? reply.code(404).send({ error: 'Route not found.' })
+      ? reply.code(404).send({
+          error: ownerText()('common:server.errors.routeNotFound'),
+          messageKey: 'common:server.errors.routeNotFound',
+        })
       : reply.sendFile('index.html'),
   );
 }

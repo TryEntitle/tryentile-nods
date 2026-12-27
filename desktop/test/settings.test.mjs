@@ -8,6 +8,7 @@ import {
   randomUUID,
   X509Certificate,
 } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import {
   appendFile,
   mkdir,
@@ -734,8 +735,17 @@ async function runningDesktop(
     return appSessions.get(partition);
   };
   const context = {
-    readFileSync: (path) =>
-      JSON.stringify(path.endsWith('posthog-host.json') ? posthogHost : appPages),
+    readFileSync: (path, options) => {
+      const value = String(path);
+      if (value.includes('/src/shared/locales/')) {
+        const relative = value.split('/src/shared/locales/')[1];
+        return readFileSync(
+          join(fileURLToPath(new URL('../../src/shared/locales/', import.meta.url)), relative),
+          options,
+        );
+      }
+      return JSON.stringify(path.endsWith('posthog-host.json') ? posthogHost : appPages);
+    },
     appOpenPath,
     appWindowPath,
     Buffer,

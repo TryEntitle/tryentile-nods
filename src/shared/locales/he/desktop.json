@@ -232,6 +232,32 @@
     "waitSetup": "המתן עד ש-Nod תסיים את שלב ההגדרה הנוכחי שלו.",
     "setupUnavailable": "פעולת ההגדרה הזו אינה זמינה.",
     "folderOutside": "בחר תיקיה מחוץ לנתונים של Nod עצמו.",
-    "closing": "נוד נסגר."
+    "closing": "נוד נסגר.",
+    "menu": {
+      "checkForUpdates": "בודק…",
+      "restartToUpdateVersion": "הפעלה מחדש כדי לעדכן {version}…",
+      "needsAttention": "Nod needs attention",
+      "nextRun": "{title} · הבאה {when}",
+      "view": "הצגה",
+      "settings": "הגדרות",
+      "reportBug": "דיווח על באג…",
+      "openNod": "פתיחה Nod",
+      "replayOnboarding": "להציג שוב את ההיכרות…",
+      "copyDesktopAnalyticsId": "העתק את מזהה Analytics",
+      "removeAllData": "מחיקת כל הנתונים…",
+      "turnOffNod": "לְכַבּוֹת Nod",
+      "closeNod": "סגירה Nod",
+      "connectedServer": "מחובר לשרת שלך.",
+      "updating": "מעדכן את Nod…",
+      "starting": "מהנהון מתחיל.",
+      "working": "נוד עדיין עובד.",
+      "on": "Nod is on",
+      "restartToUpdate": "הפעלה מחדש כדי לעדכן…",
+      "waitingForInstaller": "ממתין…",
+      "downloadingUpdate": "מוריד…",
+      "checkingForUpdates": "בודק…",
+      "preparingUpdate": "מכין…",
+      "updateFailedTryAgain": "לא ניתן היה לעדכן את Nod"
+    }
   }
 }

@@ -1074,7 +1074,8 @@
     "showInFolder": "Näita kaustas",
     "useInMessage": "Kasuta {name} sõnumis",
     "pdfFile": "PDF",
-    "csvFile": "CSV faili"
+    "csvFile": "CSV faili",
+    "copyLinkAddress": "Kopeeri Lingi URL"
   },
   "format": {
     "bold": "Paks",
@@ -1408,7 +1409,11 @@
       "onceNeedsExact": "Ühekordne ajakava vajab täpset kuupäeva ja kellaaega koos UTC nihkega.",
       "runHasObservation": "Sellel käivitusel on juba salvestatud vaatlus.",
       "watchRecurringOnly": "Ainult korduv ajakava saab kontosid jälgida.",
-      "watchUnavailable": "Ühel neist kontodest pole muudatuse signaali, seega see ajakava ei saa muutmata käivitusi vahele jätta. Salvesta see ilma jälgimiseta."
+      "watchUnavailable": "Ühel neist kontodest pole muudatuse signaali, seega see ajakava ei saa muutmata käivitusi vahele jätta. Salvesta see ilma jälgimiseta.",
+      "notFound": "Seda ajastust ei ole enam siin.",
+      "runNotFound": "Ei leitud.",
+      "runInProgress": "This schedule already has a run in progress or waiting for your answer.",
+      "changed": "Ajakava on muutunud. Vaata selle praegused seaded üle enne uuesti proovimist."
     },
     "thread": {
       "bugReportTitle": "Veateade Nodi meeskonnale",
@@ -1559,7 +1564,10 @@
       "skillRules": "Ainult oskusel on tüüp, ainult lisatud oskusel on allikas ja ainult õpitud oskusel on muutus ja vestlus.",
       "failedToolReason": "Ainult ebaõnnestunud tööriistakutsel on tõrke põhjus.",
       "paymentOperationUnknown": "Privaatne makseoperatsioon ei lõppenud. Kaardi andmed või makse võib olla jõudnud {site}. Kontrollige tellimuse ja makse olekut. Ärge korrake seda toimingut.",
-      "paymentOperationUnknownDetail": "Privaatne makseoperatsioon ei lõppenud. Kaardi andmed või makse võib olla jõudnud {site}. {error} Kontrollige tellimuse ja makse olekut. Ärge korrake seda toimingut."
+      "paymentOperationUnknownDetail": "Privaatne makseoperatsioon ei lõppenud. Kaardi andmed või makse võib olla jõudnud {site}. {error} Kontrollige tellimuse ja makse olekut. Ärge korrake seda toimingut.",
+      "chooseFileUpload": "Vali fail",
+      "chooseFileSave": "Vali fail",
+      "botRemoved": "This bot was removed."
     }
   },
   "session": {
@@ -2099,5 +2107,6 @@
     "saving": "Salvestamine…",
     "save": "Salvesta",
     "cancel": "Tühista"
-  }
+  },
+  "saving": "Salvestamine…"
 }

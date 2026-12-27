@@ -81,7 +81,7 @@
     "joinAnd": " a ",
     "joinComma": ", ",
     "moreIdeas": "Chcete-li více nápadů, stačí se zeptat.",
-    "offerClose": "{count, plural, one {Připojte jej a pomohu vám i s tím, co se tam děje.} other {Připojte je a pomohu vám i s tím, co se tam děje.}}"
+    "offerClose": "{count, plural, one {Připojte jej a pomohu vám i s tím, co se tam děje.} other {Připojte je a pomohu vám i s tím, co se tam děje.} few {Připojte je a pomohu vám i s tím, co se tam děje.}}"
   },
   "cancel": "Zrušit",
   "save": "Uložit",
@@ -1074,7 +1074,8 @@
     "showInFolder": "Zobrazit ve složce",
     "useInMessage": "Použít {name} ve zprávě",
     "pdfFile": "PDF",
-    "csvFile": "CSV soubor"
+    "csvFile": "CSV soubor",
+    "copyLinkAddress": "Kopírovat URL odkazu"
   },
   "format": {
     "bold": "Tučně",
@@ -1408,7 +1409,11 @@
       "onceNeedsExact": "Jednorázový plán vyžaduje přesné datum a čas včetně posunu UTC.",
       "runHasObservation": "Toto spuštění již má uložené pozorování.",
       "watchRecurringOnly": "Účty může sledovat pouze opakující se plán.",
-      "watchUnavailable": "Jeden z těchto účtů nemá signál změny, takže tento plán nemůže přeskočit nezměněná spuštění. Uložte jej bez sledování."
+      "watchUnavailable": "Jeden z těchto účtů nemá signál změny, takže tento plán nemůže přeskočit nezměněná spuštění. Uložte jej bez sledování.",
+      "notFound": "Tento plán tady už není.",
+      "runNotFound": "Nenalezeno.",
+      "runInProgress": "This schedule already has a run in progress or waiting for your answer.",
+      "changed": "Plán se změnil. Před dalším pokusem zkontrolujte jeho aktuální nastavení."
     },
     "thread": {
       "bugReportTitle": "Hlášení chyby pro tým Nodu",
@@ -1559,7 +1564,10 @@
       "skillRules": "Pouze dovednost má typ, pouze přidaná dovednost má zdroj a pouze naučená dovednost má změnu a chat.",
       "failedToolReason": "Pouze neúspěšné volání nástroje má příčinu selhání.",
       "paymentOperationUnknown": "Soukromá platební operace nebyla dokončena. Údaje o kartě nebo platba mohou dosáhnout {site}. Zkontrolujte stav objednávky a platby. Tuto operaci neopakujte.",
-      "paymentOperationUnknownDetail": "Soukromá platební operace nebyla dokončena. Údaje o kartě nebo platba mohou dosáhnout {site}. {error} Zkontrolujte stav objednávky a platby. Tuto operaci neopakujte."
+      "paymentOperationUnknownDetail": "Soukromá platební operace nebyla dokončena. Údaje o kartě nebo platba mohou dosáhnout {site}. {error} Zkontrolujte stav objednávky a platby. Tuto operaci neopakujte.",
+      "chooseFileUpload": "Vybrat soubor",
+      "chooseFileSave": "Vybrat soubor",
+      "botRemoved": "This bot was removed."
     }
   },
   "session": {
@@ -2099,5 +2107,6 @@
     "saving": "Ukládání…",
     "save": "Uložit",
     "cancel": "Zrušit"
-  }
+  },
+  "saving": "Ukládání…"
 }

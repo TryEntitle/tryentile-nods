@@ -232,6 +232,32 @@
     "waitSetup": "Stenna li Nod itemm il-pass tas-setup attwali tiegħu.",
     "setupUnavailable": "Din l-azzjoni tas-setup mhix disponibbli.",
     "folderOutside": "Agħżel folder barra d-dejta ta’ Nod stess.",
-    "closing": "Nod qed jagħlaq."
+    "closing": "Nod qed jagħlaq.",
+    "menu": {
+      "checkForUpdates": "Qed jiċċekkja…",
+      "restartToUpdateVersion": "Erġa’ ibda biex aġġorna {version}…",
+      "needsAttention": "Nod needs attention",
+      "nextRun": "{title} · li jmiss {when}",
+      "view": "Uri",
+      "settings": "Is-settings",
+      "reportBug": "Rapportar bug…",
+      "openNod": "Iftaħ Nod",
+      "replayOnboarding": "Erġa’ uri s-setup tal-bidu…",
+      "copyDesktopAnalyticsId": "Ikkopja l-ID Analytics",
+      "removeAllData": "Neħħi d-dejta kollha…",
+      "turnOffNod": "Itfi Nod",
+      "closeNod": "Agħlaq Nod",
+      "connectedServer": "Konness mas-server tiegħek.",
+      "updating": "Qed jiġi aġġornat Nod…",
+      "starting": "Bidu Nod.",
+      "working": "Nod għadu jaħdem.",
+      "on": "Nod is on",
+      "restartToUpdate": "Erġa’ ibda biex aġġorna…",
+      "waitingForInstaller": "Qed jistenna…",
+      "downloadingUpdate": "Qed jniżżel…",
+      "checkingForUpdates": "Qed jiċċekkja…",
+      "preparingUpdate": "Qed iħejji…",
+      "updateFailedTryAgain": "Ma setgħetx taġġorna Nod"
+    }
   }
 }

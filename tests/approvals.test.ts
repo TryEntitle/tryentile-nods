@@ -1249,7 +1249,7 @@ test('access language is saved only after token validation', async (t) => {
   const invalidLanguage = await exchange({ key, language: 'not-a-language' });
   assert.equal(invalidLanguage.statusCode, 400);
   assert.deepEqual(writes, []);
-  const initialized = await exchange({ key, language: 'fr', languageChanged: false });
+  const initialized = await exchange({ key, language: 'fr-FR', languageChanged: false });
   assert.equal(initialized.statusCode, 204);
   assert.deepEqual(writes, [{ language: 'fr', initializeOnly: true }]);
   const changed = await exchange({ key, language: 'de', languageChanged: true });
@@ -1507,6 +1507,21 @@ test('approval cards shorten long recipients and bodies, skip blank bodies and t
   }
   assert.equal(approvalTitle('mcp__synthetic_server__create_page').title, 'Create page');
   assert.equal(approvalTitle('mcp__synthetic__').title, 'Run an action');
+});
+
+test('generic approval titles localize without losing action safety flags', async (t) => {
+  const { ownerText, ownerTextLanguage, setOwnerLanguage } = await import('../src/server/texts.ts');
+  const previous = ownerTextLanguage();
+  t.after(() => setOwnerLanguage(previous));
+  setOwnerLanguage('fr');
+  assert.equal(
+    approvalTitle('GOOGLEDRIVE_UPLOAD_FILE').title,
+    ownerText()('server.approvals.runAction'),
+  );
+  assert.equal(approvalTitle('LOCAL_FILES_DELETE').destructive, true);
+  assert.equal(approvalTitle('GMAIL_SEND_EMAIL').sends, true);
+  setOwnerLanguage('en');
+  assert.equal(approvalTitle('mcp__synthetic_server__create_page').title, 'Create page');
 });
 
 test('HTML approval previews show the actual link destination', () => {

@@ -795,6 +795,25 @@ export function Apps({
                   </Button>
                 </Notice>
               )}
+              {view === 'all' && currentLanguage() !== 'en' && (
+                <p className="apps-catalog-note">
+                  <IcuTrans
+                    i18nKey="apps.catalogNote"
+                    t={t}
+                    defaultTranslation="App names and descriptions come from the <0>Composio</0> catalog, which only publishes them in English."
+                    content={[
+                      {
+                        type: 'a',
+                        props: {
+                          href: 'https://composio.dev/toolkits',
+                          target: '_blank',
+                          rel: 'noreferrer',
+                        },
+                      },
+                    ]}
+                  />
+                </p>
+              )}
               {view === 'connected' && connected.length > 0 && cards(connected)}
               {view === 'all' && filtered.length > 0 && (
                 <>

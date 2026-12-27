@@ -941,7 +941,7 @@
     "commandsEmpty": "Brak poleceń.",
     "desktopNote": "Zaplanowane zadania nie działają, gdy komputer jest wyłączony lub uśpiony.",
     "dialogSummary": "{open, plural, one {# otwarte} few {# otwarte} many {# otwarte} other {# otwarte}} · {doneToday, plural, one {# ukończone dziś} few {# ukończone dziś} many {# ukończone dziś} other {# ukończone dziś}}",
-    "doneToday": "{count, plural, one {# ukończone dziś} other {# ukończone dziś}}",
+    "doneToday": "{count, plural, one {# ukończone dziś} other {# ukończone dziś} many {# ukończone dziś} few {# ukończone dziś}}",
     "doneWhen": "Zakończone gdy",
     "emptyPanelText": "Duże zadania, takie jak badanie czy rezerwacja, wykonują się tutaj w trakcie Twojej rozmowy. {name} pyta, kiedy Cię potrzebuje.",
     "emptyPanelTitle": "Brak zadań",

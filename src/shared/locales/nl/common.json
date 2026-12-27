@@ -1074,7 +1074,8 @@
     "showInFolder": "Tonen in map",
     "useInMessage": "{name} in bericht gebruiken",
     "pdfFile": "PDF",
-    "csvFile": "CSV-bestand"
+    "csvFile": "CSV-bestand",
+    "copyLinkAddress": "Kopiëren Link-URL"
   },
   "format": {
     "bold": "Vet",
@@ -1408,7 +1409,11 @@
       "onceNeedsExact": "Een eenmalig schema vereist één exacte datum en tijd, inclusief de UTC-offset.",
       "runHasObservation": "Deze uitvoering heeft al een opgeslagen observatie.",
       "watchRecurringOnly": "Alleen een terugkerend schema kan accounts in de gaten houden.",
-      "watchUnavailable": "Een van deze accounts heeft geen wijzigingssignaal, dus dit schema kan ongewijzigde uitvoeringen niet overslaan. Sla het schema op zonder accounts in de gaten te houden."
+      "watchUnavailable": "Een van deze accounts heeft geen wijzigingssignaal, dus dit schema kan ongewijzigde uitvoeringen niet overslaan. Sla het schema op zonder accounts in de gaten te houden.",
+      "notFound": "Deze planning bestaat niet meer.",
+      "runNotFound": "Niet gevonden.",
+      "runInProgress": "This schedule already has a run in progress or waiting for your answer.",
+      "changed": "Het schema is gewijzigd. Controleer de huidige instellingen voordat je het opnieuw probeert."
     },
     "thread": {
       "bugReportTitle": "Foutrapport voor het Nod-team",
@@ -1559,7 +1564,10 @@
       "skillRules": "Alleen een vaardigheid heeft een type, alleen een toegevoegde vaardigheid heeft een bron, en alleen een aangeleerde vaardigheid heeft een verandering en een chat.",
       "failedToolReason": "Alleen een mislukte gereedschapsoproep heeft een faalreden.",
       "paymentOperationUnknown": "De privébetalingsoperatie is niet voltooid. Kaartgegevens of de betaling hebben mogelijk {site} bereikt. Controleer de bestel- en betalingsstatus. Herhaal deze handeling niet.",
-      "paymentOperationUnknownDetail": "De privébetalingsoperatie is niet voltooid. Kaartgegevens of de betaling hebben mogelijk {site} bereikt. {error} Controleer de bestel- en betalingsstatus. Herhaal deze handeling niet."
+      "paymentOperationUnknownDetail": "De privébetalingsoperatie is niet voltooid. Kaartgegevens of de betaling hebben mogelijk {site} bereikt. {error} Controleer de bestel- en betalingsstatus. Herhaal deze handeling niet.",
+      "chooseFileUpload": "Bestand kiezen",
+      "chooseFileSave": "Bestand kiezen",
+      "botRemoved": "This bot was removed."
     }
   },
   "session": {
@@ -2099,5 +2107,6 @@
     "saving": "Opslaan…",
     "save": "Opslaan",
     "cancel": "Annuleren"
-  }
+  },
+  "saving": "Bezig met opslaan…"
 }

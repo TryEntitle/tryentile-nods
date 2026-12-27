@@ -679,7 +679,8 @@
     "showInFolder": "Show in folder",
     "useInMessage": "Use {name} in message",
     "pdfFile": "PDF",
-    "csvFile": "CSV file"
+    "csvFile": "CSV file",
+    "copyLinkAddress": "Copy link address"
   },
   "format": {
     "bold": "Bold",
@@ -1377,7 +1378,11 @@
       "onceNeedsExact": "A one-off schedule needs one exact date and time, with its UTC offset.",
       "runHasObservation": "This run already has a saved observation.",
       "watchRecurringOnly": "Only a recurring schedule can watch accounts.",
-      "watchUnavailable": "One of these accounts has no change signal, so this schedule cannot skip unchanged runs. Save it without watch."
+      "watchUnavailable": "One of these accounts has no change signal, so this schedule cannot skip unchanged runs. Save it without watch.",
+      "notFound": "Schedule not found.",
+      "runNotFound": "Schedule run not found.",
+      "runInProgress": "This schedule already has a run in progress or waiting for your answer.",
+      "changed": "The schedule changed. Review it before asking again."
     },
     "thread": {
       "bugReportTitle": "Bug report for the Nod team",
@@ -1528,7 +1533,10 @@
       "skillRules": "Only a skill has a type, only an added skill has a source, and only a learned skill has a change and a chat.",
       "failedToolReason": "Only a failed tool call has a failure reason.",
       "paymentOperationUnknown": "The private payment operation did not finish. Card details or the payment may have reached {site}. Check the order and payment status. Do not repeat this operation.",
-      "paymentOperationUnknownDetail": "The private payment operation did not finish. Card details or the payment may have reached {site}. {error} Check the order and payment status. Do not repeat this operation."
+      "paymentOperationUnknownDetail": "The private payment operation did not finish. Card details or the payment may have reached {site}. {error} Check the order and payment status. Do not repeat this operation.",
+      "chooseFileUpload": "Choose a file to upload.",
+      "chooseFileSave": "Choose a file to save.",
+      "botRemoved": "This bot was removed."
     }
   },
   "session": {
@@ -2099,5 +2107,6 @@
     "saving": "Saving…",
     "save": "Save",
     "cancel": "Cancel"
-  }
+  },
+  "saving": "Saving…"
 }

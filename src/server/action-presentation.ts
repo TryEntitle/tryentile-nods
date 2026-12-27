@@ -2,7 +2,7 @@ import { parseFragment, type DefaultTreeAdapterMap } from 'parse5';
 import { createHash } from 'node:crypto';
 import { z } from 'zod';
 import { shorten } from '../shared/text.ts';
-import { ownerText } from './texts.ts';
+import { ownerText, ownerTextLanguage } from './texts.ts';
 
 const apps: Record<string, string> = {
   GMAIL: 'Gmail',
@@ -107,7 +107,8 @@ export function approvalTitle(action: string) {
       }
     : actionTitle(action);
   const englishTitle = label ? `${label[0]!.toUpperCase()}${label.slice(1)}` : 'Run an action';
-  const title = label ? englishTitle : t('server.approvals.runAction');
+  const title =
+    label && ownerTextLanguage() === 'en' ? englishTitle : t('server.approvals.runAction');
   if (mcp || action.startsWith('CONNECTED_'))
     return { title, app: '', slug: '', ...approvalFlags(englishTitle) };
   return {
@@ -563,16 +564,22 @@ export function objectIds(value: unknown, key = 'id') {
 }
 
 export function recordedTitle(action: string) {
-  if (action === 'NOD_browser') return 'Nod’s browser';
-  if (action === 'NOD_workspace_command') return 'Run a workspace command';
-  if (action === 'NOD_notification_preferences_update') return 'Change settings';
+  const t = ownerText();
+  if (action === 'NOD_browser') return t('common:server.errors.nodBrowser');
+  if (action === 'NOD_workspace_command') return t('common:server.errors.runWorkspaceCommand');
+  if (action === 'NOD_notification_preferences_update')
+    return t('common:server.errors.changeSettings');
   if (action.startsWith('NOD_') && action !== 'NOD_read_source') return approvalTitle(action).title;
   const { app, label } = actionTitle(action);
-  return app ? `${app}: ${label}` : label;
+  const localized = ownerTextLanguage() === 'en' ? label : t('server.approvals.runAction');
+  return app ? `${app}: ${localized}` : localized;
 }
 
 export function recordedAction(action: string, target?: string | null) {
-  if (action === 'NOD_browser' && target) return { label: `Nod’s browser: ${target}` };
+  if (action === 'NOD_browser' && target)
+    return {
+      label: ownerText()('common:server.errors.browserNamed', { browser: target }),
+    };
   return { label: recordedTitle(action), ...(target ? { target } : {}) };
 }
 

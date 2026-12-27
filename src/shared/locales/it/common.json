@@ -1074,7 +1074,8 @@
     "showInFolder": "Mostra nella cartella",
     "useInMessage": "Usa {name} nel messaggio",
     "pdfFile": "PDF",
-    "csvFile": "file CSV"
+    "csvFile": "file CSV",
+    "copyLinkAddress": "Copia URL del collegamento"
   },
   "format": {
     "bold": "Grassetto",
@@ -1408,7 +1409,11 @@
       "onceNeedsExact": "Una pianificazione una tantum richiede una data e un'ora esatte, con il relativo offset UTC.",
       "runHasObservation": "Questa esecuzione ha già un'osservazione salvata.",
       "watchRecurringOnly": "Solo una pianificazione ricorrente può monitorare gli account.",
-      "watchUnavailable": "Uno di questi account non ha un segnale di modifica, quindi questa pianificazione non può saltare le esecuzioni invariate. Salvala senza monitoraggio."
+      "watchUnavailable": "Uno di questi account non ha un segnale di modifica, quindi questa pianificazione non può saltare le esecuzioni invariate. Salvala senza monitoraggio.",
+      "notFound": "Questa pianificazione non è più qui.",
+      "runNotFound": "Non trovato.",
+      "runInProgress": "This schedule already has a run in progress or waiting for your answer.",
+      "changed": "La pianificazione è cambiata. Rivedi le impostazioni attuali prima di riprovare."
     },
     "thread": {
       "bugReportTitle": "Segnalazione di bug per il team di Nod",
@@ -1559,7 +1564,10 @@
       "skillRules": "Solo un'abilità ha un tipo, solo un'abilità aggiunta ha una fonte e solo un'abilità appresa ha una modifica e una chat.",
       "failedToolReason": "Solo una chiamata allo strumento non riuscita ha un motivo di errore.",
       "paymentOperationUnknown": "L'operazione di pagamento privato non è terminata. I dettagli della carta o il pagamento potrebbero aver raggiunto {site}. Controlla lo stato dell'ordine e del pagamento. Non ripetere questa operazione.",
-      "paymentOperationUnknownDetail": "L'operazione di pagamento privato non è terminata. I dettagli della carta o il pagamento potrebbero aver raggiunto {site}. {error} Controlla lo stato dell'ordine e del pagamento. Non ripetere questa operazione."
+      "paymentOperationUnknownDetail": "L'operazione di pagamento privato non è terminata. I dettagli della carta o il pagamento potrebbero aver raggiunto {site}. {error} Controlla lo stato dell'ordine e del pagamento. Non ripetere questa operazione.",
+      "chooseFileUpload": "Scegli un file",
+      "chooseFileSave": "Scegli un file",
+      "botRemoved": "This bot was removed."
     }
   },
   "session": {
@@ -2099,5 +2107,6 @@
     "saving": "Salvataggio…",
     "save": "Salva",
     "cancel": "Annulla"
-  }
+  },
+  "saving": "Salvataggio…"
 }

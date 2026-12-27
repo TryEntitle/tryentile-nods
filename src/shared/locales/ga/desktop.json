@@ -232,6 +232,32 @@
     "waitSetup": "Fan go gcríochnóidh Nod a chéim socraithe reatha.",
     "setupUnavailable": "Níl an gníomh socraithe seo ar fáil.",
     "folderOutside": "Roghnaigh fillteán taobh amuigh de shonraí Nod féin.",
-    "closing": "Tá Nod ag dúnadh."
+    "closing": "Tá Nod ag dúnadh.",
+    "menu": {
+      "checkForUpdates": "Ag seiceáil…",
+      "restartToUpdateVersion": "Atosaigh chun nuashonrú {version}…",
+      "needsAttention": "Nod needs attention",
+      "nextRun": "{title} · an chéad {when}",
+      "view": "Taispeáin",
+      "settings": "Socruithe",
+      "reportBug": "Tuairiscigh locht…",
+      "openNod": "Oscail Nod",
+      "replayOnboarding": "Atseinn an socrú tosaigh…",
+      "copyDesktopAnalyticsId": "Cóipeáil ID Analytics",
+      "removeAllData": "Bain na sonraí go léir…",
+      "turnOffNod": "Múch Nod",
+      "closeNod": "Dún Nod",
+      "connectedServer": "Ceangailte le do fhreastalaí.",
+      "updating": "Nod á nuashonrú…",
+      "starting": "Ag tosú Nod.",
+      "working": "Tá Nod fós ag obair.",
+      "on": "Nod is on",
+      "restartToUpdate": "Atosaigh chun nuashonrú…",
+      "waitingForInstaller": "Ag fanacht…",
+      "downloadingUpdate": "Á íoslódáil…",
+      "checkingForUpdates": "Ag seiceáil…",
+      "preparingUpdate": "Á ullmhú…",
+      "updateFailedTryAgain": "Níorbh fhéidir Nod a nuashonrú"
+    }
   }
 }

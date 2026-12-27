@@ -1074,7 +1074,8 @@
     "showInFolder": "Mostrar en la carpeta",
     "useInMessage": "Usar {name} en el mensaje",
     "pdfFile": "PDF",
-    "csvFile": "archivo CSV"
+    "csvFile": "archivo CSV",
+    "copyLinkAddress": "Copiar URL del enlace"
   },
   "format": {
     "bold": "Negrita",
@@ -1408,7 +1409,11 @@
       "onceNeedsExact": "Un programa de una sola vez necesita una fecha y hora exactas, con su desplazamiento UTC.",
       "runHasObservation": "Esta ejecución ya tiene una observación guardada.",
       "watchRecurringOnly": "Solo un programa periódico puede vigilar cuentas.",
-      "watchUnavailable": "Una de estas cuentas no tiene señal de cambios, así que este programa no puede omitir ejecuciones sin cambios. Guárdalo sin vigilancia."
+      "watchUnavailable": "Una de estas cuentas no tiene señal de cambios, así que este programa no puede omitir ejecuciones sin cambios. Guárdalo sin vigilancia.",
+      "notFound": "Este programa ya no está aquí.",
+      "runNotFound": "Extraviado.",
+      "runInProgress": "This schedule already has a run in progress or waiting for your answer.",
+      "changed": "El programa cambió. Revisa su configuración actual antes de intentarlo de nuevo."
     },
     "thread": {
       "bugReportTitle": "Informe de error para el equipo de Nod",
@@ -1559,7 +1564,10 @@
       "skillRules": "Sólo una habilidad tiene un tipo, sólo una habilidad agregada tiene una fuente y sólo una habilidad aprendida tiene un cambio y un chat.",
       "failedToolReason": "Sólo una llamada de herramienta fallida tiene un motivo de falla.",
       "paymentOperationUnknown": "La operación de pago privado no concluyó. Es posible que los datos de la tarjeta o el pago hayan llegado a {site}. Consulta el estado del pedido y pago. No repita esta operación.",
-      "paymentOperationUnknownDetail": "La operación de pago privado no concluyó. Es posible que los datos de la tarjeta o el pago hayan llegado a {site}. {error} Consulta el estado del pedido y pago. No repita esta operación."
+      "paymentOperationUnknownDetail": "La operación de pago privado no concluyó. Es posible que los datos de la tarjeta o el pago hayan llegado a {site}. {error} Consulta el estado del pedido y pago. No repita esta operación.",
+      "chooseFileUpload": "Elegir un archivo",
+      "chooseFileSave": "Elegir un archivo",
+      "botRemoved": "This bot was removed."
     }
   },
   "session": {
@@ -2099,5 +2107,6 @@
     "saving": "Guardando…",
     "save": "Guardar",
     "cancel": "Cancelar"
-  }
+  },
+  "saving": "Guardando…"
 }

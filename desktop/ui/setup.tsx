@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { IcuTrans, useTranslation } from 'react-i18next';
-import { syncUiLanguage } from '../../src/web/lib/i18n';
+import { i18nReady, syncUiLanguage } from '../../src/web/lib/i18n';
 import { serverText } from '../../src/web/lib/server-text';
 import { setStartupServerText } from './startup';
 import { createRoot } from 'react-dom/client';
@@ -51,7 +51,7 @@ function OnboardingSetup() {
         if (active) applyDesktopPreferences(value);
       })
       .catch(() => {});
-    const unsubscribe = desktop.onPreferences(applyPreferences);
+    const unsubscribe = desktop.onPreferences(applyDesktopPreferences);
     return () => {
       active = false;
       unsubscribe?.();
@@ -541,5 +541,13 @@ function Setup({ state, launcher }: { state: StartupState; launcher: Launcher })
 
 export function mount(launcher: Launcher) {
   const root = createRoot(document.getElementById('root')!);
-  return () => root.render(<Setup state={launcher.read()} launcher={launcher} />);
+  let scheduled = false;
+  return () => {
+    if (scheduled) return;
+    scheduled = true;
+    void i18nReady.then(() => {
+      scheduled = false;
+      root.render(<Setup state={launcher.read()} launcher={launcher} />);
+    });
+  };
 }

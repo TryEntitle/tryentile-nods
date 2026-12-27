@@ -1,6 +1,9 @@
 import assert from 'node:assert/strict';
+import { readdir, readFile } from 'node:fs/promises';
+import { join } from 'node:path';
 import test from 'node:test';
 import { IntlMessageFormat } from 'intl-messageformat';
+import { JSDOM } from 'jsdom';
 import {
   canonicalLanguage,
   fallbackLanguage,
@@ -141,6 +144,13 @@ test('translations keep exactly the placeholders of English', () => {
         for (const [argument, sourceCases] of source.plurals) {
           const targetCases = target.plurals.get(argument)!;
           assert.ok(sourceCases.has('other') && targetCases.has('other'));
+          for (const value of samples) {
+            const category = new Intl.PluralRules(code).select(value);
+            assert.ok(
+              targetCases.has(category) || targetCases.has(`=${value}`),
+              `${code}/${namespace}:${key} lacks the ${category} category selected for ${value}`,
+            );
+          }
           const sourceOtherPounds = source.casePounds.get(`${argument}\u0000other`) ?? 0;
           for (const pluralCase of targetCases) {
             assert.ok(
@@ -234,4 +244,165 @@ test('preferences canonicalize registered interface languages and preserve expli
   assert.equal(canonicalLanguage('fr_FR'), null);
   assert.throws(() => validatePreferences({ language: 'ja-JP' }), /supported language/);
   assert.throws(() => validatePreferences({ language: 'zz' }), /supported language/);
+});
+
+test('server text requires an explicit key instead of guessing duplicate English values', async () => {
+  const { englishTranslations } = await import('../src/shared/locales/catalogs.ts');
+  const { registerServerTextCatalog, serverText, setServerTextFormatter } =
+    await import('../src/web/lib/server-text.ts');
+  registerServerTextCatalog(englishTranslations);
+  const calls: Array<{ key: string; params?: Record<string, unknown> }> = [];
+  setServerTextFormatter((key, params) => {
+    calls.push({ key, params });
+    return key;
+  });
+  assert.equal(serverText('Expired'), 'Expired');
+  assert.equal(serverText('View'), 'View');
+  assert.equal(serverText('Chat'), 'Chat');
+  assert.equal(
+    serverText('Schedule not found.', 'common:server.schedules.notFound'),
+    'common:server.schedules.notFound',
+  );
+  assert.equal(serverText('Nod’s browser: Chrome'), 'common:server.errors.browserNamed');
+  assert.deepEqual(calls, [
+    { key: 'common:server.schedules.notFound', params: undefined },
+    { key: 'common:server.errors.browserNamed', params: { browser: 'Chrome' } },
+  ]);
+  setServerTextFormatter(undefined);
+});
+
+test('web language loading and preference changes stay synchronized', async (t) => {
+  const browser = new JSDOM('<!doctype html><html><body></body></html>', {
+    url: 'https://example.test/',
+  });
+  const names = ['window', 'document', 'localStorage', 'navigator'] as const;
+  const previous = new Map(
+    names.map((name) => [name, Object.getOwnPropertyDescriptor(globalThis, name)]),
+  );
+  for (const [name, value] of Object.entries({
+    window: browser.window,
+    document: browser.window.document,
+    localStorage: browser.window.localStorage,
+    navigator: browser.window.navigator,
+  }))
+    Object.defineProperty(globalThis, name, { value, configurable: true, writable: true });
+  t.after(() => {
+    for (const name of names) {
+      const descriptor = previous.get(name);
+      if (descriptor) Object.defineProperty(globalThis, name, descriptor);
+      else Reflect.deleteProperty(globalThis, name);
+    }
+    browser.window.close();
+  });
+  const settle = async () => {
+    for (let index = 0; index < 20; index++) await new Promise((resolve) => setTimeout(resolve, 0));
+  };
+  browser.window.localStorage.setItem('nod.language', 'fr-FR');
+  const i18n = await import('../src/web/lib/i18n.ts');
+  await i18n.i18nReady;
+  assert.equal(i18n.currentLanguage(), 'fr');
+  assert.equal(i18n.default.t('settings:apps.connect'), 'Connecter');
+  assert.equal(browser.window.document.documentElement.lang, 'fr');
+  const dates = await import('../src/web/lib/date-format.ts');
+  dates.setDateFormat({ locale: null, language: 'en', hourCycle: 'auto', timeZone: null });
+  i18n.setUiLanguage('fr');
+  await settle();
+  assert.equal(i18n.currentLanguage(), 'fr');
+  assert.equal(i18n.default.resolvedLanguage, 'fr');
+  assert.equal(browser.window.localStorage.getItem('nod.language'), 'fr');
+  assert.equal(browser.window.document.documentElement.lang, 'fr');
+  assert.equal(
+    dates.formatCalendarDate('2024-01-02'),
+    new Intl.DateTimeFormat('fr', {
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric',
+      timeZone: 'UTC',
+    }).format(Date.UTC(2024, 0, 2)),
+  );
+  dates.setDateFormat({ locale: null, language: 'de', hourCycle: 'auto', timeZone: null });
+  await settle();
+  assert.equal(i18n.currentLanguage(), 'de');
+  assert.equal(i18n.default.resolvedLanguage, 'de');
+  assert.equal(browser.window.localStorage.getItem('nod.language'), 'de');
+  assert.equal(
+    dates.formatCalendarDate('2024-01-02'),
+    new Intl.DateTimeFormat('de', {
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric',
+      timeZone: 'UTC',
+    }).format(Date.UTC(2024, 0, 2)),
+  );
+  Object.defineProperty(browser.window.navigator, 'languages', {
+    value: ['he-IL'],
+    configurable: true,
+  });
+  Object.defineProperty(browser.window.navigator, 'language', {
+    value: 'he-IL',
+    configurable: true,
+  });
+  i18n.setUiLanguage(null);
+  await settle();
+  assert.equal(i18n.currentLanguage(), 'he');
+  assert.equal(i18n.default.resolvedLanguage, 'he');
+  assert.equal(browser.window.document.documentElement.dir, 'rtl');
+  assert.equal(browser.window.localStorage.getItem('nod.language'), null);
+  Object.defineProperty(browser.window.navigator, 'languages', {
+    value: ['xx'],
+    configurable: true,
+  });
+  Object.defineProperty(browser.window.navigator, 'language', { value: 'xx', configurable: true });
+  i18n.setUiLanguage(null);
+  await settle();
+  assert.equal(i18n.currentLanguage(), 'en');
+  assert.equal(i18n.default.resolvedLanguage, 'en');
+  assert.equal(browser.window.document.documentElement.dir, 'ltr');
+});
+
+test('literal web translation call sites use registered source keys', async () => {
+  const sourceRoot = new URL('../src/web/', import.meta.url);
+  const files: string[] = [];
+  async function collect(directory: URL) {
+    for (const entry of await readdir(directory, { withFileTypes: true })) {
+      const path = new URL(entry.isDirectory() ? `${entry.name}/` : entry.name, directory);
+      if (entry.isDirectory()) await collect(path);
+      else if (/\.tsx?$/.test(entry.name)) files.push(path.pathname);
+    }
+  }
+  await collect(sourceRoot);
+  const englishKeys = new Set(
+    Object.entries(translations.en).flatMap(([namespace, messages]) =>
+      [...flatten(messages).keys()].map((key) => `${namespace}:${key}`),
+    ),
+  );
+  const invalid: string[] = [];
+  for (const file of files) {
+    const source = await readFile(file, 'utf8');
+    const hooks: Array<{ index: number; variable: string; namespace: string }> = [];
+    for (const match of source.matchAll(
+      /\bconst\s+\{([^}]+)\}\s*=\s*useTranslation\(\s*(?:['"]([\w-]+)['"]\s*)?\)/g,
+    )) {
+      const namespace = match[2] ?? 'common';
+      for (const binding of match[1]!.split(',')) {
+        const parts = binding.split(':');
+        const variable = (parts[1]?.trim() ?? parts[0]!.trim()).trim();
+        if (variable) hooks.push({ index: match.index!, variable, namespace });
+      }
+    }
+    for (const match of source.matchAll(/(?<![\w$.])([A-Za-z_$][\w$]*)\s*\(\s*['"]([^'"]+)['"]/g)) {
+      const variable = match[1]!;
+      const hook = hooks
+        .filter((entry) => entry.variable === variable && entry.index < match.index!)
+        .at(-1);
+      if (!hook) continue;
+      const key = match[2]!.includes(':') ? match[2]! : `${hook.namespace}:${match[2]}`;
+      if (!englishKeys.has(key)) invalid.push(`${file}: ${variable}(${match[2]}) -> ${key}`);
+    }
+    for (const match of source.matchAll(/\bi18n\.t\(\s*['"]([^'"]+)['"]/g)) {
+      const key = match[1]!.includes(':') ? match[1]! : `common:${match[1]}`;
+      if (!englishKeys.has(key)) invalid.push(`${file}: i18n.t(${match[1]}) -> ${key}`);
+    }
+  }
+  assert.deepEqual(invalid, []);
 });

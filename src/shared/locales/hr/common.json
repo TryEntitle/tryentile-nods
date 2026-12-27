@@ -144,7 +144,7 @@
     "taskFailed": "Zadatak {title} nije uspio",
     "taskNeedsYou": "Zadatak {title} treba vas",
     "taskRunning": "Zadatak {title} je u tijeku",
-    "tasksRunning": "{count, plural, one {# zadatak u tijeku} other {# zadatka u tijeku}}",
+    "tasksRunning": "{count, plural, one {# zadatak u tijeku} other {# zadatka u tijeku} few {# zadatka u tijeku}}",
     "unreadNotFound": "Nije moguće pronaći prvu nepročitanu poruku.",
     "retry": "Pokušaj ponovno",
     "findingNew": "Traženje novih poruka",
@@ -647,7 +647,7 @@
     "joinAnd": " i ",
     "joinComma": ", ",
     "moreIdeas": "Ako želite više ideja, samo me pitajte.",
-    "offerClose": "{count, plural, one {Povežite je i mogu pomoći i s onim što se tamo događa.} other {Povežite ih i mogu pomoći i s onim što se tamo događa.}}"
+    "offerClose": "{count, plural, one {Povežite je i mogu pomoći i s onim što se tamo događa.} other {Povežite ih i mogu pomoći i s onim što se tamo događa.} few {Povežite ih i mogu pomoći i s onim što se tamo događa.}}"
   },
   "onboardingFrame": {
     "stepOf": "Korak {current} od {total}",
@@ -676,7 +676,7 @@
     "no": "Ne",
     "notRun": "Nije izvršeno",
     "pickOneOrMore": "Odaberite jednu ili više opcija",
-    "selectedCount": "{count, plural, one {# odabrano} other {# odabrano}}",
+    "selectedCount": "{count, plural, one {# odabrano} other {# odabrano} few {# odabrano}}",
     "sending": "Slanje…",
     "sent": "Poslano",
     "skipStep": "Preskoči ovaj korak",
@@ -735,14 +735,14 @@
     "fileContent": "Sadržaj datoteke",
     "loadingPreview": "Učitavanje pretpregleda",
     "page": "Stranica",
-    "pages": "{count, plural, one {# stranica} other {# stranica}}",
+    "pages": "{count, plural, one {# stranica} other {# stranica} few {# stranica}}",
     "previewUnavailable": "Pretpregled nije dostupan",
     "video": "Video"
   },
   "attachmentData": {
     "archiveEmpty": "Ovaj arhiv je prazan",
     "cellAria": "Redak {row}, stupac {column}",
-    "changes": "{count, plural, one {# promjena} other {# promjena}}",
+    "changes": "{count, plural, one {# promjena} other {# promjena} few {# promjena}}",
     "column": "Stupac",
     "convertTooLarge": "Ova datoteka je prevelika za pretvaranje. Datoteke do 4 MB mogu se pretvoriti.",
     "fileTooLarge": "Datoteka je prevelika",
@@ -797,7 +797,7 @@
   "attachmentSlides": {
     "notPresentation": "Nije prezentacija.",
     "slide": "Slajd {number}",
-    "slides": "{count, plural, one {# slajd} other {# slajda}}"
+    "slides": "{count, plural, one {# slajd} other {# slajda} few {# slajda}}"
   },
   "audioPlayer": {
     "changeSpeed": "Promijeni brzinu reprodukcije",
@@ -1074,7 +1074,8 @@
     "showInFolder": "Prikaži u mapi",
     "useInMessage": "Koristi {name} u poruci",
     "pdfFile": "PDF",
-    "csvFile": "CSV datoteka"
+    "csvFile": "CSV datoteka",
+    "copyLinkAddress": "Kopiraj URL veze"
   },
   "format": {
     "bold": "Podebljano",
@@ -1214,7 +1215,7 @@
     "titleResult": "Želiš li rezultat i na telefonu?"
   },
   "places": {
-    "count": "{count, plural, one {# mjesto} other {# mjesta}}",
+    "count": "{count, plural, one {# mjesto} other {# mjesta} few {# mjesta}}",
     "forName": "za {name}",
     "listAria": "Mjesta",
     "map": "Karta",
@@ -1266,8 +1267,8 @@
     "openVisualAria": "Otvori {title}",
     "pickOneOrMore": "Odaberite jednu ili više opcija",
     "relativeLocations": "Relativne lokacije",
-    "reviewCount": "{count, plural, one {# pregled} other {# pregleda}}",
-    "selectedCount": "{count, plural, one {# odabrano} other {# odabrano}}",
+    "reviewCount": "{count, plural, one {# pregled} other {# pregleda} few {# pregleda}}",
+    "selectedCount": "{count, plural, one {# odabrano} other {# odabrano} few {# odabrano}}",
     "sendCount": "Pošalji ({count})",
     "sendTo": "Pošalji na {name}",
     "sending": "Slanje…",
@@ -1408,7 +1409,11 @@
       "onceNeedsExact": "Jednokratni raspored zahtijeva točan datum i vrijeme s UTC odstupanjem.",
       "runHasObservation": "Ovo pokretanje već ima spremljeno zapažanje.",
       "watchRecurringOnly": "Samo ponavljajući raspored može pratiti račune.",
-      "watchUnavailable": "Jedan od ovih računa nema signal promjene, pa ovaj raspored ne može preskakati nepromijenjena pokretanja. Spremite ga bez praćenja."
+      "watchUnavailable": "Jedan od ovih računa nema signal promjene, pa ovaj raspored ne može preskakati nepromijenjena pokretanja. Spremite ga bez praćenja.",
+      "notFound": "Ovog rasporeda više nema ovdje.",
+      "runNotFound": "Nije pronađeno.",
+      "runInProgress": "This schedule already has a run in progress or waiting for your answer.",
+      "changed": "Raspored se promijenio. Pregledajte trenutne postavke prije ponovnog pokušaja."
     },
     "thread": {
       "bugReportTitle": "Izvješće o grešci za Nodov tim",
@@ -1448,8 +1453,8 @@
       "overLimit": ", iznad vašeg ograničenja",
       "runsTitle": "Ovaj mjesec pokretanja",
       "summary": "U posljednjih 7 dana, Nod je obavio {things}.{actions} Potrošio je {spent}{beyond}.",
-      "summaryActions": "{count, plural, one { Koristio je vaše aplikacije jednom.} other { Koristio je vaše aplikacije # puta.}}",
-      "summaryThings": "{count, plural, one {# stvar} other {# stvari}}",
+      "summaryActions": "{count, plural, one { Koristio je vaše aplikacije jednom.} other { Koristio je vaše aplikacije # puta.} few { Koristio je vaše aplikacije # puta.}}",
+      "summaryThings": "{count, plural, one {# stvar} other {# stvari} few {# stvari}}",
       "title": "Nodova potrošnja"
     },
     "validation": {
@@ -1559,7 +1564,10 @@
       "skillRules": "Samo vještina ima vrstu, samo dodana vještina ima izvor, a samo naučena vještina ima promjenu i razgovor.",
       "failedToolReason": "Samo neuspjeli poziv alata ima razlog neuspjeha.",
       "paymentOperationUnknown": "Operacija privatnog plaćanja nije dovršena. Podaci o kartici ili uplata možda su stigli do {site}. Provjerite status narudžbe i plaćanja. Nemojte ponavljati ovu operaciju.",
-      "paymentOperationUnknownDetail": "Operacija privatnog plaćanja nije dovršena. Podaci o kartici ili uplata možda su stigli do {site}. {error} Provjerite status narudžbe i plaćanja. Nemojte ponavljati ovu operaciju."
+      "paymentOperationUnknownDetail": "Operacija privatnog plaćanja nije dovršena. Podaci o kartici ili uplata možda su stigli do {site}. {error} Provjerite status narudžbe i plaćanja. Nemojte ponavljati ovu operaciju.",
+      "chooseFileUpload": "Odaberite datoteku",
+      "chooseFileSave": "Odaberite datoteku",
+      "botRemoved": "This bot was removed."
     }
   },
   "session": {
@@ -1591,7 +1599,7 @@
     "loadOsm": "Učitaj s OpenStreetMap",
     "locationFile": "Datoteka lokacije",
     "mapTitle": "Dijeljena karta lokacije",
-    "moreContacts": "{count, plural, one {# još jedan kontakt u datoteci} other {# još kontakata u datoteci}}",
+    "moreContacts": "{count, plural, one {# još jedan kontakt u datoteci} other {# još kontakata u datoteci} few {# još kontakata u datoteci}}",
     "openOsm": "Otvori u OpenStreetMap",
     "saveContact": "Spremi kontakt",
     "sharedLocation": "Dijeljena lokacija",
@@ -1669,8 +1677,8 @@
     "heading": "Trag",
     "hide": "Sakrij trag",
     "inputSchema": "ulazna shema",
-    "items": "{count, plural, one {# stavka} other {# stavki}}",
-    "keys": "{count, plural, one {# ključ} other {# ključeva}}",
+    "items": "{count, plural, one {# stavka} other {# stavki} few {# stavki}}",
+    "keys": "{count, plural, one {# ključ} other {# ključeva} few {# ključeva}}",
     "latestTurn": "Posljednji krug",
     "latestTurnStatus": "Posljednji krug · {status}",
     "loading": "Učitavanje traga…",
@@ -2099,5 +2107,6 @@
     "saving": "Spremanje…",
     "save": "Spremi",
     "cancel": "Odustani"
-  }
+  },
+  "saving": "Spremanje…"
 }

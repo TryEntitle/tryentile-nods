@@ -47,9 +47,9 @@ function month({ view, timeZone, locale }: UsageReport) {
         amount: dollars(month.planUsd),
         more: month.spentUsd > 0 ? words('server.usage.notePlanMore') : '',
       }),
-    month.unpriced &&
-      ' Doesn’t include usage Nod can’t price. Your provider may still charge for it.',
-    month.proactiveUsd > 0 && ` Proactive work cost ${dollars(month.proactiveUsd)}.`,
+    month.unpriced && words('server.usage.noteUnpriced'),
+    month.proactiveUsd > 0 &&
+      words('server.usage.noteBackground', { amount: dollars(month.proactiveUsd) }),
   ]
     .filter(Boolean)
     .join('');

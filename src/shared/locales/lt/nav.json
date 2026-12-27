@@ -15,7 +15,7 @@
   "needsYou": "Laukia jūsų",
   "needsYouCount": "{count, plural, one {Laukia jūsų} few {# laukia jūsų} other {# laukia jūsų}}",
   "needsYouDetail": "Laukia jūsų: {question}",
-  "runningCount": "{count, plural, one {# dirba} other {# dirba}}",
+  "runningCount": "{count, plural, one {# dirba} other {# dirba} few {# dirba}}",
   "noMessages": "Dar nėra žinučių",
   "youPreview": "Jūs: {text}",
   "noJobYet": "Dar nėra užduoties",

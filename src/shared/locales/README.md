@@ -1,6 +1,7 @@
 # Nod interface languages
 
-Every string the interface shows lives here. English (`en/`) is the source of
+Catalog strings live here; native menus and server diagnostics can also use
+explicit message IDs from these catalogs. English (`en/`) is the source of
 truth; other languages translate it. The app formats messages with
 [ICU MessageFormat](https://unicode-org.github.io/icu/user-guide/formatting-and-messaging-intermediary/icu-message-format.html)
 through [i18next](https://www.i18next.com/) and `i18next-icu`, so full
@@ -23,8 +24,9 @@ sentences — never fragments joined in code — carry named placeholders:
   French: `one`/`other`; Polish would add `few`/`many`).
 - Rich text (links, emphasized words) uses numbered tags that the interface
   swaps for the real elements: `Read the <0>docs</0> for details.`
-- `en` is the fallback when a translation is missing. The fallback is available
-  immediately; other language catalogs load on demand.
+- `en` is the fallback when a translation is missing. The web app loads the
+  initial selected catalog before rendering; other language catalogs load on
+  demand, with English fallback if loading fails.
 
 ## Adding a language
 
@@ -34,12 +36,15 @@ sentences — never fragments joined in code — carry named placeholders:
 2. Register its metadata in `src/shared/locales/index.ts` (`languages`) and its
    on-demand loader in `src/shared/locales/catalogs.ts` — name the language with
    its endonym (English, Français, Nederlands, עברית), and set `dir` to `rtl` for
-   Arabic, Hebrew, Persian and Urdu.
+   Arabic, Hebrew, Persian and Urdu. Also update the canonical code list in
+   `canonical.mjs`, the server and desktop loaders, and the test registry.
 
-Nothing else: the language picker, fallback, formatting locale and document
-direction follow the registry. `pnpm test` fails on any missing key or any
-mismatched placeholder, so start from `en/` and translate in place. The desktop
-menus and notifications use the `desktop` namespace of the same folder.
+The language picker, fallback, formatting locale and document direction use the
+shared registry. The focused i18n tests check catalog parity, placeholders,
+plural cases and literal source-key usage; they do not certify linguistic
+quality or every dynamically constructed key. Start from `en/` and translate in
+place. Desktop menus and notifications use the `desktop` namespace of the same
+folder.
 
 ## Translating
 

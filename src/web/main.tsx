@@ -1,4 +1,4 @@
-import './lib/i18n';
+import { i18nReady } from './lib/i18n';
 import './ui/dialog.css';
 import './ui/motion.css';
 import './components/setup-progress.css';
@@ -62,7 +62,7 @@ function updateAnalytics() {
 sessionStore.subscribe(updateAnalytics);
 updateAnalytics();
 
-void accessReady.finally(() =>
+void Promise.all([accessReady, i18nReady]).finally(() =>
   createRoot(document.getElementById('root')!).render(
     <StrictMode>
       <AppRoot>{(sessionState) => <App sessionState={sessionState} />}</AppRoot>

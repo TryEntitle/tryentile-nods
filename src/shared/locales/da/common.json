@@ -1074,7 +1074,8 @@
     "showInFolder": "Vis i mappe",
     "useInMessage": "Brug {name} i besked",
     "pdfFile": "PDF",
-    "csvFile": "CSV fil"
+    "csvFile": "CSV fil",
+    "copyLinkAddress": "Kopiér Link-URL"
   },
   "format": {
     "bold": "Fed",
@@ -1408,7 +1409,11 @@
       "onceNeedsExact": "En engangsplan kræver én præcis dato og et præcist tidspunkt med UTC-forskydning.",
       "runHasObservation": "Denne kørsel har allerede en gemt observation.",
       "watchRecurringOnly": "Kun en tilbagevendende plan kan overvåge konti.",
-      "watchUnavailable": "En af disse konti har intet ændringssignal, så denne plan kan ikke springe uændrede kørsler over. Gem den uden overvågning."
+      "watchUnavailable": "En af disse konti har intet ændringssignal, så denne plan kan ikke springe uændrede kørsler over. Gem den uden overvågning.",
+      "notFound": "Denne planlægning er ikke her længere.",
+      "runNotFound": "Ikke fundet.",
+      "runInProgress": "This schedule already has a run in progress or waiting for your answer.",
+      "changed": "Planen er ændret. Gennemgå dens nuværende indstillinger, før du prøver igen."
     },
     "thread": {
       "bugReportTitle": "Fejlrapport til Nod-teamet",
@@ -1559,7 +1564,10 @@
       "skillRules": "Kun en færdighed har en type, kun en tilføjet færdighed har en kilde, og kun en lært færdighed har en forandring og en snak.",
       "failedToolReason": "Kun et mislykket værktøjskald har en fejlårsag.",
       "paymentOperationUnknown": "Den private betalingsoperation blev ikke afsluttet. Kortoplysninger eller betalingen kan have nået {site}. Tjek ordre- og betalingsstatus. Gentag ikke denne operation.",
-      "paymentOperationUnknownDetail": "Den private betalingsoperation blev ikke afsluttet. Kortoplysninger eller betalingen kan have nået {site}. {error} Tjek ordre- og betalingsstatus. Gentag ikke denne operation."
+      "paymentOperationUnknownDetail": "Den private betalingsoperation blev ikke afsluttet. Kortoplysninger eller betalingen kan have nået {site}. {error} Tjek ordre- og betalingsstatus. Gentag ikke denne operation.",
+      "chooseFileUpload": "Vælg en fil",
+      "chooseFileSave": "Vælg en fil",
+      "botRemoved": "This bot was removed."
     }
   },
   "session": {
@@ -2099,5 +2107,6 @@
     "saving": "Gemmer…",
     "save": "Gem",
     "cancel": "Annuller"
-  }
+  },
+  "saving": "Gemmer…"
 }

@@ -232,6 +232,32 @@
     "waitSetup": "Изчакайте Nod да завърши текущата си стъпка за настройка.",
     "setupUnavailable": "Това действие за настройка не е налично.",
     "folderOutside": "Изберете папка извън собствените данни на Nod.",
-    "closing": "Nod се затваря."
+    "closing": "Nod се затваря.",
+    "menu": {
+      "checkForUpdates": "Проверка…",
+      "restartToUpdateVersion": "Рестартиране за актуализация {version}…",
+      "needsAttention": "Nod needs attention",
+      "nextRun": "{title} · следващо {when}",
+      "view": "Показване",
+      "settings": "Настройки",
+      "reportBug": "Докладвай грешка…",
+      "openNod": "Отваряне Nod",
+      "replayOnboarding": "Повторно пускане на първоначалната настройка…",
+      "copyDesktopAnalyticsId": "Копирайте ID на Анализ",
+      "removeAllData": "Премахване на всички данни…",
+      "turnOffNod": "Изключете Nod",
+      "closeNod": "Затваряне Nod",
+      "connectedServer": "Свързан към вашия сървър.",
+      "updating": "Актуализиране на Nod…",
+      "starting": "Стартиране на Nod.",
+      "working": "Nod все още работи.",
+      "on": "Nod is on",
+      "restartToUpdate": "Рестартиране за актуализация…",
+      "waitingForInstaller": "Изчакване…",
+      "downloadingUpdate": "Изтегляне…",
+      "checkingForUpdates": "Проверка…",
+      "preparingUpdate": "Подготовка…",
+      "updateFailedTryAgain": "Не можа да се актуализира Nod"
+    }
   }
 }

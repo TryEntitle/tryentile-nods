@@ -1,8 +1,8 @@
 import { randomBytes, randomUUID, timingSafeEqual } from 'node:crypto';
 import { chmod, link, lstat, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import type { FastifyInstance, FastifyRequest } from 'fastify';
-import { isLanguageCode, type LanguageCode } from '../shared/locales/index.ts';
+import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
+import { canonicalLanguage, type LanguageCode } from '../shared/locales/index.ts';
 import { ownerText } from './texts.ts';
 
 export type SaveAccessLanguage = (
@@ -11,6 +11,10 @@ export type SaveAccessLanguage = (
 ) => Promise<unknown>;
 
 const token = /^[A-Za-z0-9_-]{43}$/;
+
+function localizedAccessReply(reply: FastifyReply, key: string, status: number) {
+  return reply.code(status).send({ error: ownerText()(key), messageKey: key });
+}
 
 async function localKey(dataRoot: string, name: 'access-key' | 'trace-key') {
   const path = join(dataRoot, name);
@@ -113,7 +117,7 @@ export function registerLocalAccess(
       .header('Content-Security-Policy', "frame-ancestors 'none'");
     const path = request.url.split('?')[0];
     if (!hosts.has(request.headers.host || ''))
-      return reply.code(403).send({ error: 'This host is not permitted.' });
+      return localizedAccessReply(reply, 'common:server.errors.hostNotPermitted', 403);
     if (
       !desktop &&
       request.method === 'POST' &&
@@ -126,7 +130,7 @@ export function registerLocalAccess(
       try {
         requested = new URL(request.headers.origin);
       } catch {
-        return reply.code(403).send({ error: 'Invalid origin.' });
+        return localizedAccessReply(reply, 'common:server.errors.invalidOrigin', 403);
       }
       if (
         (origin && !loopbackOrigin
@@ -136,7 +140,7 @@ export function registerLocalAccess(
             !hosts.has(requested.host)) ||
         (desktop && request.headers.origin !== `http://127.0.0.1:${port}`)
       )
-        return reply.code(403).send({ error: 'This origin is not permitted.' });
+        return localizedAccessReply(reply, 'common:server.errors.originNotPermitted', 403);
     }
     const pageNavigation =
       request.method === 'GET' &&
@@ -184,7 +188,7 @@ export function registerLocalAccess(
         request.headers['sec-fetch-dest'] === 'document'
       )
     )
-      return reply.code(403).send({ error: 'Cross-site requests are not permitted.' });
+      return localizedAccessReply(reply, 'common:server.errors.crossSiteNotPermitted', 403);
     if (
       !desktop &&
       pageNavigation &&
@@ -200,18 +204,21 @@ export function registerLocalAccess(
       const body = request.body as
         { key?: unknown; language?: unknown; languageChanged?: unknown } | undefined;
       if (!matches(body?.key))
-        return reply.code(401).send({ error: 'This link is no longer valid.' });
+        return localizedAccessReply(reply, 'common:server.errors.linkInvalid', 401);
       if (body?.language !== undefined) {
+        const language = canonicalLanguage(body.language);
         if (
-          !isLanguageCode(body.language) ||
+          !language ||
           (body.languageChanged !== undefined && typeof body.languageChanged !== 'boolean')
         )
-          return reply
-            .code(400)
-            .send({ error: ownerText()('server.validation.checkSuppliedValues') });
+          return localizedAccessReply(reply, 'common:server.validation.checkSuppliedValues', 400);
         if (!access.saveLanguage)
-          return reply.code(503).send({ error: 'Language preferences are not available.' });
-        await access.saveLanguage(body.language, body.languageChanged !== true);
+          return localizedAccessReply(
+            reply,
+            'common:server.errors.languagePreferencesUnavailable',
+            503,
+          );
+        await access.saveLanguage(language, body.languageChanged !== true);
       }
       return reply
         .header(

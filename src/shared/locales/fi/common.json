@@ -1074,7 +1074,8 @@
     "showInFolder": "Näytä kansiossa",
     "useInMessage": "Käytä {name} viestissä",
     "pdfFile": "PDF",
-    "csvFile": "CSV tiedosto"
+    "csvFile": "CSV tiedosto",
+    "copyLinkAddress": "Kopioi Linkin URL-osoite"
   },
   "format": {
     "bold": "Lihavoitu",
@@ -1408,7 +1409,11 @@
       "onceNeedsExact": "Kertaluonteinen aikataulu tarvitsee yhden tarkan päivämäärän ja ajan UTC-siirtymän kanssa.",
       "runHasObservation": "Tällä suorituksella on jo tallennettu havainto.",
       "watchRecurringOnly": "Vain toistuva aikataulu voi tarkkailla tilejä.",
-      "watchUnavailable": "Yhdellä näistä tileistä ei ole muutossignaalia, joten tämä aikataulu ei voi ohittaa muuttumattomia suorituksia. Tallenna se ilman tarkkailua."
+      "watchUnavailable": "Yhdellä näistä tileistä ei ole muutossignaalia, joten tämä aikataulu ei voi ohittaa muuttumattomia suorituksia. Tallenna se ilman tarkkailua.",
+      "notFound": "Tätä aikataulua ei ole enää täällä.",
+      "runNotFound": "Ei löytynyt.",
+      "runInProgress": "This schedule already has a run in progress or waiting for your answer.",
+      "changed": "Aikataulu on muuttunut. Tarkista sen nykyiset asetukset ennen uutta yritystä."
     },
     "thread": {
       "bugReportTitle": "Virheraportti Nod-tiimille",
@@ -1559,7 +1564,10 @@
       "skillRules": "Vain taidolla on tyyppi, vain lisätyllä taidolla on lähde ja vain opitulla taidolla on muutos ja keskustelu.",
       "failedToolReason": "Vain epäonnistuneella työkalukutsulla on epäonnistumisen syy.",
       "paymentOperationUnknown": "Yksityinen maksutoiminto ei päättynyt. Korttitiedot tai maksu on saattanut saavuttaa {site}. Tarkista tilauksen ja maksun tila. Älä toista tätä toimenpidettä.",
-      "paymentOperationUnknownDetail": "Yksityinen maksutoiminto ei päättynyt. Korttitiedot tai maksu on saattanut saavuttaa {site}. {error} Tarkista tilauksen ja maksun tila. Älä toista tätä toimenpidettä."
+      "paymentOperationUnknownDetail": "Yksityinen maksutoiminto ei päättynyt. Korttitiedot tai maksu on saattanut saavuttaa {site}. {error} Tarkista tilauksen ja maksun tila. Älä toista tätä toimenpidettä.",
+      "chooseFileUpload": "Valitse tiedosto",
+      "chooseFileSave": "Valitse tiedosto",
+      "botRemoved": "This bot was removed."
     }
   },
   "session": {
@@ -2099,5 +2107,6 @@
     "saving": "Tallennetaan…",
     "save": "Tallenna",
     "cancel": "Peruuta"
-  }
+  },
+  "saving": "Tallennetaan…"
 }

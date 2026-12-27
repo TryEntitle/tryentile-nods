@@ -232,6 +232,32 @@
     "waitSetup": "Attendi che Nod termini il passaggio di configurazione corrente.",
     "setupUnavailable": "Questa azione di configurazione non è disponibile.",
     "folderOutside": "Scegli una cartella esterna ai dati di Nod.",
-    "closing": "Nod si sta chiudendo."
+    "closing": "Nod si sta chiudendo.",
+    "menu": {
+      "checkForUpdates": "Controllo…",
+      "restartToUpdateVersion": "Riavvia per aggiornare {version}…",
+      "needsAttention": "Nod needs attention",
+      "nextRun": "{title} · prossima {when}",
+      "view": "Mostra",
+      "settings": "Impostazioni",
+      "reportBug": "Segnala un problema…",
+      "openNod": "Apri Nod",
+      "replayOnboarding": "Riproduci di nuovo la configurazione iniziale…",
+      "copyDesktopAnalyticsId": "Copia ID analisi",
+      "removeAllData": "Rimuovi tutti i dati…",
+      "turnOffNod": "Spegnere Nod",
+      "closeNod": "Chiudi Nod",
+      "connectedServer": "Connesso al tuo server.",
+      "updating": "Aggiornamento di Nod…",
+      "starting": "Avvio di Nod.",
+      "working": "Nod funziona ancora.",
+      "on": "Nod is on",
+      "restartToUpdate": "Riavvia per aggiornare…",
+      "waitingForInstaller": "In attesa…",
+      "downloadingUpdate": "Download…",
+      "checkingForUpdates": "Controllo…",
+      "preparingUpdate": "Preparazione…",
+      "updateFailedTryAgain": "Impossibile aggiornare Nod"
+    }
   }
 }

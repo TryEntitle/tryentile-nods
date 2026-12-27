@@ -40,7 +40,7 @@
   "importHint": "Eksportuokite CSV iš Chrome, 1Password ar kitos slaptažodžių tvarkyklės ir pasirinkite jį čia.",
   "importPasswords": "Importuoti slaptažodžius",
   "importSkipped": "{count, plural, one {# praleistas} few {# praleisti} other {# praleistų}}",
-  "importWithCodes": "{count, plural, one {# su patvirtinimo kodu} other {# su patvirtinimo kodais}}",
+  "importWithCodes": "{count, plural, one {# su patvirtinimo kodu} other {# su patvirtinimo kodais} few {# su patvirtinimo kodais}}",
   "importedLogins": "{count, plural, one {# prisijungimas importuotas} few {# prisijungimai importuoti} other {# prisijungimų importuota}}",
   "importedTail": "{parts}. Dabar ištrinkite eksportuotą failą. Jis nešifruotas.",
   "importDetail": "Iš Chrome, 1Password ar kitos tvarkyklės",

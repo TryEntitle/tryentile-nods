@@ -15,7 +15,7 @@
   "needsYou": "צריך אותך",
   "needsYouCount": "{count, plural, one {צריך אתכם} two {שניהם צריכים אתכם} other {# צריכים אתכם}}",
   "needsYouDetail": "צריך אתכם: {question}",
-  "runningCount": "{count, plural, one {# פעיל} other {# פעילים}}",
+  "runningCount": "{count, plural, one {# פעיל} other {# פעילים} two {# פעילים}}",
   "noMessages": "אין עדיין הודעות",
   "youPreview": "אתם: {text}",
   "noJobYet": "אין עדיין משימה",

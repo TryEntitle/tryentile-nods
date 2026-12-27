@@ -144,7 +144,7 @@
     "taskFailed": "{title} a eșuat",
     "taskNeedsYou": "{title} are nevoie de tine",
     "taskRunning": "{title} rulează",
-    "tasksRunning": "{count, plural, one {# sarcină rulează} other {# sarcini rulează}}",
+    "tasksRunning": "{count, plural, one {# sarcină rulează} other {# sarcini rulează} few {# sarcini rulează}}",
     "unreadNotFound": "Nu s-a putut găsi primul mesaj necitit.",
     "retry": "Reîncearcă",
     "findingNew": "Găsirea de mesaje noi",
@@ -647,7 +647,7 @@
     "joinAnd": " și ",
     "joinComma": ", ",
     "moreIdeas": "Dacă vrei mai multe idei, cere-mi pur și simplu.",
-    "offerClose": "{count, plural, one {Conecteaz-o și pot ajuta și cu ce se întâmplă acolo.} other {Conectează-le și pot ajuta și cu ce se întâmplă acolo.}}"
+    "offerClose": "{count, plural, one {Conecteaz-o și pot ajuta și cu ce se întâmplă acolo.} other {Conectează-le și pot ajuta și cu ce se întâmplă acolo.} few {Conectează-le și pot ajuta și cu ce se întâmplă acolo.}}"
   },
   "onboardingFrame": {
     "stepOf": "Pasul {current} din {total}",
@@ -676,7 +676,7 @@
     "no": "Nu",
     "notRun": "Neexecutată",
     "pickOneOrMore": "Alege una sau mai multe opțiuni",
-    "selectedCount": "{count, plural, one {# selectat} other {# selectate}}",
+    "selectedCount": "{count, plural, one {# selectat} other {# selectate} few {# selectate}}",
     "sending": "Se trimite…",
     "sent": "Trimis",
     "skipStep": "Sari peste acest pas",
@@ -735,14 +735,14 @@
     "fileContent": "Conținutul fișierului",
     "loadingPreview": "Se încarcă previzualizarea",
     "page": "Pagină",
-    "pages": "{count, plural, one {# pagină} other {# pagini}}",
+    "pages": "{count, plural, one {# pagină} other {# pagini} few {# pagini}}",
     "previewUnavailable": "Previzualizarea nu este disponibilă",
     "video": "Video"
   },
   "attachmentData": {
     "archiveEmpty": "Această arhivă este goală",
     "cellAria": "Rândul {row}, coloana {column}",
-    "changes": "{count, plural, one {# modificare} other {# modificări}}",
+    "changes": "{count, plural, one {# modificare} other {# modificări} few {# modificări}}",
     "column": "Coloană",
     "convertTooLarge": "Acest fișier este prea mare pentru conversie. Se pot converti fișiere de până la 4 MB.",
     "fileTooLarge": "Fișier prea mare",
@@ -797,7 +797,7 @@
   "attachmentSlides": {
     "notPresentation": "Nu este o prezentare.",
     "slide": "Diapozitivul {number}",
-    "slides": "{count, plural, one {# diapozitiv} other {# diapozitive}}"
+    "slides": "{count, plural, one {# diapozitiv} other {# diapozitive} few {# diapozitive}}"
   },
   "audioPlayer": {
     "changeSpeed": "Schimbă viteza de redare",
@@ -1074,7 +1074,8 @@
     "showInFolder": "Arată în dosar",
     "useInMessage": "Folosește {name} în mesaj",
     "pdfFile": "PDF",
-    "csvFile": "fișierul CSV"
+    "csvFile": "fișierul CSV",
+    "copyLinkAddress": "Copiază URL link"
   },
   "format": {
     "bold": "Îngroșat",
@@ -1214,7 +1215,7 @@
     "titleResult": "Primești și pe telefon rezultatul?"
   },
   "places": {
-    "count": "{count, plural, one {# loc} other {# locuri}}",
+    "count": "{count, plural, one {# loc} other {# locuri} few {# locuri}}",
     "forName": "pentru {name}",
     "listAria": "Locuri",
     "map": "Hartă",
@@ -1266,8 +1267,8 @@
     "openVisualAria": "Deschide {title}",
     "pickOneOrMore": "Alege una sau mai multe opțiuni",
     "relativeLocations": "Locații relative",
-    "reviewCount": "{count, plural, one {# recenzie} other {# recenzii}}",
-    "selectedCount": "{count, plural, one {# selectat} other {# selectate}}",
+    "reviewCount": "{count, plural, one {# recenzie} other {# recenzii} few {# recenzii}}",
+    "selectedCount": "{count, plural, one {# selectat} other {# selectate} few {# selectate}}",
     "sendCount": "Trimite ({count})",
     "sendTo": "Trimite la {name}",
     "sending": "Se trimite…",
@@ -1408,7 +1409,11 @@
       "onceNeedsExact": "O programare unică necesită o dată și o oră exacte, cu offsetul UTC.",
       "runHasObservation": "Această rulare are deja o observație salvată.",
       "watchRecurringOnly": "Numai o programare recurentă poate urmări conturile.",
-      "watchUnavailable": "Unul dintre aceste conturi nu are un semnal de modificare, așa că această programare nu poate sări peste rulările neschimbate. Salveaz-o fără urmărire."
+      "watchUnavailable": "Unul dintre aceste conturi nu are un semnal de modificare, așa că această programare nu poate sări peste rulările neschimbate. Salveaz-o fără urmărire.",
+      "notFound": "Această programare nu mai este aici.",
+      "runNotFound": "Nu a fost găsit.",
+      "runInProgress": "This schedule already has a run in progress or waiting for your answer.",
+      "changed": "Programarea s-a schimbat. Revizuiește setările actuale înainte de a încerca din nou."
     },
     "thread": {
       "bugReportTitle": "Raport de eroare pentru echipa Nod",
@@ -1448,8 +1453,8 @@
       "overLimit": ", peste limita ta",
       "runsTitle": "Rulările din această lună",
       "summary": "În ultimele 7 zile, Nod a făcut {things}.{actions} A cheltuit {spent}{beyond}.",
-      "summaryActions": "{count, plural, one { A folosit aplicațiile tale o dată.} other { A folosit aplicațiile tale de # ori.}}",
-      "summaryThings": "{count, plural, one {# lucru} other {# lucruri}}",
+      "summaryActions": "{count, plural, one { A folosit aplicațiile tale o dată.} other { A folosit aplicațiile tale de # ori.} few { A folosit aplicațiile tale de # ori.}}",
+      "summaryThings": "{count, plural, one {# lucru} other {# lucruri} few {# lucruri}}",
       "title": "Utilizarea Nod"
     },
     "validation": {
@@ -1559,7 +1564,10 @@
       "skillRules": "Doar o abilitate are un tip, doar o abilitate adăugată are o sursă și doar o abilitate învățată are o schimbare și o conversație.",
       "failedToolReason": "Doar un apel eșuat de instrument are un motiv de eșec.",
       "paymentOperationUnknown": "Operațiunea de plată privată nu s-a încheiat. Este posibil ca detaliile cardului sau plata să fi ajuns la {site}. Verificați starea comenzii și a plății. Nu repetați această operațiune.",
-      "paymentOperationUnknownDetail": "Operațiunea de plată privată nu s-a încheiat. Este posibil ca detaliile cardului sau plata să fi ajuns la {site}. {error} Verificați starea comenzii și a plății. Nu repetați această operațiune."
+      "paymentOperationUnknownDetail": "Operațiunea de plată privată nu s-a încheiat. Este posibil ca detaliile cardului sau plata să fi ajuns la {site}. {error} Verificați starea comenzii și a plății. Nu repetați această operațiune.",
+      "chooseFileUpload": "Alege un fișier",
+      "chooseFileSave": "Alege un fișier",
+      "botRemoved": "This bot was removed."
     }
   },
   "session": {
@@ -1591,7 +1599,7 @@
     "loadOsm": "Încarcă de la OpenStreetMap",
     "locationFile": "Fișier de locație",
     "mapTitle": "Harta locației partajate",
-    "moreContacts": "{count, plural, one {# contact suplimentar în fișier} other {# contacte suplimentare în fișier}}",
+    "moreContacts": "{count, plural, one {# contact suplimentar în fișier} other {# contacte suplimentare în fișier} few {# contacte suplimentare în fișier}}",
     "openOsm": "Deschide în OpenStreetMap",
     "saveContact": "Salvează contactul",
     "sharedLocation": "Locație partajată",
@@ -1669,8 +1677,8 @@
     "heading": "Urmă",
     "hide": "Ascunde urma",
     "inputSchema": "schema de intrare",
-    "items": "{count, plural, one {# element} other {# elemente}}",
-    "keys": "{count, plural, one {# cheie} other {# chei}}",
+    "items": "{count, plural, one {# element} other {# elemente} few {# elemente}}",
+    "keys": "{count, plural, one {# cheie} other {# chei} few {# chei}}",
     "latestTurn": "Ultima rundă",
     "latestTurnStatus": "Ultima rundă · {status}",
     "loading": "Se încarcă urma…",
@@ -2099,5 +2107,6 @@
     "saving": "Se salvează…",
     "save": "Salvați",
     "cancel": "Anulați"
-  }
+  },
+  "saving": "Se salvează…"
 }

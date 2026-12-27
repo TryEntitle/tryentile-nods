@@ -12,6 +12,7 @@ export class ApiError extends Error {
     readonly step?: string,
     readonly workspaces?: ModelWorkspace[],
     readonly code?: string,
+    readonly messageKey?: string,
   ) {
     super(message);
     this.name = 'ApiError';
@@ -182,6 +183,7 @@ export async function responseError(response: Response, signal?: AbortSignal) {
     step?: unknown;
     workspaces?: unknown;
     code?: unknown;
+    messageKey?: unknown;
   } | null;
   signal?.throwIfAborted();
   const workspaces =
@@ -200,7 +202,8 @@ export async function responseError(response: Response, signal?: AbortSignal) {
   const rawReason = [body?.error, body?.message].find(
     (value): value is string => typeof value === 'string' && !!value.trim(),
   );
-  const reason = rawReason ? serverText(rawReason) : undefined;
+  const messageKey = typeof body?.messageKey === 'string' ? body.messageKey : undefined;
+  const reason = rawReason ? serverText(rawReason, messageKey) : undefined;
   return new ApiError(
     reason ??
       webText('session.requestHttp', 'The request could not be completed (HTTP {status}).', {
@@ -210,6 +213,7 @@ export async function responseError(response: Response, signal?: AbortSignal) {
     typeof body?.step === 'string' ? body.step : undefined,
     workspaces,
     typeof body?.code === 'string' ? body.code : undefined,
+    messageKey,
   );
 }
 
@@ -287,6 +291,6 @@ export function post<T>(path: string, body: unknown = {}) {
 
 export function errorMessage(error: unknown) {
   return error instanceof Error
-    ? serverText(error.message)
+    ? serverText(error.message, error instanceof ApiError ? error.messageKey : undefined)
     : webText('errors.fallback', 'Something went wrong. Try again.');
 }

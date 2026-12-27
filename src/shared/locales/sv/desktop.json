@@ -232,6 +232,32 @@
     "waitSetup": "Vänta tills Nod slutför sitt nuvarande inställningssteg.",
     "setupUnavailable": "Den här installationsåtgärden är inte tillgänglig.",
     "folderOutside": "Välj en mapp utanför Nods egna data.",
-    "closing": "Nod stänger."
+    "closing": "Nod stänger.",
+    "menu": {
+      "checkForUpdates": "Kontrollerar…",
+      "restartToUpdateVersion": "Starta om för att uppdatera {version}…",
+      "needsAttention": "Nod needs attention",
+      "nextRun": "{title} · nästa {when}",
+      "view": "Visa",
+      "settings": "Inställningar",
+      "reportBug": "Rapportera fel…",
+      "openNod": "Öppna Nod",
+      "replayOnboarding": "Spela upp förstagångsinställningen igen…",
+      "copyDesktopAnalyticsId": "Kopiera Analytics ID",
+      "removeAllData": "Ta bort all data…",
+      "turnOffNod": "Stänga av Nod",
+      "closeNod": "Stäng Nod",
+      "connectedServer": "Ansluten till din server.",
+      "updating": "Uppdaterar Nod…",
+      "starting": "Startar Nod.",
+      "working": "Nod jobbar fortfarande.",
+      "on": "Nod is on",
+      "restartToUpdate": "Starta om för att uppdatera…",
+      "waitingForInstaller": "Väntar…",
+      "downloadingUpdate": "Laddar ner…",
+      "checkingForUpdates": "Kontrollerar…",
+      "preparingUpdate": "Förbereder…",
+      "updateFailedTryAgain": "Det gick inte att uppdatera Nod"
+    }
   }
 }

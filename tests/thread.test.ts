@@ -10210,6 +10210,55 @@ test(
       );
 
       await t.test(
+        'onboarding rebuilds a legacy cache with a custom model-written intro',
+        async (t) => {
+          const { serverTexts } = await import('../src/server/texts.ts');
+          const owner = 'synthetic-legacy-custom-intro-owner';
+          suggestionApps.set(owner, []);
+          const suggestions = onboardingFor(owner, () => true, {
+            language: async () => 'fr',
+          });
+          await suggestions.initialize();
+          t.after(async () => {
+            planAnswer = () => null;
+            suggestionApps.delete(owner);
+            await db.pool.query('DELETE FROM messages WHERE owner_id=$1', [owner]);
+            await db.pool.query('DELETE FROM onboarding_suggestions WHERE owner_id=$1', [owner]);
+          });
+          planAnswer = () => null;
+          const customIntro = 'A custom model-written introduction in English';
+          await db.pool.query(
+            'INSERT INTO onboarding_suggestions(owner_id,suggestions) VALUES($1,$2)',
+            [
+              owner,
+              JSON.stringify({
+                intro: customIntro,
+                tasks: [
+                  {
+                    kind: 'now',
+                    title: 'Plan my next two weeks',
+                    source: 'web',
+                    origin: 'fixed',
+                  },
+                ],
+                accounts: [],
+                read: ['slack'],
+                seen: ['slack'],
+              }),
+            ],
+          );
+          const prepared = await suggestions.prepare();
+          assert.equal(prepared.interfaceLanguage, 'fr');
+          assert.notEqual(prepared.intro, customIntro);
+          assert.equal(prepared.intro, serverTexts('fr')('onboarding.suggestions.fallbackIntro'));
+          assert.equal(
+            prepared.tasks[0]?.title,
+            serverTexts('fr')('onboarding.suggestions.tasks.planNextTwoWeeks.title'),
+          );
+        },
+      );
+
+      await t.test(
         'connected onboarding discovery binds mixed accounts, rejects unknown schemas and drops revoked evidence',
         async (t) => {
           const instant = new Date('2026-10-24T00:15:00Z');

@@ -232,6 +232,32 @@
     "waitSetup": "Oodake, kuni Nod oma praeguse seadistusetapi lõpetab.",
     "setupUnavailable": "See seadistustoiming pole saadaval.",
     "folderOutside": "Valige kaust väljaspool Nodi enda andmeid.",
-    "closing": "Nod sulgub."
+    "closing": "Nod sulgub.",
+    "menu": {
+      "checkForUpdates": "Kontrollimine…",
+      "restartToUpdateVersion": "Taaskäivita uuendamiseks {version}…",
+      "needsAttention": "Nod needs attention",
+      "nextRun": "{title} · järgmine {when}",
+      "view": "Näita",
+      "settings": "Seaded",
+      "reportBug": "Teasta viga…",
+      "openNod": "Ava Nod",
+      "replayOnboarding": "Mängi esmane seadistus uuesti…",
+      "copyDesktopAnalyticsId": "Kopeerige Analyticsi ID",
+      "removeAllData": "Eemalda kõik andmed…",
+      "turnOffNod": "Lülita välja Nod",
+      "closeNod": "Sulge Nod",
+      "connectedServer": "Teie serveriga ühendatud.",
+      "updating": "Nodi uuendamine…",
+      "starting": "Alustades Nod.",
+      "working": "Nod töötab endiselt.",
+      "on": "Nod is on",
+      "restartToUpdate": "Taaskäivita uuendamiseks…",
+      "waitingForInstaller": "Ootamine…",
+      "downloadingUpdate": "Allalaadimine…",
+      "checkingForUpdates": "Kontrollimine…",
+      "preparingUpdate": "Ettevalmistamine…",
+      "updateFailedTryAgain": "Nodi ei saanud värskendada"
+    }
   }
 }

@@ -232,6 +232,32 @@
     "waitSetup": "Počkajte, kým Nod dokončí svoj aktuálny krok nastavenia.",
     "setupUnavailable": "Táto akcia nastavenia nie je k dispozícii.",
     "folderOutside": "Vyberte priečinok mimo vlastných údajov Nodu.",
-    "closing": "Nod sa zatvára."
+    "closing": "Nod sa zatvára.",
+    "menu": {
+      "checkForUpdates": "Kontrola…",
+      "restartToUpdateVersion": "Reštartujte na aktualizáciu {version}…",
+      "needsAttention": "Nod needs attention",
+      "nextRun": "{title} · nabudúce {when}",
+      "view": "Zobraziť",
+      "settings": "Nastavenia",
+      "reportBug": "Nahlásiť chybu…",
+      "openNod": "Otvoriť Nod",
+      "replayOnboarding": "Prehrať prvé nastavenie znova…",
+      "copyDesktopAnalyticsId": "Skopírujte identifikátor Analytics",
+      "removeAllData": "Odstrániť všetky údaje…",
+      "turnOffNod": "Vypnúť Nod",
+      "closeNod": "Zavrieť Nod",
+      "connectedServer": "Pripojené k vášmu serveru.",
+      "updating": "Aktualizuje sa Nod…",
+      "starting": "Spúšťa sa Nod.",
+      "working": "Nod stále funguje.",
+      "on": "Nod is on",
+      "restartToUpdate": "Reštartujte na aktualizáciu…",
+      "waitingForInstaller": "Čakanie…",
+      "downloadingUpdate": "Sťahuje sa…",
+      "checkingForUpdates": "Kontrola…",
+      "preparingUpdate": "Pripravuje sa…",
+      "updateFailedTryAgain": "Nod sa nepodarilo aktualizovať"
+    }
   }
 }

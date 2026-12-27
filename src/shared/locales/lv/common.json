@@ -16,8 +16,8 @@
   "resizeSidebar": "Mainīt sānjoslas izmēru",
   "tryAgain": "Mēģiniet vēlreiz",
   "audioMessage": "Balss ziņa",
-  "messagesCount": "{count, plural, one {# ziņa} other {# ziņas}}",
-  "commandsCount": "{count, plural, one {# komanda} other {# komandas}}",
+  "messagesCount": "{count, plural, one {# ziņa} other {# ziņas} zero {# ziņas}}",
+  "commandsCount": "{count, plural, one {# komanda} other {# komandas} zero {# komandas}}",
   "navigateKeys": "↑ ↓ Pārvietoties",
   "noCommands": "Nav atrastu komandu.",
   "noMessagesFound": "Nav atbilstošu ziņu",
@@ -81,7 +81,7 @@
     "joinAnd": " un ",
     "joinComma": ", ",
     "moreIdeas": "Ja vēlaties vairāk ideju, vienkārši pajautājiet.",
-    "offerClose": "{count, plural, one {Pievienojiet programmu, un es varu palīdzēt arī ar to, kas tur notiek.} other {Pievienojiet programmas, un es varu palīdzēt arī ar to, kas tur notiek.}}"
+    "offerClose": "{count, plural, one {Pievienojiet programmu, un es varu palīdzēt arī ar to, kas tur notiek.} other {Pievienojiet programmas, un es varu palīdzēt arī ar to, kas tur notiek.} zero {Pievienojiet programmas, un es varu palīdzēt arī ar to, kas tur notiek.}}"
   },
   "cancel": "Atcelt",
   "save": "Saglabāt",
@@ -146,7 +146,7 @@
     "messageUser": "Ziņojums {name}",
     "showTasksAria": "{words}. Rādīt uzdevumus",
     "clearNeedsText": "Sūtiet /clear kā teksta ziņojumu bez pielikumiem vai ieraksta.",
-    "tasksRunning": "{count, plural, one {# uzdevums darbojas} other {# uzdevumi darbojas}}",
+    "tasksRunning": "{count, plural, one {# uzdevums darbojas} other {# uzdevumi darbojas} zero {# uzdevumi darbojas}}",
     "spendingLimit": "Jūs sasniedzāt savu mēneša tēriņu ierobežojumu {limit}. Paceliet vai izņemiet to",
     "spendingLimitAfter": ", vai jautājiet Nod šeit.",
     "taskFailed": "{title} neizdevās",
@@ -687,7 +687,7 @@
     "waitingCode": "Gaida drošības kodu",
     "working": "Strādā…",
     "yourAnswer": "Jūsu atbilde",
-    "selectedCount": "{count, plural, one {# atlasīts} other {# atlasīts}}",
+    "selectedCount": "{count, plural, one {# atlasīts} other {# atlasīts} zero {# atlasīts}}",
     "uncertainBodyNoApp": "Lietotne to neapstiprināja, un Nod to nemēģinās vēlreiz. Pirms mēģināt vēlreiz, pārbaudiet lietotni.",
     "uncertainBody": "{app} to neapstiprināja, un Nod to nemēģinās vēlreiz. Pirms mēģināt vēlreiz, pārbaudiet to.",
     "approvalUnrequested": "Jūsu ziņojumi un noteikumi to neaptver",
@@ -732,13 +732,13 @@
     "fileContent": "Faila saturs",
     "loadingPreview": "Notiek priekšskatījuma ielāde",
     "page": "Lapa",
-    "pages": "{count, plural, one {# lapa} other {# lapas}}",
+    "pages": "{count, plural, one {# lapa} other {# lapas} zero {# lapas}}",
     "previewUnavailable": "Priekšskatījums nav pieejams",
     "video": "Video"
   },
   "attachmentData": {
     "archiveEmpty": "Šis arhīvs ir tukšs",
-    "changes": "{count, plural, one {# izmaiņa} other {# izmaiņas}}",
+    "changes": "{count, plural, one {# izmaiņa} other {# izmaiņas} zero {# izmaiņas}}",
     "column": "Kolonna",
     "convertTooLarge": "Šis fails ir pārāk liels, lai to pārveidotu. Var konvertēt failus līdz 4 MB.",
     "fileTooLarge": "Fails ir pārāk liels",
@@ -793,7 +793,7 @@
   },
   "attachmentSlides": {
     "notPresentation": "Nav prezentācija.",
-    "slides": "{count, plural, one {# slaids} other {# slaidi}}",
+    "slides": "{count, plural, one {# slaids} other {# slaidi} zero {# slaidi}}",
     "slide": "{number}. slaids"
   },
   "audioPlayer": {
@@ -1074,7 +1074,8 @@
     "saveAria": "Saglabāt {name}",
     "useInMessage": "Ziņojumā izmantojiet {name}",
     "pdfFile": "PDF",
-    "csvFile": "CSV failu"
+    "csvFile": "CSV failu",
+    "copyLinkAddress": "Kopēt Saites URL"
   },
   "format": {
     "bold": "Treknrakstā",
@@ -1214,7 +1215,7 @@
     "titleFirst": "Ziņojums Nod arī no jūsu tālruņa?"
   },
   "places": {
-    "count": "{count, plural, one {# vieta} other {# vietas}}",
+    "count": "{count, plural, one {# vieta} other {# vietas} zero {# vietas}}",
     "listAria": "Vietas",
     "map": "Karte",
     "openInMaps": "Atvērt pakalpojumā Maps",
@@ -1261,8 +1262,8 @@
     "openBot": "Atvērt {name}",
     "pickOneOrMore": "Izvēlieties vienu vai vairākus",
     "relativeLocations": "Relatīvās atrašanās vietas",
-    "reviewCount": "{count, plural, one {# pārskats} other {# pārskati}}",
-    "selectedCount": "{count, plural, one {# atlasīts} other {# atlasīts}}",
+    "reviewCount": "{count, plural, one {# pārskats} other {# pārskati} zero {# pārskati}}",
+    "selectedCount": "{count, plural, one {# atlasīts} other {# atlasīts} zero {# atlasīts}}",
     "copyLabel": "Kopēt {label}",
     "openVisualAria": "Atvērt {title}",
     "sending": "Notiek sūtīšana…",
@@ -1408,7 +1409,11 @@
       "onceNeedsExact": "Vienreizējam grafikam ir nepieciešams viens precīzs datums un laiks ar UTC nobīdi.",
       "runHasObservation": "Šajā izpildē jau ir saglabāts novērojums.",
       "watchRecurringOnly": "Kontus var skatīties tikai pēc periodiska grafika.",
-      "watchUnavailable": "Vienam no šiem kontiem nav izmaiņu signāla, tāpēc šis grafiks nevar izlaist nemainītas izpildes. Saglabājiet to bez pulksteņa."
+      "watchUnavailable": "Vienam no šiem kontiem nav izmaiņu signāla, tāpēc šis grafiks nevar izlaist nemainītas izpildes. Saglabājiet to bez pulksteņa.",
+      "notFound": "Šī grafika vairs nav šeit.",
+      "runNotFound": "Nav atrasts.",
+      "runInProgress": "This schedule already has a run in progress or waiting for your answer.",
+      "changed": "Grafiks mainījās. Pirms mēģināt vēlreiz, pārskatiet tā pašreizējos iestatījumus."
     },
     "thread": {
       "failedPlain": "Es nevarēju to pabeigt.",
@@ -1443,8 +1448,8 @@
       "overLimit": ", virs jūsu limita",
       "runsTitle": "Šī mēneša izpildes",
       "exported": "Eksportēts {date}",
-      "summaryActions": "{count, plural, one { Tas izmantoja jūsu lietotni vienu reizi.} other { Tas izmantoja jūsu lietotnes # reizes.}}",
-      "summaryThings": "{count, plural, one {# lieta} other {# lietas}}",
+      "summaryActions": "{count, plural, one { Tas izmantoja jūsu lietotni vienu reizi.} other { Tas izmantoja jūsu lietotnes # reizes.} zero { Tas izmantoja jūsu lietotnes # reizes.}}",
+      "summaryThings": "{count, plural, one {# lieta} other {# lietas} zero {# lietas}}",
       "notePlan": "Jūsu ChatGPT plāns sedza apmēram {amount}{more} par API cenām.",
       "noteUnpriced": "Dažiem lietojumiem nav cenas Nod, piemēram, vietējam vai bezmaksas modelim.",
       "onTrack": "Par {amount}{over} esat grafikā",
@@ -1559,7 +1564,10 @@
       "skillRules": "Tikai prasmei ir veids, tikai pievienotajai prasmei ir avots, un tikai apgūtai prasmei ir izmaiņas un tērzēšana.",
       "failedToolReason": "Tikai neveiksmīgam rīka izsaukumam ir kļūmes iemesls.",
       "paymentOperationUnknown": "Privātā maksājuma operācija netika pabeigta. Iespējams, kartes dati vai maksājums ir sasniedzis {site}. Pārbaudiet pasūtījuma un maksājuma statusu. Neatkārtojiet šo darbību.",
-      "paymentOperationUnknownDetail": "Privātā maksājuma operācija netika pabeigta. Iespējams, kartes dati vai maksājums ir sasniedzis {site}. {error} Pārbaudiet pasūtījuma un maksājuma statusu. Neatkārtojiet šo darbību."
+      "paymentOperationUnknownDetail": "Privātā maksājuma operācija netika pabeigta. Iespējams, kartes dati vai maksājums ir sasniedzis {site}. {error} Pārbaudiet pasūtījuma un maksājuma statusu. Neatkārtojiet šo darbību.",
+      "chooseFileUpload": "Izvēlieties failu",
+      "chooseFileSave": "Izvēlieties failu",
+      "botRemoved": "This bot was removed."
     }
   },
   "session": {
@@ -1591,7 +1599,7 @@
     "loadOsm": "Ielādēt no OpenStreetMap",
     "locationFile": "Atrašanās vietas fails",
     "mapTitle": "Koplietota atrašanās vietas karte",
-    "moreContacts": "{count, plural, one {# papildu kontaktpersona failā} other {# papildu kontaktpersonas failā}}",
+    "moreContacts": "{count, plural, one {# papildu kontaktpersona failā} other {# papildu kontaktpersonas failā} zero {# papildu kontaktpersonas failā}}",
     "openOsm": "Atvērt programmā OpenStreetMap",
     "saveContact": "Saglabāt kontaktpersonu",
     "sharedLocation": "Koplietota atrašanās vieta",
@@ -1667,8 +1675,8 @@
     "heading": "Pēda",
     "hide": "Slēpt pēdu",
     "inputSchema": "ievades shēma",
-    "items": "{count, plural, one {# vienums} other {# vienumi}}",
-    "keys": "{count, plural, one {# atslēga} other {# atslēgas}}",
+    "items": "{count, plural, one {# vienums} other {# vienumi} zero {# vienumi}}",
+    "keys": "{count, plural, one {# atslēga} other {# atslēgas} zero {# atslēgas}}",
     "latestTurn": "Pēdējais solis",
     "callMeta": "{duration} · {input} ievade · {output} izvade",
     "loading": "Notiek pēdas ielāde…",
@@ -2099,5 +2107,6 @@
     "saving": "Notiek saglabāšana…",
     "save": "Saglabāt",
     "cancel": "Atcelt"
-  }
+  },
+  "saving": "Saglabāšana…"
 }

@@ -16,8 +16,8 @@
   "resizeSidebar": "Athmhéadaigh an taobhbharra",
   "tryAgain": "Bain triail eile as",
   "audioMessage": "Teachtaireacht gutha",
-  "messagesCount": "{count, plural, one {# teachtaireacht} other {# teachtaireachtaí}}",
-  "commandsCount": "{count, plural, one {# ordu} other {# orduithe}}",
+  "messagesCount": "{count, plural, one {# teachtaireacht} other {# teachtaireachtaí} two {# teachtaireachtaí} few {# teachtaireachtaí} many {# teachtaireachtaí}}",
+  "commandsCount": "{count, plural, one {# ordu} other {# orduithe} two {# orduithe} few {# orduithe} many {# orduithe}}",
   "navigateKeys": "↑ ↓ Bog",
   "noCommands": "Níl aon ordu aimsithe.",
   "noMessagesFound": "Níl aon teachtaireacht ag teacht leis",
@@ -81,7 +81,7 @@
     "joinAnd": " agus ",
     "joinComma": ", ",
     "moreIdeas": "Má theastaíonn tuilleadh smaointe uait, iarr orm.",
-    "offerClose": "{count, plural, one {Ceangail leis agus is féidir liom cabhrú leis an méid a tharlaíonn ann freisin.} other {Ceangail leo agus is féidir liom cabhrú leis na rudaí a tharlaíonn ann.}}"
+    "offerClose": "{count, plural, one {Ceangail leis agus is féidir liom cabhrú leis an méid a tharlaíonn ann freisin.} other {Ceangail leo agus is féidir liom cabhrú leis na rudaí a tharlaíonn ann.} two {Ceangail leo agus is féidir liom cabhrú leis na rudaí a tharlaíonn ann.} few {Ceangail leo agus is féidir liom cabhrú leis na rudaí a tharlaíonn ann.} many {Ceangail leo agus is féidir liom cabhrú leis na rudaí a tharlaíonn ann.}}"
   },
   "cancel": "Cealaigh",
   "save": "Sábháil",
@@ -151,7 +151,7 @@
     "taskFailed": "Theip ar {title}",
     "taskNeedsYou": "Teastaíonn {title} uait",
     "taskRunning": "Tá {title} ar siúl",
-    "tasksRunning": "{count, plural, one {# tasc ar siúl} other {# tasc ar siúl}}",
+    "tasksRunning": "{count, plural, one {# tasc ar siúl} other {# tasc ar siúl} two {# tasc ar siúl} few {# tasc ar siúl} many {# tasc ar siúl}}",
     "unreadNotFound": "Níorbh fhéidir an chéad teachtaireacht neamhléite a aimsiú.",
     "retry": "Athtriail",
     "findingNew": "Teachtaireachtaí nua á lorg",
@@ -676,7 +676,7 @@
     "no": "Níl",
     "notRun": "Níl rite",
     "pickOneOrMore": "Roghaigh ceann nó níos mó",
-    "selectedCount": "{count, plural, one {# roghnaithe} other {# roghnaithe}}",
+    "selectedCount": "{count, plural, one {# roghnaithe} other {# roghnaithe} two {# roghnaithe} few {# roghnaithe} many {# roghnaithe}}",
     "sending": "Á sheoladh…",
     "sent": "Seolta",
     "skipStep": "Scipeáil an chéim seo",
@@ -735,14 +735,14 @@
     "fileContent": "Ábhar an chomhaid",
     "loadingPreview": "Réamhamharc á lódáil",
     "page": "Leathanach",
-    "pages": "{count, plural, one {# leathanach} other {# leathanach}}",
+    "pages": "{count, plural, one {# leathanach} other {# leathanach} two {# leathanach} few {# leathanach} many {# leathanach}}",
     "previewUnavailable": "Réamhamharc neamhfháilteach",
     "video": "Físeán"
   },
   "attachmentData": {
     "archiveEmpty": "Tá an chartlann seo folamh",
     "cellAria": "Srath {row}, Colún {column}",
-    "changes": "{count, plural, one {# athrú} other {# athrú}}",
+    "changes": "{count, plural, one {# athrú} other {# athrú} two {# athrú} few {# athrú} many {# athrú}}",
     "column": "Colún",
     "convertTooLarge": "Tá an comhad seo ró-mhór chun a thiontú. Is féidir comhaid suas le 4 MB a thiontú.",
     "fileTooLarge": "Comhad ró-mhór",
@@ -797,7 +797,7 @@
   "attachmentSlides": {
     "notPresentation": "Níl seo ina thaispeántas.",
     "slide": "Slíde {number}",
-    "slides": "{count, plural, one {# slíde} other {# slídí}}"
+    "slides": "{count, plural, one {# slíde} other {# slídí} two {# slídí} few {# slídí} many {# slídí}}"
   },
   "audioPlayer": {
     "changeSpeed": "Athraigh luas an imirt",
@@ -1074,7 +1074,8 @@
     "showInFolder": "Taispeáin sa fillteán",
     "useInMessage": "Úsáid {name} sa teachtaireacht",
     "pdfFile": "PDF",
-    "csvFile": "comhad CSV"
+    "csvFile": "comhad CSV",
+    "copyLinkAddress": "Cóipeáil URL an nasca"
   },
   "format": {
     "bold": "Dramhach",
@@ -1214,7 +1215,7 @@
     "titleResult": "Toradh a fháil ar do fhón freisin?"
   },
   "places": {
-    "count": "{count, plural, one {# áit} other {# áiteanna}}",
+    "count": "{count, plural, one {# áit} other {# áiteanna} two {# áiteanna} few {# áiteanna} many {# áiteanna}}",
     "forName": "do {name}",
     "listAria": "Áiteanna",
     "map": "Léarscáil",
@@ -1266,8 +1267,8 @@
     "openVisualAria": "Oscail {title}",
     "pickOneOrMore": "Roghaigh ceann nó níos mó",
     "relativeLocations": "Suímh ghaolmhara",
-    "reviewCount": "{count, plural, one {# athbhreithniú} other {# athbhreithniú}}",
-    "selectedCount": "{count, plural, one {# roghnaithe} other {# roghnaithe}}",
+    "reviewCount": "{count, plural, one {# athbhreithniú} other {# athbhreithniú} two {# athbhreithniú} few {# athbhreithniú} many {# athbhreithniú}}",
+    "selectedCount": "{count, plural, one {# roghnaithe} other {# roghnaithe} two {# roghnaithe} few {# roghnaithe} many {# roghnaithe}}",
     "sendCount": "Seol ({count})",
     "sendTo": "Seol chuig {name}",
     "sending": "Á sheoladh…",
@@ -1408,7 +1409,11 @@
       "onceNeedsExact": "Teastaíonn dáta agus am cruinn aon uaire ó sceideal uair amháin, lena offset UTC.",
       "runHasObservation": "Tá breathnóireacht sábháilte ag an rith seo cheana.",
       "watchRecurringOnly": "Is féidir le sceideal athráiteach amháin cuntais a féachaint.",
-      "watchUnavailable": "Níl comhartha athraithe ag ceann de na cuntais seo, mar sin ní féidir leis an sceideal seo rithí gan athrú a scipeáil. Sábhál é gan féachaint."
+      "watchUnavailable": "Níl comhartha athraithe ag ceann de na cuntais seo, mar sin ní féidir leis an sceideal seo rithí gan athrú a scipeáil. Sábhál é gan féachaint.",
+      "notFound": "Níl an sceideal seo anseo a thuilleadh.",
+      "runNotFound": "Ní bhfuarthas.",
+      "runInProgress": "This schedule already has a run in progress or waiting for your answer.",
+      "changed": "Athraigh an sceideal. Athbhreithnigh a shocruithe reatha sula ndéanann tú triail arís."
     },
     "thread": {
       "bugReportTitle": "Tuairisc locht do fhoireann Nod",
@@ -1448,8 +1453,8 @@
       "overLimit": ", os cionn do theorainn",
       "runsTitle": "Rithí na míosa seo",
       "summary": "Le 7 lá anuas, déantar {things} ag Nod.{actions} Chosain sé {spent}{beyond}.",
-      "summaryActions": "{count, plural, one { D’úsáide sé do aipeanna uair amháin.} other { D’úsáide sé do aipeanna # huaire.}}",
-      "summaryThings": "{count, plural, one {# rud} other {# rudaí}}",
+      "summaryActions": "{count, plural, one { D’úsáide sé do aipeanna uair amháin.} other { D’úsáide sé do aipeanna # huaire.} two { D’úsáide sé do aipeanna # huaire.} few { D’úsáide sé do aipeanna # huaire.} many { D’úsáide sé do aipeanna # huaire.}}",
+      "summaryThings": "{count, plural, one {# rud} other {# rudaí} two {# rudaí} few {# rudaí} many {# rudaí}}",
       "title": "Úsáid Nod"
     },
     "validation": {
@@ -1559,7 +1564,10 @@
       "skillRules": "Ní bhíonn ach cineál ag scil, ní bhíonn ach foinse ag scil bhreise, agus ní bhíonn athrú agus comhrá ag baint le scil foghlamtha ach amháin.",
       "failedToolReason": "Níl cúis teipe ach le glao uirlise ar theip air.",
       "paymentOperationUnknown": "Níor tháinig deireadh leis an oibríocht íocaíochta príobháidí. Féadfaidh sonraí cárta nó an íocaíocht a bheith bainte amach {site}. Seiceáil an t-ordú agus an stádas íocaíochta. Ná déan an oibríocht seo arís.",
-      "paymentOperationUnknownDetail": "Níor tháinig deireadh leis an oibríocht íocaíochta príobháidí. Féadfaidh sonraí cárta nó an íocaíocht a bheith bainte amach {site}. {error} Seiceáil an t-ordú agus an stádas íocaíochta. Ná déan an oibríocht seo arís."
+      "paymentOperationUnknownDetail": "Níor tháinig deireadh leis an oibríocht íocaíochta príobháidí. Féadfaidh sonraí cárta nó an íocaíocht a bheith bainte amach {site}. {error} Seiceáil an t-ordú agus an stádas íocaíochta. Ná déan an oibríocht seo arís.",
+      "chooseFileUpload": "Roghaigh comhad",
+      "chooseFileSave": "Roghaigh comhad",
+      "botRemoved": "This bot was removed."
     }
   },
   "session": {
@@ -1591,7 +1599,7 @@
     "loadOsm": "Lódáil ó OpenStreetMap",
     "locationFile": "Comhad suíomh",
     "mapTitle": "Léarscáil suímh roinnte",
-    "moreContacts": "{count, plural, one {# teagmháil eile sa comhad} other {# teagmhálaí eile sa comhad}}",
+    "moreContacts": "{count, plural, one {# teagmháil eile sa comhad} other {# teagmhálaí eile sa comhad} two {# teagmhálaí eile sa comhad} few {# teagmhálaí eile sa comhad} many {# teagmhálaí eile sa comhad}}",
     "openOsm": "Oscail in OpenStreetMap",
     "saveContact": "Sábháil teagmháil",
     "sharedLocation": "Suíomh roinnte",
@@ -1669,8 +1677,8 @@
     "heading": "Rian",
     "hide": "Folaigh an rian",
     "inputSchema": "scéime ionchuir",
-    "items": "{count, plural, one {# mír} other {# míreanna}}",
-    "keys": "{count, plural, one {# eochair} other {# eochracha}}",
+    "items": "{count, plural, one {# mír} other {# míreanna} two {# míreanna} few {# míreanna} many {# míreanna}}",
+    "keys": "{count, plural, one {# eochair} other {# eochracha} two {# eochracha} few {# eochracha} many {# eochracha}}",
     "latestTurn": "An turn is déanaí",
     "latestTurnStatus": "An turn is déanaí · {status}",
     "loading": "Rian á lódáil…",
@@ -2099,5 +2107,6 @@
     "saving": "Á shábháil…",
     "save": "Sábháil",
     "cancel": "Cealaigh"
-  }
+  },
+  "saving": "Á shábháil…"
 }

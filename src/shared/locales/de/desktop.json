@@ -232,6 +232,32 @@
     "waitSetup": "Warten Sie, bis Nod seinen aktuellen Einrichtungsschritt abgeschlossen hat.",
     "setupUnavailable": "Diese Setup-Aktion ist nicht verfügbar.",
     "folderOutside": "Wählen Sie einen Ordner außerhalb von Nods eigenen Daten.",
-    "closing": "Nod schließt."
+    "closing": "Nod schließt.",
+    "menu": {
+      "checkForUpdates": "Wird geprüft…",
+      "restartToUpdateVersion": "Neu starten, um zu aktualisieren {version}…",
+      "needsAttention": "Nod needs attention",
+      "nextRun": "{title} · als Nächstes {when}",
+      "view": "Anzeigen",
+      "settings": "Einstellungen",
+      "reportBug": "Fehler melden…",
+      "openNod": "Öffnen Nod",
+      "replayOnboarding": "Ersteinrichtung erneut abspielen…",
+      "copyDesktopAnalyticsId": "Analytics-ID kopieren",
+      "removeAllData": "Alle Daten entfernen…",
+      "turnOffNod": "Ausschalten Nod",
+      "closeNod": "Schließen Nod",
+      "connectedServer": "Verbunden mit Ihrem Server.",
+      "updating": "Nod wird aktualisiert…",
+      "starting": "Nod wird gestartet.",
+      "working": "Nod funktioniert immer noch.",
+      "on": "Nod is on",
+      "restartToUpdate": "Neu starten, um zu aktualisieren…",
+      "waitingForInstaller": "Warten…",
+      "downloadingUpdate": "Wird heruntergeladen…",
+      "checkingForUpdates": "Wird geprüft…",
+      "preparingUpdate": "Wird vorbereitet…",
+      "updateFailedTryAgain": "Nod konnte nicht aktualisiert werden"
+    }
   }
 }

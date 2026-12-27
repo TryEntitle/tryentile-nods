@@ -679,7 +679,8 @@
     "showInFolder": "Afficher dans le dossier",
     "useInMessage": "Utiliser {name} dans le message",
     "pdfFile": "PDF",
-    "csvFile": "fichier CSV"
+    "csvFile": "fichier CSV",
+    "copyLinkAddress": "Copier URL du lien"
   },
   "format": {
     "bold": "Gras",
@@ -1377,7 +1378,11 @@
       "onceNeedsExact": "Une planification ponctuelle exige une date et une heure exactes, avec leur décalage UTC.",
       "runHasObservation": "Cette exécution a déjà une observation enregistrée.",
       "watchRecurringOnly": "Seule une planification récurrente peut surveiller des comptes.",
-      "watchUnavailable": "L’un de ces comptes n’a pas de signal de changement, cette planification ne peut donc pas ignorer les exécutions sans changement. Enregistrez-la sans surveillance."
+      "watchUnavailable": "L’un de ces comptes n’a pas de signal de changement, cette planification ne peut donc pas ignorer les exécutions sans changement. Enregistrez-la sans surveillance.",
+      "notFound": "Cette planification n'est plus ici.",
+      "runNotFound": "Pas trouvé.",
+      "runInProgress": "This schedule already has a run in progress or waiting for your answer.",
+      "changed": "La planification a changé. Revoyez ses réglages actuels avant de réessayer."
     },
     "thread": {
       "bugReportTitle": "Rapport de bug pour l’équipe Nod",
@@ -1528,7 +1533,10 @@
       "skillRules": "Seule une compétence a un type, seule une compétence ajoutée a une source et seule une compétence apprise a un changement et un chat.",
       "failedToolReason": "Seul un appel d'outil ayant échoué a une raison d'échec.",
       "paymentOperationUnknown": "L'opération de paiement privé n'a pas abouti. Les détails de la carte ou le paiement peuvent avoir atteint {site}. Vérifiez l'état de la commande et du paiement. Ne répétez pas cette opération.",
-      "paymentOperationUnknownDetail": "L'opération de paiement privé n'a pas abouti. Les détails de la carte ou le paiement peuvent avoir atteint {site}. {error} Vérifiez l'état de la commande et du paiement. Ne répétez pas cette opération."
+      "paymentOperationUnknownDetail": "L'opération de paiement privé n'a pas abouti. Les détails de la carte ou le paiement peuvent avoir atteint {site}. {error} Vérifiez l'état de la commande et du paiement. Ne répétez pas cette opération.",
+      "chooseFileUpload": "Choisir un fichier",
+      "chooseFileSave": "Choisir un fichier",
+      "botRemoved": "This bot was removed."
     }
   },
   "session": {
@@ -2099,5 +2107,6 @@
     "saving": "Enregistrement…",
     "save": "Enregistrer",
     "cancel": "Annuler"
-  }
+  },
+  "saving": "Enregistrement…"
 }

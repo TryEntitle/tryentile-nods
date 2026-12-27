@@ -81,7 +81,7 @@
     "joinAnd": " ir ",
     "joinComma": ", ",
     "moreIdeas": "Jei norite daugiau idėjų, tiesiog paklauskite.",
-    "offerClose": "{count, plural, one {Prijunkite programą, o aš padėsiu jums ir su tuo, kas ten vyksta.} other {Prijunkite programas, o aš padėsiu jums ir su tuo, kas ten vyksta.}}"
+    "offerClose": "{count, plural, one {Prijunkite programą, o aš padėsiu jums ir su tuo, kas ten vyksta.} other {Prijunkite programas, o aš padėsiu jums ir su tuo, kas ten vyksta.} few {Prijunkite programas, o aš padėsiu jums ir su tuo, kas ten vyksta.}}"
   },
   "cancel": "Atšaukti",
   "save": "Išsaugoti",
@@ -1074,7 +1074,8 @@
     "showInFolder": "Rodyti aplanke",
     "useInMessage": "Naudoti {name} žinutėje",
     "pdfFile": "PDF",
-    "csvFile": "CSV failą"
+    "csvFile": "CSV failą",
+    "copyLinkAddress": "Kopijuoti Nuorodos URL"
   },
   "format": {
     "bold": "Pusjuodis",
@@ -1479,7 +1480,11 @@
       "onceNeedsExact": "Vienkartiniam tvarkaraščiui reikia vienos tikslios datos ir laiko su UTC poslinkiu.",
       "runHasObservation": "Šis vykdymas jau turi išsaugotą stebėjimą.",
       "watchRecurringOnly": "Paskyras gali stebėti tik pasikartojantis tvarkaraštis.",
-      "watchUnavailable": "Viena iš šių paskyrų neturi pokyčių signalo, todėl šis tvarkaraštis negali praleisti nepakitusių vykdymų. Išsaugokite be stebėjimo."
+      "watchUnavailable": "Viena iš šių paskyrų neturi pokyčių signalo, todėl šis tvarkaraštis negali praleisti nepakitusių vykdymų. Išsaugokite be stebėjimo.",
+      "notFound": "Šio tvarkaraščio čia nebėra.",
+      "runNotFound": "Nerasta.",
+      "runInProgress": "This schedule already has a run in progress or waiting for your answer.",
+      "changed": "Tvarkaraštis pasikeitė. Prieš bandydami dar kartą, peržiūrėkite dabartinius jo nustatymus."
     },
     "thread": {
       "bugReportTitle": "Klaidos ataskaita Nod komandai",
@@ -1619,7 +1624,10 @@
       "skillRules": "Tik įgūdis turi tipą, tik pridėtas įgūdis turi šaltinį, o tik išmoktas įgūdis turi pokytį ir pokalbį.",
       "failedToolReason": "Tik nesėkmingas įrankio iškvietimas turi gedimo priežastį.",
       "paymentOperationUnknown": "Privati ​​mokėjimo operacija nebuvo baigta. Kortelės duomenys arba mokėjimas galėjo pasiekti {site}. Patikrinkite užsakymo ir mokėjimo būseną. Nekartokite šios operacijos.",
-      "paymentOperationUnknownDetail": "Privati ​​mokėjimo operacija nebuvo baigta. Kortelės duomenys arba mokėjimas galėjo pasiekti {site}. {error} Patikrinkite užsakymo ir mokėjimo būseną. Nekartokite šios operacijos."
+      "paymentOperationUnknownDetail": "Privati ​​mokėjimo operacija nebuvo baigta. Kortelės duomenys arba mokėjimas galėjo pasiekti {site}. {error} Patikrinkite užsakymo ir mokėjimo būseną. Nekartokite šios operacijos.",
+      "chooseFileUpload": "Pasirinkti failą",
+      "chooseFileSave": "Pasirinkti failą",
+      "botRemoved": "This bot was removed."
     }
   },
   "usage": {
@@ -2099,5 +2107,6 @@
     "saving": "Išsaugoma…",
     "save": "Išsaugoti",
     "cancel": "Atšaukti"
-  }
+  },
+  "saving": "Išsaugoma…"
 }

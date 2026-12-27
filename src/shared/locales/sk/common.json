@@ -81,7 +81,7 @@
     "joinAnd": " a ",
     "joinComma": ", ",
     "moreIdeas": "Ak chcete viac nápadov, len sa ma opýtajte.",
-    "offerClose": "{count, plural, one {Pripojte ho a ja vám pomôžem aj s tým, čo sa tam deje.} other {Pripojte ich a ja vám pomôžem aj s tým, čo sa tam deje.}}"
+    "offerClose": "{count, plural, one {Pripojte ho a ja vám pomôžem aj s tým, čo sa tam deje.} other {Pripojte ich a ja vám pomôžem aj s tým, čo sa tam deje.} few {Pripojte ich a ja vám pomôžem aj s tým, čo sa tam deje.}}"
   },
   "cancel": "Zrušiť",
   "save": "Uložiť",
@@ -957,7 +957,8 @@
     "showInFolder": "Zobraziť v priečinku",
     "useInMessage": "Použiť {name} v správe",
     "pdfFile": "PDF",
-    "csvFile": "CSV súbor"
+    "csvFile": "CSV súbor",
+    "copyLinkAddress": "Kopírovať URL odkazu"
   },
   "format": {
     "bold": "Tučné",
@@ -1939,7 +1940,11 @@
       "onceNeedsExact": "Jednorazový rozvrh potrebuje jeden presný dátum a čas vrátane posunu UTC.",
       "runHasObservation": "Tento beh už má uložené pozorovanie.",
       "watchRecurringOnly": "Iba opakujúci sa rozvrh môže sledovať kontá.",
-      "watchUnavailable": "Jedno z týchto kont nemá signál zmeny, preto tento rozvrh nemôže preskočiť nezmenené behy. Uložte ho bez sledovania."
+      "watchUnavailable": "Jedno z týchto kont nemá signál zmeny, preto tento rozvrh nemôže preskočiť nezmenené behy. Uložte ho bez sledovania.",
+      "notFound": "Tento plán už tu nie je.",
+      "runNotFound": "Nenájdené.",
+      "runInProgress": "This schedule already has a run in progress or waiting for your answer.",
+      "changed": "Rozvrh sa zmenil. Pred opätovným pokusom skontrolujte jeho aktuálne nastavenia."
     },
     "thread": {
       "bugReportTitle": "Hlásenie chyby pre tím Nod",
@@ -2090,7 +2095,10 @@
       "skillRules": "Iba zručnosť má typ, iba pridaná zručnosť má zdroj a iba naučená zručnosť má zmenu a rozhovor.",
       "failedToolReason": "Iba neúspešné volanie nástroja má príčinu zlyhania.",
       "paymentOperationUnknown": "Súkromná platobná operácia sa nedokončila. Podrobnosti o karte alebo platba mohli dosiahnuť {site}. Skontrolujte stav objednávky a platby. Túto operáciu neopakujte.",
-      "paymentOperationUnknownDetail": "Súkromná platobná operácia sa nedokončila. Podrobnosti o karte alebo platba mohli dosiahnuť {site}. {error} Skontrolujte stav objednávky a platby. Túto operáciu neopakujte."
+      "paymentOperationUnknownDetail": "Súkromná platobná operácia sa nedokončila. Podrobnosti o karte alebo platba mohli dosiahnuť {site}. {error} Skontrolujte stav objednávky a platby. Túto operáciu neopakujte.",
+      "chooseFileUpload": "Vyberte súbor",
+      "chooseFileSave": "Vyberte súbor",
+      "botRemoved": "This bot was removed."
     }
   },
   "inlineName": {
@@ -2099,5 +2107,6 @@
     "saving": "Ukladá sa…",
     "save": "Uložiť",
     "cancel": "Zrušiť"
-  }
+  },
+  "saving": "Ukladá sa…"
 }

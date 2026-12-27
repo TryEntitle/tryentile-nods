@@ -1074,7 +1074,8 @@
     "showInFolder": "Im Ordner anzeigen",
     "useInMessage": "{name} in Nachricht verwenden",
     "pdfFile": "PDF",
-    "csvFile": "CSV-Datei"
+    "csvFile": "CSV-Datei",
+    "copyLinkAddress": "Kopieren Link-URL"
   },
   "format": {
     "bold": "Fett",
@@ -1408,7 +1409,11 @@
       "onceNeedsExact": "Ein einmaliger Zeitplan benötigt ein genaues Datum und eine genaue Uhrzeit mit UTC-Offset.",
       "runHasObservation": "Für diesen Lauf ist bereits eine Beobachtung gespeichert.",
       "watchRecurringOnly": "Nur ein wiederkehrender Zeitplan kann Konten überwachen.",
-      "watchUnavailable": "Eines dieser Konten hat kein Änderungssignal, daher kann dieser Zeitplan unveränderte Läufe nicht überspringen. Speichern Sie ihn ohne Überwachung."
+      "watchUnavailable": "Eines dieser Konten hat kein Änderungssignal, daher kann dieser Zeitplan unveränderte Läufe nicht überspringen. Speichern Sie ihn ohne Überwachung.",
+      "notFound": "Dieser Zeitplan ist nicht mehr hier.",
+      "runNotFound": "Nicht gefunden.",
+      "runInProgress": "This schedule already has a run in progress or waiting for your answer.",
+      "changed": "Der Zeitplan wurde geändert. Überprüfen Sie die aktuellen Einstellungen, bevor Sie es erneut versuchen."
     },
     "thread": {
       "bugReportTitle": "Fehlerbericht für das Nod-Team",
@@ -1559,7 +1564,10 @@
       "skillRules": "Nur eine Fertigkeit hat einen Typ, nur eine hinzugefügte Fertigkeit hat eine Quelle und nur eine erlernte Fertigkeit hat eine Änderung und einen Chat.",
       "failedToolReason": "Nur ein fehlgeschlagener Werkzeugaufruf hat einen Fehlergrund.",
       "paymentOperationUnknown": "Der private Zahlungsvorgang wurde nicht abgeschlossen. Möglicherweise sind die Kartendaten oder die Zahlung bei {site} eingegangen. Überprüfen Sie den Bestell- und Zahlungsstatus. Wiederholen Sie diesen Vorgang nicht.",
-      "paymentOperationUnknownDetail": "Der private Zahlungsvorgang wurde nicht abgeschlossen. Möglicherweise sind die Kartendaten oder die Zahlung bei {site} eingegangen. {error} Überprüfen Sie den Bestell- und Zahlungsstatus. Wiederholen Sie diesen Vorgang nicht."
+      "paymentOperationUnknownDetail": "Der private Zahlungsvorgang wurde nicht abgeschlossen. Möglicherweise sind die Kartendaten oder die Zahlung bei {site} eingegangen. {error} Überprüfen Sie den Bestell- und Zahlungsstatus. Wiederholen Sie diesen Vorgang nicht.",
+      "chooseFileUpload": "Datei auswählen",
+      "chooseFileSave": "Datei auswählen",
+      "botRemoved": "This bot was removed."
     }
   },
   "session": {
@@ -2099,5 +2107,6 @@
     "saving": "Speichern…",
     "save": "Speichern",
     "cancel": "Abbrechen"
-  }
+  },
+  "saving": "Speichern…"
 }

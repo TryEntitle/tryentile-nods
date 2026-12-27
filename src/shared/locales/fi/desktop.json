@@ -232,6 +232,32 @@
     "waitSetup": "Odota, että Nod suorittaa nykyisen asennusvaiheen loppuun.",
     "setupUnavailable": "Tämä asetustoiminto ei ole käytettävissä.",
     "folderOutside": "Valitse kansio Nodin omien tietojen ulkopuolella.",
-    "closing": "Nod sulkeutuu."
+    "closing": "Nod sulkeutuu.",
+    "menu": {
+      "checkForUpdates": "Tarkistetaan…",
+      "restartToUpdateVersion": "Käynnistä uudelleen päivittääksesi {version}…",
+      "needsAttention": "Nod needs attention",
+      "nextRun": "{title} · seuraava {when}",
+      "view": "Näytä",
+      "settings": "Asetukset",
+      "reportBug": "Raportoi virhe…",
+      "openNod": "Avaa Nod",
+      "replayOnboarding": "Toista alkuasetus uudelleen…",
+      "copyDesktopAnalyticsId": "Kopioi Analytics-tunnus",
+      "removeAllData": "Poista kaikki tiedot…",
+      "turnOffNod": "Sammuta Nod",
+      "closeNod": "Sulje Nod",
+      "connectedServer": "Yhdistetty palvelimeesi.",
+      "updating": "Päivitetään Nodia…",
+      "starting": "Aloita Nod.",
+      "working": "Nod toimii edelleen.",
+      "on": "Nod is on",
+      "restartToUpdate": "Käynnistä uudelleen päivittääksesi…",
+      "waitingForInstaller": "Odotetaan…",
+      "downloadingUpdate": "Ladataan…",
+      "checkingForUpdates": "Tarkistetaan…",
+      "preparingUpdate": "Valmistellaan…",
+      "updateFailedTryAgain": "Nodin päivittäminen ei onnistunut"
+    }
   }
 }

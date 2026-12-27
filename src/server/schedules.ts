@@ -1,5 +1,5 @@
 import { afterCommit, transaction as inTransaction } from './transaction.ts';
-import { ownerText } from './texts.ts';
+import { localizedError, ownerText } from './texts.ts';
 import { createHash, randomUUID } from 'node:crypto';
 import { isDeepStrictEqual } from 'node:util';
 import { cancellationTransaction } from './db.ts';
@@ -594,7 +594,7 @@ export function createSchedules(dependencies: ScheduleDependencies) {
           [id, ownerId],
         )
       ).rows[0];
-      if (!row) throw Object.assign(new Error('Schedule not found.'), { statusCode: 404 });
+      if (!row) throw localizedError('common:server.schedules.notFound', 404);
       const previous = (
         await client.query<{ turnId: string }>(
           'SELECT turn_id AS "turnId" FROM schedule_runs WHERE job_id=$1 AND schedule_id=$2 AND owner_id=$3',
@@ -604,10 +604,7 @@ export function createSchedules(dependencies: ScheduleDependencies) {
       if (previous) return previous;
       assertRevision(row, input.expectedRevision);
       if (await activeRun(client, id))
-        throw Object.assign(
-          new Error('This schedule already has a run in progress or waiting for your answer.'),
-          { statusCode: 409 },
-        );
+        throw localizedError('common:server.schedules.runInProgress', 409);
       return startRun(
         client,
         row,
@@ -634,7 +631,7 @@ export function createSchedules(dependencies: ScheduleDependencies) {
           [ownerId, id, turnId, thread.id],
         )
       ).rows[0];
-      if (!run) throw Object.assign(new Error('Schedule run not found.'), { statusCode: 404 });
+      if (!run) throw localizedError('common:server.schedules.runNotFound', 404);
       return cancelTurns(
         client,
         thread.id,
@@ -1333,15 +1330,13 @@ export function createSchedules(dependencies: ScheduleDependencies) {
         [id, ownerId],
       )
     ).rows[0];
-    if (!row) throw Object.assign(new Error('Schedule not found.'), { statusCode: 404 });
+    if (!row) throw localizedError('common:server.schedules.notFound', 404);
     return row;
   }
 
   function assertRevision(previous: ScheduleRow, expectedRevision?: number) {
     if (expectedRevision !== undefined && previous.revision !== expectedRevision)
-      throw Object.assign(new Error('The schedule changed. Review it before asking again.'), {
-        statusCode: 409,
-      });
+      throw localizedError('common:server.schedules.changed', 409);
   }
 
   async function validateUpdate(
@@ -1661,7 +1656,7 @@ export function createSchedules(dependencies: ScheduleDependencies) {
           [id, ownerId],
         )
       ).rows[0];
-      if (!previous) throw Object.assign(new Error('Schedule not found.'), { statusCode: 404 });
+      if (!previous) throw localizedError('common:server.schedules.notFound', 404);
       if (previous.botId) await activeBotName(client, previous.botId);
       assertRevision(previous, provenance?.expectedRevision ?? expectedRevision);
       if (!previous.enabled && input.enabled === false && Object.keys(input).length === 1)
@@ -1776,7 +1771,7 @@ export function createSchedules(dependencies: ScheduleDependencies) {
           [id, ownerId],
         )
       ).rows[0];
-      if (!row) throw Object.assign(new Error('Schedule not found.'), { statusCode: 404 });
+      if (!row) throw localizedError('common:server.schedules.notFound', 404);
       await cancelPending(client, row);
       await client.query('DELETE FROM schedules WHERE id=$1 AND owner_id=$2', [id, ownerId]);
       await dependencies.retireScheduleConfirmations?.(client, id, true);

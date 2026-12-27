@@ -232,6 +232,32 @@
     "waitSetup": "Wait for Nod to finish its current setup step.",
     "setupUnavailable": "This setup action is unavailable.",
     "folderOutside": "Choose a folder outside Nod’s own data.",
-    "closing": "Nod is closing."
+    "closing": "Nod is closing.",
+    "menu": {
+      "checkForUpdates": "Check for Updates…",
+      "restartToUpdateVersion": "Restart to update to {version}…",
+      "needsAttention": "Nod needs attention",
+      "nextRun": "Next: {title} {when}",
+      "view": "View",
+      "settings": "Settings…",
+      "reportBug": "Report bug…",
+      "openNod": "Open Nod",
+      "replayOnboarding": "Replay onboarding…",
+      "copyDesktopAnalyticsId": "Copy Desktop Analytics ID",
+      "removeAllData": "Remove all data…",
+      "turnOffNod": "Turn Off Nod",
+      "closeNod": "Close Nod",
+      "connectedServer": "Connected to your server",
+      "updating": "Nod is updating",
+      "starting": "Nod is starting",
+      "working": "Nod is working",
+      "on": "Nod is on",
+      "restartToUpdate": "Restart to update…",
+      "waitingForInstaller": "Waiting for update installer…",
+      "downloadingUpdate": "Downloading update…",
+      "checkingForUpdates": "Checking for updates…",
+      "preparingUpdate": "Preparing update…",
+      "updateFailedTryAgain": "Update Failed. Try Again…"
+    }
   }
 }

@@ -81,7 +81,7 @@
     "joinAnd": " in ",
     "joinComma": ", ",
     "moreIdeas": "Če želite več idej, me samo vprašajte.",
-    "offerClose": "{count, plural, one {Povežite ga in lahko pomagam tudi pri tem, kar se tam dogaja.} other {Povežite jih in lahko pomagam tudi pri tem, kar se tam dogaja.}}"
+    "offerClose": "{count, plural, one {Povežite ga in lahko pomagam tudi pri tem, kar se tam dogaja.} other {Povežite jih in lahko pomagam tudi pri tem, kar se tam dogaja.} two {Povežite jih in lahko pomagam tudi pri tem, kar se tam dogaja.} few {Povežite jih in lahko pomagam tudi pri tem, kar se tam dogaja.}}"
   },
   "cancel": "Prekliči",
   "save": "Shrani",
@@ -1069,7 +1069,8 @@
     "showInFolder": "Prikaži v mapi",
     "useInMessage": "Uporabi {name} v sporočilu",
     "pdfFile": "PDF",
-    "csvFile": "CSV datoteko"
+    "csvFile": "CSV datoteko",
+    "copyLinkAddress": "Kopiraj URL povezave"
   },
   "format": {
     "bold": "Krepko",
@@ -1468,7 +1469,11 @@
       "onceNeedsExact": "Enkratni urnik potrebuje en natančen datum in uro, vključno z zamikom UTC.",
       "runHasObservation": "To izvajanje že ima shranjeno opazovanje.",
       "watchRecurringOnly": "Samo ponavljajoči se urnik lahko spremlja račune.",
-      "watchUnavailable": "Eden od teh računov nima signala sprememb, zato ta urnik ne more preskakovati nespremenjenih izvajanj. Shranite ga brez spremljanja."
+      "watchUnavailable": "Eden od teh računov nima signala sprememb, zato ta urnik ne more preskakovati nespremenjenih izvajanj. Shranite ga brez spremljanja.",
+      "notFound": "Ta razpored ni več tukaj.",
+      "runNotFound": "Ni najden.",
+      "runInProgress": "This schedule already has a run in progress or waiting for your answer.",
+      "changed": "Urnik se je spremenil. Preglejte njegove trenutne nastavitve, preden poskusite znova."
     },
     "thread": {
       "bugReportTitle": "Poročilo o hrošču za ekipo Noda",
@@ -1619,7 +1624,10 @@
       "skillRules": "Samo veščina ima vrsto, samo dodana veščina ima vir in samo naučena veščina ima spremembo in klepet.",
       "failedToolReason": "Samo neuspeli klic orodja ima razlog za napako.",
       "paymentOperationUnknown": "Operacija zasebnega plačila se ni končala. Podatki o kartici ali plačilo so morda dosegli {site}. Preverite stanje naročila in plačila. Tega postopka ne ponavljajte.",
-      "paymentOperationUnknownDetail": "Operacija zasebnega plačila se ni končala. Podatki o kartici ali plačilo so morda dosegli {site}. {error} Preverite stanje naročila in plačila. Tega postopka ne ponavljajte."
+      "paymentOperationUnknownDetail": "Operacija zasebnega plačila se ni končala. Podatki o kartici ali plačilo so morda dosegli {site}. {error} Preverite stanje naročila in plačila. Tega postopka ne ponavljajte.",
+      "chooseFileUpload": "Izberite datoteko",
+      "chooseFileSave": "Izberite datoteko",
+      "botRemoved": "This bot was removed."
     }
   },
   "telegram": {
@@ -2099,5 +2107,6 @@
     "saving": "Shranjevanje…",
     "save": "Shrani",
     "cancel": "Prekliči"
-  }
+  },
+  "saving": "Shranjevanje…"
 }

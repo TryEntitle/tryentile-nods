@@ -1,13 +1,12 @@
 type Formatter = (key: string, params?: Record<string, unknown>) => string;
 
 let formatter: Formatter | undefined;
-const messageKeys = new Map<string, string>();
+const messageKeys = new Set<string>();
 const namespaces = ['common', 'settings', 'vault', 'nav', 'desktop'];
 
 function collect(value: unknown, namespace: string, prefix = '') {
   if (typeof value === 'string') {
-    const key = `${namespace}:${prefix}`;
-    if (!messageKeys.has(value)) messageKeys.set(value, key);
+    messageKeys.add(`${namespace}:${prefix}`);
     return;
   }
   if (!value || typeof value !== 'object') return;
@@ -84,10 +83,13 @@ const patterns: Array<{
   },
 ];
 
-export function serverText(message: unknown): string {
+export function serverText(
+  message: unknown,
+  key?: string,
+  params?: Record<string, unknown>,
+): string {
   if (typeof message !== 'string') return String(message ?? '');
-  const key = messageKeys.get(message);
-  if (key && formatter) return formatter(key);
+  if (key && messageKeys.has(key) && formatter) return formatter(key, params);
   for (const pattern of patterns) {
     const match = message.match(pattern.regex);
     if (match && formatter) return formatter(pattern.key, pattern.values(match));

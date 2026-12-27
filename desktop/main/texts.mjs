@@ -72,10 +72,10 @@ export function initDesktopTexts(root) {
 
 export function setDesktopTextLanguage(language) {
   const code = canonicalLanguage(language) ?? 'en';
-  if (code === currentLanguage) return;
+  if (code === currentLanguage) return Promise.resolve();
   loadLanguage(code);
   currentLanguage = code;
-  void instance.changeLanguage(code);
+  return instance.changeLanguage(code);
 }
 
 function fallbackText(key, params) {
@@ -89,8 +89,9 @@ function fallbackText(key, params) {
 }
 
 export function desktopText(key, params) {
-  if (!ready) return fallbackText(key, params);
-  return instance.t(key, params);
+  if (!ready || !instance.isInitialized) return fallbackText(key, params);
+  const translated = instance.t(key, params);
+  return translated === key ? fallbackText(key, params) : translated;
 }
 
 export function desktopLanguage() {

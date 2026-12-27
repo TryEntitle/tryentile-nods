@@ -232,6 +232,32 @@
     "waitSetup": "Vent på, at Nod afslutter sit nuværende opsætningstrin.",
     "setupUnavailable": "Denne opsætningshandling er ikke tilgængelig.",
     "folderOutside": "Vælg en mappe uden for Nods egne data.",
-    "closing": "Nod lukker."
+    "closing": "Nod lukker.",
+    "menu": {
+      "checkForUpdates": "Tjekker…",
+      "restartToUpdateVersion": "Genstart for at opdatere {version}…",
+      "needsAttention": "Nod needs attention",
+      "nextRun": "{title} · næste {when}",
+      "view": "Vis",
+      "settings": "Indstillinger",
+      "reportBug": "Rapportér fejl…",
+      "openNod": "Åbn Nod",
+      "replayOnboarding": "Afspil første opsætning igen…",
+      "copyDesktopAnalyticsId": "Kopiér Analytics-id",
+      "removeAllData": "Fjern alle data…",
+      "turnOffNod": "Sluk Nod",
+      "closeNod": "Luk Nod",
+      "connectedServer": "Forbundet til din server.",
+      "updating": "Opdaterer Nod…",
+      "starting": "Nod starter.",
+      "working": "Nod arbejder stadig.",
+      "on": "Nod is on",
+      "restartToUpdate": "Genstart for at opdatere…",
+      "waitingForInstaller": "Venter…",
+      "downloadingUpdate": "Henter…",
+      "checkingForUpdates": "Tjekker…",
+      "preparingUpdate": "Forbereder…",
+      "updateFailedTryAgain": "Kunne ikke opdatere Nod"
+    }
   }
 }

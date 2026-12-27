@@ -13,7 +13,7 @@
   "working": "Aktywny",
   "unread": "Nieprzeczytane",
   "needsYou": "Potrzebuje Cię",
-  "needsYouCount": "{count, plural, one {Potrzebuje Cię} other {# potrzebują Cię}}",
+  "needsYouCount": "{count, plural, one {Potrzebuje Cię} other {# potrzebują Cię} many {# potrzebują Cię} few {# potrzebują Cię}}",
   "needsYouDetail": "Potrzebuje Cię: {question}",
   "runningCount": "{count, plural, one {# działa} few {# działają} many {# działa} other {# działa}}",
   "noMessages": "Brak wiadomości",

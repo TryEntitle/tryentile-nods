@@ -16,8 +16,8 @@
   "resizeSidebar": "Biddel id-daqs tal-bar laterali",
   "tryAgain": "Erġa’ pprova",
   "audioMessage": "Messaġġ bil-ħoss",
-  "messagesCount": "{count, plural, one {# messaġġ} other {# messaġġi}}",
-  "commandsCount": "{count, plural, one {# kmand} other {# kmandi}}",
+  "messagesCount": "{count, plural, one {# messaġġ} other {# messaġġi} few {# messaġġi} two {# messaġġi} many {# messaġġi}}",
+  "commandsCount": "{count, plural, one {# kmand} other {# kmandi} few {# kmandi} two {# kmandi} many {# kmandi}}",
   "navigateKeys": "↑ ↓ Mexxi",
   "noCommands": "Ma nstab ebda kmand.",
   "noMessagesFound": "M’hemm l-ebda messaġġ li jaqbel",
@@ -82,8 +82,8 @@
   "back": "Lura",
   "chat": {
     "backToLatest": "Lura għall-aħħar",
-    "backToLatestCount": "Lura għall-aħħar, {count, plural, one {# tweġiba ġdida} few {# tweġibiet ġodda} many {# tweġiba ġdida} other {# tweġiba ġdida}}",
-    "newReplies": "{count, plural, one {# tweġiba ġdida} few {# tweġibiet ġodda} many {# tweġiba ġdida} other {# tweġiba ġdida}}",
+    "backToLatestCount": "Lura għall-aħħar, {count, plural, one {# tweġiba ġdida} few {# tweġibiet ġodda} many {# tweġiba ġdida} other {# tweġiba ġdida} two {# tweġiba ġdida}}",
+    "newReplies": "{count, plural, one {# tweġiba ġdida} few {# tweġibiet ġodda} many {# tweġiba ġdida} other {# tweġiba ġdida} two {# tweġiba ġdida}}",
     "newRepliesPlus": "99+ tweġibiet ġodda",
     "returnToPrevious": "Erġa’ għall-pożizzjoni ta’ qabel",
     "repeats": "Repetizzjonijiet",
@@ -144,7 +144,7 @@
     "taskFailed": "{title} falla",
     "taskNeedsYou": "{title} teħtieġlek",
     "taskRunning": "{title} qed jitħaddem",
-    "tasksRunning": "{count, plural, one {# kompitu qed jitħaddem} other {# kompiti qed jitħaddem}}",
+    "tasksRunning": "{count, plural, one {# kompitu qed jitħaddem} other {# kompiti qed jitħaddem} few {# kompiti qed jitħaddem} two {# kompiti qed jitħaddem} many {# kompiti qed jitħaddem}}",
     "unreadNotFound": "Ma setgħetx issib l-ewwel messaġġ mhux moqri.",
     "retry": "Erġa’ pprova",
     "findingNew": "Sib messaġġi ġodda",
@@ -647,7 +647,7 @@
     "joinAnd": " u ",
     "joinComma": ", ",
     "moreIdeas": "Jekk tixtieq aktar ideat, sempliċement staqsini.",
-    "offerClose": "{count, plural, one {Qabbelha u nista’ ngħinek b’dak li jsir hemm ukoll.} other {Qabbilhom u nista’ ngħinek b’dak li jsir hemm ukoll.}}"
+    "offerClose": "{count, plural, one {Qabbelha u nista’ ngħinek b’dak li jsir hemm ukoll.} other {Qabbilhom u nista’ ngħinek b’dak li jsir hemm ukoll.} few {Qabbilhom u nista’ ngħinek b’dak li jsir hemm ukoll.} two {Qabbilhom u nista’ ngħinek b’dak li jsir hemm ukoll.} many {Qabbilhom u nista’ ngħinek b’dak li jsir hemm ukoll.}}"
   },
   "onboardingFrame": {
     "stepOf": "Pass {current} minn {total}",
@@ -676,7 +676,7 @@
     "no": "Le",
     "notRun": "Ma ġiex eżegwit",
     "pickOneOrMore": "Agħżel wieħed jew aktar",
-    "selectedCount": "{count, plural, one {# magħżul} other {# magħżulin}}",
+    "selectedCount": "{count, plural, one {# magħżul} other {# magħżulin} few {# magħżulin} two {# magħżulin} many {# magħżulin}}",
     "sending": "Qed jibgħat…",
     "sent": "Mibgħut",
     "skipStep": "Aqbeż dan il-pass",
@@ -735,14 +735,14 @@
     "fileContent": "Kontenut tal-fajl",
     "loadingPreview": "Qed jimleħ il-previżjoni",
     "page": "Paġna",
-    "pages": "{count, plural, one {# paġna} other {# paġni}}",
+    "pages": "{count, plural, one {# paġna} other {# paġni} few {# paġni} two {# paġni} many {# paġni}}",
     "previewUnavailable": "Previżjoni mhix disponibbli",
     "video": "Video"
   },
   "attachmentData": {
     "archiveEmpty": "Dan l-arkivju huwa vojt",
     "cellAria": "Raġ {row}, Kolonna {column}",
-    "changes": "{count, plural, one {# bidla} other {# bidliet}}",
+    "changes": "{count, plural, one {# bidla} other {# bidliet} few {# bidliet} two {# bidliet} many {# bidliet}}",
     "column": "Kolonna",
     "convertTooLarge": "Dan il-fajl huwa kbir wisq biex jiġi konvertit. Fajls sa 4 MB jistgħu jkunu konvertiti.",
     "fileTooLarge": "Fajl kbir wisq",
@@ -797,7 +797,7 @@
   "attachmentSlides": {
     "notPresentation": "Mhix presentazzjoni.",
     "slide": "Diapositiva {number}",
-    "slides": "{count, plural, one {# diapositiva} other {# diaposittivi}}"
+    "slides": "{count, plural, one {# diapositiva} other {# diaposittivi} few {# diaposittivi} two {# diaposittivi} many {# diaposittivi}}"
   },
   "audioPlayer": {
     "changeSpeed": "Biddel il-veloċità tar-riproduzzjoni",
@@ -1074,7 +1074,8 @@
     "showInFolder": "Uri fil-fowlder",
     "useInMessage": "Uża {name} fil-messaġġ",
     "pdfFile": "PDF",
-    "csvFile": "fajl CSV"
+    "csvFile": "fajl CSV",
+    "copyLinkAddress": "Ikkopja URL tal-link"
   },
   "format": {
     "bold": "Grass",
@@ -1214,7 +1215,7 @@
     "titleResult": "Tirċievi r-riżultat ukoll fuq il-fown?"
   },
   "places": {
-    "count": "{count, plural, one {# post} other {# postijiet}}",
+    "count": "{count, plural, one {# post} other {# postijiet} few {# postijiet} two {# postijiet} many {# postijiet}}",
     "forName": "għal {name}",
     "listAria": "Postijiet",
     "map": "Mappa",
@@ -1266,8 +1267,8 @@
     "openVisualAria": "Iftaħ {title}",
     "pickOneOrMore": "Agħżel wieħed jew aktar",
     "relativeLocations": "Postijiet relattivi",
-    "reviewCount": "{count, plural, one {# reviżjoni} other {# reviżjonijiet}}",
-    "selectedCount": "{count, plural, one {# magħżul} other {# magħżulin}}",
+    "reviewCount": "{count, plural, one {# reviżjoni} other {# reviżjonijiet} few {# reviżjonijiet} two {# reviżjonijiet} many {# reviżjonijiet}}",
+    "selectedCount": "{count, plural, one {# magħżul} other {# magħżulin} few {# magħżulin} two {# magħżulin} many {# magħżulin}}",
     "sendCount": "Ibgħat ({count})",
     "sendTo": "Ibgħat lil {name}",
     "sending": "Qed jibgħat…",
@@ -1408,7 +1409,11 @@
       "onceNeedsExact": "Skeda waħda-off teħtieġ data u ħin eżatti, inkluż l-offset tal-UTC.",
       "runHasObservation": "Dan ir-run diġà għandu osservazzjoni salvata.",
       "watchRecurringOnly": "Skeda ripetuta biss tista’ tħares il-kontijiet.",
-      "watchUnavailable": "Wieħed minn dawn il-kontijiet ma għandux sinjal ta’ bidla, għalhekk din l-iskeda ma tistax taqsam runs li ma nbidlux. Issejvja mingħajr watch."
+      "watchUnavailable": "Wieħed minn dawn il-kontijiet ma għandux sinjal ta’ bidla, għalhekk din l-iskeda ma tistax taqsam runs li ma nbidlux. Issejvja mingħajr watch.",
+      "notFound": "Din l-iskeda m'għadhiex hawn.",
+      "runNotFound": "Mhux misjuba.",
+      "runInProgress": "This schedule already has a run in progress or waiting for your answer.",
+      "changed": "L-iskeda nbiddlet. Irriviġi s-settings attwali tagħha qabel terġa’ tipprova."
     },
     "thread": {
       "bugReportTitle": "Rapport ta’ bug għat-tim ta’ Nod",
@@ -1448,8 +1453,8 @@
       "overLimit": ", lil hinn mil-limitu",
       "runsTitle": "Runs ta’ dan ix-xahar",
       "summary": "Fl-aħħar 7 ijiem, Nod għamel {things}.{actions} Spejjeż {spent}{beyond}.",
-      "summaryActions": "{count, plural, one { Użaw l-apps darba.} other { Użaw l-apps # darbiet.}}",
-      "summaryThings": "{count, plural, one {# ħaġa} other {# affarijiet}}",
+      "summaryActions": "{count, plural, one { Użaw l-apps darba.} other { Użaw l-apps # darbiet.} few { Użaw l-apps # darbiet.} two { Użaw l-apps # darbiet.} many { Użaw l-apps # darbiet.}}",
+      "summaryThings": "{count, plural, one {# ħaġa} other {# affarijiet} few {# affarijiet} two {# affarijiet} many {# affarijiet}}",
       "title": "Użu ta’ Nod"
     },
     "validation": {
@@ -1559,7 +1564,10 @@
       "skillRules": "Ħila biss għandha tip, ħila miżjuda biss għandha sors, u ħila mgħallma biss għandha bidla u chat.",
       "failedToolReason": "Sejħa ta' għodda falluta biss għandha raġuni ta' falliment.",
       "paymentOperationUnknown": "L-operazzjoni tal-ħlas privat ma spiċċatx. Id-dettalji tal-kard jew il-ħlas setgħu laħqu {site}. Iċċekkja l-ordni u l-istatus tal-ħlas. Tirrepetix din l-operazzjoni.",
-      "paymentOperationUnknownDetail": "L-operazzjoni tal-ħlas privat ma spiċċatx. Id-dettalji tal-kard jew il-ħlas setgħu laħqu {site}. {error} Iċċekkja l-ordni u l-istatus tal-ħlas. Tirrepetix din l-operazzjoni."
+      "paymentOperationUnknownDetail": "L-operazzjoni tal-ħlas privat ma spiċċatx. Id-dettalji tal-kard jew il-ħlas setgħu laħqu {site}. {error} Iċċekkja l-ordni u l-istatus tal-ħlas. Tirrepetix din l-operazzjoni.",
+      "chooseFileUpload": "Agħżel fajl",
+      "chooseFileSave": "Agħżel fajl",
+      "botRemoved": "This bot was removed."
     }
   },
   "session": {
@@ -1591,7 +1599,7 @@
     "loadOsm": "Imleħ minn OpenStreetMap",
     "locationFile": "Fajl tal-pożizzjoni",
     "mapTitle": "Mappa tal-pożizzjoni kondiviża",
-    "moreContacts": "{count, plural, one {# kuntatt ieħor fil-fajl} other {# kuntatti oħra fil-fajl}}",
+    "moreContacts": "{count, plural, one {# kuntatt ieħor fil-fajl} other {# kuntatti oħra fil-fajl} few {# kuntatti oħra fil-fajl} two {# kuntatti oħra fil-fajl} many {# kuntatti oħra fil-fajl}}",
     "openOsm": "Iftaħ f’OpenStreetMap",
     "saveContact": "Issejvja kuntatt",
     "sharedLocation": "Pożizzjoni kondiviża",
@@ -1669,8 +1677,8 @@
     "heading": "Trace",
     "hide": "Aħbi t-trace",
     "inputSchema": "skema tal-input",
-    "items": "{count, plural, one {# element} other {# elementi}}",
-    "keys": "{count, plural, one {# ċavetta} other {# ċavejiet}}",
+    "items": "{count, plural, one {# element} other {# elementi} few {# elementi} two {# elementi} many {# elementi}}",
+    "keys": "{count, plural, one {# ċavetta} other {# ċavejiet} few {# ċavejiet} two {# ċavejiet} many {# ċavejiet}}",
     "latestTurn": "L-aħħar turn",
     "latestTurnStatus": "L-aħħar turn · {status}",
     "loading": "Qed jimleħ it-trace…",
@@ -2099,5 +2107,6 @@
     "saving": "Qed isalva…",
     "save": "Issejvja",
     "cancel": "Ikkanċella"
-  }
+  },
+  "saving": "Qiegħed isejvja…"
 }

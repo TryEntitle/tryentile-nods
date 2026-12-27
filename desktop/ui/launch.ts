@@ -17,6 +17,7 @@ import {
 } from './startup';
 
 const desktop = desktopBridge();
+const initialPreferences = desktop ? desktop.getPreferences() : undefined;
 setStartupServerText(startupServerText);
 declare const NodStartup: typeof import('./setup');
 
@@ -137,9 +138,9 @@ if (desktop && !settingsPage) {
         });
     },
   );
-  void Promise.all([desktop.getPreferences(), desktop.getSettings()])
-    .then(([preferences, settings]) => {
-      applyPreferences(preferences);
+  void Promise.all([initialPreferences ?? desktop.getPreferences(), desktop.getSettings()])
+    .then(async ([preferences, settings]) => {
+      await applyPreferences(preferences);
       if (firstSetup) {
         launcher.update({
           localChoiceSaved: Boolean(settings.welcome),
@@ -155,7 +156,17 @@ if (desktop && !settingsPage) {
     );
 }
 onStartupTextChange(render);
-void initStartupText().then(() => {
+let preferencesSettled = false;
+const applyingPreferences = initialPreferences
+  ?.then(async (preferences) => {
+    if (preferences) await applyPreferences(preferences);
+  })
+  .catch(() => {})
+  .finally(() => {
+    preferencesSettled = true;
+  });
+void initStartupText().then(async () => {
+  if (preferencesSettled) await applyingPreferences;
   startupReady = true;
   render();
 });

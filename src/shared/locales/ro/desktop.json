@@ -232,6 +232,32 @@
     "waitSetup": "Așteptați ca Nod să termine pasul de configurare curent.",
     "setupUnavailable": "Această acțiune de configurare nu este disponibilă.",
     "folderOutside": "Alegeți un folder în afara datelor proprii ale lui Nod.",
-    "closing": "Nod se închide."
+    "closing": "Nod se închide.",
+    "menu": {
+      "checkForUpdates": "Se verifică…",
+      "restartToUpdateVersion": "Repornește pentru actualizare {version}…",
+      "needsAttention": "Nod needs attention",
+      "nextRun": "{title} · următoarea {when}",
+      "view": "Arată",
+      "settings": "Setări",
+      "reportBug": "Raportează o eroare…",
+      "openNod": "Deschide Nod",
+      "replayOnboarding": "Reia configurarea inițială…",
+      "copyDesktopAnalyticsId": "Copiați ID-ul Analytics",
+      "removeAllData": "Elimină toate datele…",
+      "turnOffNod": "Opriți Nod",
+      "closeNod": "Închide Nod",
+      "connectedServer": "Conectat la serverul dvs.",
+      "updating": "Se actualizează Nod…",
+      "starting": "Se pornește Nod.",
+      "working": "Nod încă funcționează.",
+      "on": "Nod is on",
+      "restartToUpdate": "Repornește pentru actualizare…",
+      "waitingForInstaller": "Se așteaptă…",
+      "downloadingUpdate": "Se descarcă…",
+      "checkingForUpdates": "Se verifică…",
+      "preparingUpdate": "Se pregătește…",
+      "updateFailedTryAgain": "Nu s-a putut actualiza Nod"
+    }
   }
 }

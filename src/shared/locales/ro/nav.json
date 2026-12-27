@@ -13,7 +13,7 @@
   "working": "Se lucrează",
   "unread": "Necitite",
   "needsYou": "Are nevoie de tine",
-  "needsYouCount": "{count, plural, one {Are nevoie de tine} other {# au nevoie de tine}}",
+  "needsYouCount": "{count, plural, one {Are nevoie de tine} other {# au nevoie de tine} few {# au nevoie de tine}}",
   "needsYouDetail": "Are nevoie de tine: {question}",
   "runningCount": "{count, plural, one {# rulează} few {# rulează} other {# rulează}}",
   "noMessages": "Încă nu există mesaje",

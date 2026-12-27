@@ -1,4 +1,5 @@
 import { setStartupLanguage, startupText } from './startup-text';
+import { canonicalLanguage } from '../../src/shared/locales/canonical.mjs';
 
 let startupServerText = (message: unknown) => String(message ?? '');
 export function setStartupServerText(next: (message: unknown) => string) {
@@ -67,12 +68,15 @@ export function desktopBridge() {
 export const parameters = new URLSearchParams(location.search);
 export const firstSetup = parameters.get('firstSetup') === 'true';
 export function applyPreferences(value: Preferences) {
-  void setStartupLanguage(value.language);
+  const language = canonicalLanguage(value.language) ?? 'en';
+  document.documentElement.lang = language;
+  document.documentElement.dir = language === 'he' ? 'rtl' : 'ltr';
   document.documentElement.dataset.theme =
     value.theme === 'system'
       ? value.resolvedTheme ||
         (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
       : value.theme;
+  return setStartupLanguage(language);
 }
 
 export interface StartupState {

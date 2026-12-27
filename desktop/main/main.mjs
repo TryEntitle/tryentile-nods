@@ -100,7 +100,10 @@ const engineRoot = app.isPackaged
 const nativeCatalogCache = new Map();
 function nativeText(key, params) {
   const translate = globalThis.nodDesktopText;
-  if (translate) return translate(key, params);
+  if (translate) {
+    const translated = translate(key, params);
+    if (translated !== key) return translated;
+  }
   const [namespace, path] = key.split(/:(.*)/s);
   const cacheKey = `${namespace}:${path}`;
   let value = nativeCatalogCache.get(cacheKey);
@@ -122,6 +125,10 @@ function nativeText(key, params) {
   return value.replace(/\{([A-Za-z_][\w]*)\}/g, (match, name) =>
     params && Object.hasOwn(params, name) ? String(params[name]) : match,
   );
+}
+function nativeMenuText(key, fallback, params) {
+  const translated = nativeText(key, params);
+  return translated === key ? fallback : translated;
 }
 function nativeLanguage() {
   return globalThis.nodDesktopLanguage?.() ?? 'en';
@@ -1038,7 +1045,8 @@ function applyPreferences(saved) {
     keepAwake: saved.keepAwake,
     language: saved.language ?? null,
   };
-  globalThis.nodSetDesktopTextLanguage?.(saved.language);
+  const textLanguage = globalThis.nodSetDesktopTextLanguage?.(saved.language);
+  void Promise.resolve(textLanguage).then(() => refreshApplicationMenu());
   nativeTheme.themeSource = saved.theme;
   publishPreferences();
   synchronizeNotifications();
@@ -3142,27 +3150,46 @@ function waitForMacInstaller() {
 }
 
 function updateMenuLabel() {
-  return macInstallerBusy
-    ? 'Waiting for update installer…'
-    : updatePhase === 'downloading' && updateProgress !== undefined
-      ? `Downloading update… ${updateProgress}%`
-      : {
-          checking: 'Checking for updates…',
-          preparing: 'Preparing update…',
-          downloading: 'Downloading update…',
-        }[updatePhase] || (updateFailure ? 'Update Failed. Try Again…' : 'Check for Updates…');
+  if (macInstallerBusy)
+    return nativeMenuText(
+      'desktop:native.menu.waitingForInstaller',
+      'Waiting for update installer…',
+    );
+  if (updatePhase === 'downloading')
+    return `${nativeMenuText('desktop:native.menu.downloadingUpdate', 'Downloading update…')}${updateProgress !== undefined ? ` ${updateProgress}%` : ''}`;
+  if (updatePhase === 'checking')
+    return nativeMenuText('desktop:native.menu.checkingForUpdates', 'Checking for updates…');
+  if (updatePhase === 'preparing')
+    return nativeMenuText('desktop:native.menu.preparingUpdate', 'Preparing update…');
+  if (updateFailure)
+    return nativeMenuText('desktop:native.menu.updateFailedTryAgain', 'Update Failed. Try Again…');
+  return nativeMenuText('desktop:native.menu.checkForUpdates', 'Check for Updates…');
 }
 
 function restartMenuLabel() {
-  return updates?.ready ? `Restart to update to ${updates.ready.version}…` : 'Restart to update…';
+  return updates?.ready
+    ? nativeMenuText(
+        'desktop:native.menu.restartToUpdateVersion',
+        'Restart to update to {version}…',
+        {
+          version: updates.ready.version,
+        },
+      )
+    : nativeMenuText('desktop:native.menu.restartToUpdate', 'Restart to update…');
 }
 
 function trayStatus() {
-  if (remoteConnection) return 'Connected to your server';
-  if (status.phase === 'error') return 'Nod needs attention';
-  if (status.phase === 'updating') return 'Nod is updating';
-  if (status.phase !== 'ready' || !engineReady) return 'Nod is starting';
-  return engineWorking ? 'Nod is working' : 'Nod is on';
+  if (remoteConnection)
+    return nativeMenuText('desktop:native.menu.connectedServer', 'Connected to your server');
+  if (status.phase === 'error')
+    return nativeMenuText('desktop:native.menu.needsAttention', 'Nod needs attention');
+  if (status.phase === 'updating')
+    return nativeMenuText('desktop:native.menu.updating', 'Nod is updating');
+  if (status.phase !== 'ready' || !engineReady)
+    return nativeMenuText('desktop:native.menu.starting', 'Nod is starting');
+  return engineWorking
+    ? nativeMenuText('desktop:native.menu.working', 'Nod is working')
+    : nativeMenuText('desktop:native.menu.on', 'Nod is on');
 }
 
 function refreshTray() {
@@ -3172,16 +3199,25 @@ function refreshTray() {
     ...(waiting?.next
       ? [
           {
-            label: `Next: ${waiting.next.title.slice(0, 40)} ${runTime(waiting.next.at)}`,
+            label: nativeMenuText('desktop:native.menu.nextRun', 'Next: {title} {when}', {
+              title: waiting.next.title.slice(0, 40),
+              when: runTime(waiting.next.at),
+            }),
             enabled: false,
           },
         ]
       : []),
     { type: 'separator' },
-    { label: 'Open Nod', click: showEngine },
-    { label: 'Settings…', click: () => showSettings() },
     {
-      label: 'Report bug…',
+      label: nativeMenuText('desktop:native.menu.openNod', 'Open Nod'),
+      click: showEngine,
+    },
+    {
+      label: nativeMenuText('desktop:native.menu.settings', 'Settings…'),
+      click: () => showSettings(),
+    },
+    {
+      label: nativeMenuText('desktop:native.menu.reportBug', 'Report bug…'),
       click: process.platform === 'win32' ? showStartupFeedback : showFeedback,
     },
     {
@@ -3196,15 +3232,120 @@ function refreshTray() {
       click: () => void checkForUpdates(true, true),
     },
     ...(process.platform === 'win32'
-      ? [{ label: 'Replay onboarding…', click: replayOnboarding }]
+      ? [
+          {
+            label: nativeMenuText('desktop:native.menu.replayOnboarding', 'Replay onboarding…'),
+            click: replayOnboarding,
+          },
+        ]
       : []),
     { type: 'separator' },
-    { label: 'Turn Off Nod', click: () => void turnOff() },
+    {
+      label: nativeMenuText('desktop:native.menu.turnOffNod', 'Turn Off Nod'),
+      click: () => void turnOff(),
+    },
   ];
   const key = JSON.stringify(items.map(({ label, enabled, visible }) => [label, enabled, visible]));
   if (key === trayKey) return;
   trayKey = key;
   tray.setContextMenu(Menu.buildFromTemplate(items));
+}
+
+function applicationMenuTemplate() {
+  return [
+    {
+      label: 'Nod',
+      submenu: [
+        { role: 'about' },
+        {
+          label: nativeMenuText('desktop:native.menu.settings', 'Settings…'),
+          accelerator: 'CmdOrCtrl+,',
+          click: () => showSettings(),
+        },
+        {
+          label: nativeMenuText('desktop:native.menu.reportBug', 'Report bug…'),
+          click: showFeedback,
+        },
+        {
+          id: 'desktop-update',
+          label: updateMenuLabel(),
+          enabled: Boolean(updates) && !macInstallerBusy,
+          click: () => void checkForUpdates(),
+        },
+        {
+          id: 'desktop-restart',
+          label: restartMenuLabel(),
+          visible: false,
+          enabled: Boolean(updates?.ready) && !macInstallerBusy,
+          click: () => void checkForUpdates(true, true),
+        },
+        {
+          label: nativeMenuText('desktop:native.menu.replayOnboarding', 'Replay onboarding…'),
+          click: replayOnboarding,
+        },
+        {
+          id: 'copy-desktop-analytics-id',
+          label: nativeMenuText(
+            'desktop:native.menu.copyDesktopAnalyticsId',
+            'Copy Desktop Analytics ID',
+          ),
+          click: () => {
+            void analyticsConfiguration()
+              .then((analytics) => {
+                if (analytics.distinctId) clipboard.writeText(analytics.distinctId);
+              })
+              .catch(() => {});
+          },
+        },
+        {
+          id: 'remove-local-data',
+          label: nativeMenuText('desktop:native.menu.removeAllData', 'Remove all data…'),
+          click: () => void removeAllData(),
+        },
+        { type: 'separator' },
+        { role: 'hide' },
+        { role: 'hideOthers' },
+        { role: 'unhide' },
+        { type: 'separator' },
+        {
+          label: nativeMenuText('desktop:native.menu.turnOffNod', 'Turn Off Nod'),
+          click: () => void turnOff(),
+        },
+        {
+          label: nativeMenuText('desktop:native.menu.closeNod', 'Close Nod'),
+          accelerator: 'CmdOrCtrl+Q',
+          click: closeApp,
+        },
+      ],
+    },
+    { role: 'editMenu' },
+    {
+      label: nativeMenuText('desktop:native.menu.view', 'View'),
+      submenu: [
+        { role: 'reload' },
+        ...(!app.isPackaged ? [{ role: 'forceReload' }, { role: 'toggleDevTools' }] : []),
+        { type: 'separator' },
+        { role: 'resetZoom' },
+        { role: 'zoomIn' },
+        { role: 'zoomOut' },
+        { type: 'separator' },
+        { role: 'togglefullscreen' },
+      ],
+    },
+    { role: 'windowMenu' },
+  ];
+}
+
+function refreshApplicationMenu(force = false) {
+  if (
+    quitting ||
+    typeof Menu.setApplicationMenu !== 'function' ||
+    typeof Menu.buildFromTemplate !== 'function' ||
+    (!force && !Menu.getApplicationMenu?.())
+  )
+    return;
+  Menu.setApplicationMenu(Menu.buildFromTemplate(applicationMenuTemplate()));
+  refreshUpdateMenu();
 }
 
 function refreshUpdateMenu() {
@@ -4456,70 +4597,7 @@ else {
       image.setTemplateImage(true);
       tray = new Tray(image);
       if (process.platform !== 'darwin') tray.on('click', showEngine);
-      Menu.setApplicationMenu(
-        Menu.buildFromTemplate([
-          {
-            label: 'Nod',
-            submenu: [
-              { role: 'about' },
-              { label: 'Settings…', accelerator: 'CmdOrCtrl+,', click: () => showSettings() },
-              { label: 'Report bug…', click: showFeedback },
-              {
-                id: 'desktop-update',
-                label: 'Check for Updates…',
-                enabled: Boolean(updates) && !macInstallerBusy,
-                click: () => void checkForUpdates(),
-              },
-              {
-                id: 'desktop-restart',
-                label: 'Restart to update…',
-                visible: false,
-                enabled: Boolean(updates?.ready) && !macInstallerBusy,
-                click: () => void checkForUpdates(true, true),
-              },
-              { label: 'Replay onboarding…', click: replayOnboarding },
-              {
-                id: 'copy-desktop-analytics-id',
-                label: 'Copy Desktop Analytics ID',
-                click: () => {
-                  void analyticsConfiguration()
-                    .then((analytics) => {
-                      if (analytics.distinctId) clipboard.writeText(analytics.distinctId);
-                    })
-                    .catch(() => {});
-                },
-              },
-              {
-                id: 'remove-local-data',
-                label: 'Remove all data…',
-                click: () => void removeAllData(),
-              },
-              { type: 'separator' },
-              { role: 'hide' },
-              { role: 'hideOthers' },
-              { role: 'unhide' },
-              { type: 'separator' },
-              { label: 'Turn Off Nod', click: () => void turnOff() },
-              { label: 'Close Nod', accelerator: 'CmdOrCtrl+Q', click: closeApp },
-            ],
-          },
-          { role: 'editMenu' },
-          {
-            label: 'View',
-            submenu: [
-              { role: 'reload' },
-              ...(!app.isPackaged ? [{ role: 'forceReload' }, { role: 'toggleDevTools' }] : []),
-              { type: 'separator' },
-              { role: 'resetZoom' },
-              { role: 'zoomIn' },
-              { role: 'zoomOut' },
-              { type: 'separator' },
-              { role: 'togglefullscreen' },
-            ],
-          },
-          { role: 'windowMenu' },
-        ]),
-      );
+      refreshApplicationMenu(true);
       refreshUpdateMenu();
       disposeArtifactFiles = registerArtifactFileHandlers({
         isEngine,

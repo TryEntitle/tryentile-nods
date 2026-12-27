@@ -341,7 +341,14 @@ const fixedTaskKey = (source: string) =>
   Object.hasOwn(fixedTaskKeys, source) ? fixedTaskKeys[source] : undefined;
 
 function legacyPreparedTasksAreSafe(prepared: PreparedSuggestions) {
+  const englishFallback = serverTexts('en')('onboarding.suggestions.fallbackIntro');
+  const introIsLocalizable =
+    prepared.intro === englishFallback ||
+    (typeof prepared.intro === 'string' &&
+      Boolean(prepared.read?.length) &&
+      prepared.intro.startsWith('I looked at your recent '));
   return (
+    introIsLocalizable &&
     Array.isArray(prepared.tasks) &&
     prepared.tasks.every(
       (task) =>
