@@ -79,8 +79,8 @@ export function ToolOutputRetention({
         <DialogContent className="delete-plan-dialog">
           <DialogTitle>Delete older tool outputs?</DialogTitle>
           <DialogDescription>
-            Saved tool outputs older than {next} days will be permanently deleted now. After that,
-            outputs are deleted once they’re {next} days old. This can’t be undone.
+            Nod will start permanently deleting saved tool outputs older than {next} days, including
+            existing ones. It keeps any that a chat still needs. This can’t be undone.
           </DialogDescription>
           {error && <Notice>{error}</Notice>}
           <div className="delete-plan-actions">
@@ -88,7 +88,7 @@ export function ToolOutputRetention({
               Cancel
             </Button>
             <Button variant="destructive" disabled={busy} onClick={() => void save(next)}>
-              {busy ? 'Deleting…' : 'Delete outputs'}
+              {busy ? 'Saving…' : 'Delete outputs'}
             </Button>
           </div>
         </DialogContent>
