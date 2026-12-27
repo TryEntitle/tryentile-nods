@@ -39,12 +39,12 @@
   max-width: calc(100vw - 24px);
   max-height: min(480px, var(--available-height, calc(100dvh - 24px)));
   height: min(440px, var(--available-height, calc(100dvh - 24px)));
-  padding: 6px;
+  padding: 0 6px 6px;
   border-radius: 18px;
 }
 .voice-choice-menu > .search-field {
   position: sticky;
-  top: -6px;
+  top: 0;
   z-index: 2;
   margin: 0 -6px 6px;
   padding: 6px;
