@@ -33,3 +33,7 @@ textarea.input {
   border-color: var(--error);
   box-shadow: 0 0 0 4px var(--error-soft);
 }
+.input[aria-invalid='true']:focus-visible {
+  outline: 1px solid var(--error);
+  outline-offset: 0;
+}

@@ -100,7 +100,7 @@ Borders mix `--base` with transparency, so the same border reads correctly on th
 
 In a bot's chat, `.app-shell` carries `data-tone` with its 3D avatar's color, and `src/web/tones.css` derives the accent, brand, sent-bubble, selection, focus and pink chart variables from it, while the page, background and primary button colors stay neutral. So a chat element follows the bot's color only if it uses these variables: never write `--brand-pink`, a `--pink-*` step or a pink hex in chat UI. Color text and icons with `--accent`, not `--brand`, which is a fill and is too light for text in several avatar colors.
 
-A focused text field shows only a stronger 1 px border, `--border-active`, with no halo. Selects use it for keyboard focus and while open. The chat composer keeps its own softer focus style.
+A focused text field shows only a stronger 1 px border, `--border-active`, with no halo. A field with an error keeps its red border and halo, and the border doubles to 2 px on focus. Selects use it for keyboard focus and while open. The chat composer keeps its own softer focus style.
 
 Use black text on brand pink. Brand pink text doesn't have enough contrast on a light surface, so light-theme accent text and keyboard focus use deep pink, `--pink-70`.
 

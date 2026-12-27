@@ -9,6 +9,7 @@
 }
 .chat-tool-results [role='listbox'] {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 2px;
 }
 .chat-tool-results button[role='option'] {
