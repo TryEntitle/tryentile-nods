@@ -15,6 +15,19 @@ function column(values: string[]) {
   return values.join(' ');
 }
 
+function readRow(line: string, parts: string[], cells: string[]) {
+  let at = 0;
+  for (let n = 0; n < parts.length - 1; n++) {
+    if (!line.startsWith(parts[n], at)) return false;
+    at += parts[n].length;
+    const start = at;
+    while (line[at] >= '0' && line[at] <= '9') at++;
+    if (start === at) return false;
+    cells[n] = line.slice(start, at);
+  }
+  return line.slice(at) === parts.at(-1);
+}
+
 export function packRows(text: string) {
   if (text.length < 12_000 || text.includes(marker)) return;
   const lines = text.split('\n');
@@ -22,24 +35,26 @@ export function packRows(text: string) {
   let offset = 0;
   for (let i = 0; i < lines.length;) {
     const first = lines[i];
-    const digits = first.match(/[0-9]+/g);
     const start = i++;
+    let end = offset + first.length;
+    const digits = first.match(/[0-9]+/g);
+    let packed: string | undefined;
     if (digits && digits.length <= 32) {
-      const pattern = (line: string) => JSON.stringify(line.split(/[0-9]+/));
-      const template = pattern(first);
-      while (i < lines.length && pattern(lines[i]) === template) i++;
+      const parts = first.split(/[0-9]+/);
+      const values = digits.map((digit) => [digit]);
+      while (i < lines.length && readRow(lines[i], parts, digits)) {
+        for (let n = 0; n < digits.length; n++) values[n].push(digits[n]);
+        end += 1 + lines[i++].length;
+      }
+      const count = i - start;
+      if (count >= 16) {
+        const columns = values.map(column);
+        const encoded = marker + JSON.stringify({ offset, count, first, columns }) + '⟧';
+        if (encoded.length < end - offset) packed = encoded;
+      }
     }
-    const count = i - start;
-    const block = lines.slice(start, i).join('\n');
-    let packed = block;
-    if (digits && count >= 16) {
-      const rows = lines.slice(start, i).map((line) => line.match(/[0-9]+/g)!);
-      const columns = digits.map((_, n) => column(rows.map((row) => row[n])));
-      const encoded = marker + JSON.stringify({ offset, count, first, columns }) + '⟧';
-      if (encoded.length < block.length) packed = encoded;
-    }
-    output.push(packed);
-    offset += block.length + 1;
+    output.push(packed ?? text.slice(offset, end));
+    offset = end + 1;
   }
   if (!output.some((line) => line.trim() && !line.startsWith(marker))) return;
   const packed = output.join('\n');

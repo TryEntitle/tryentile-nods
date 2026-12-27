@@ -6097,7 +6097,8 @@ test('each model call yields one chat-format trace without image data', async ()
     timestamp: 1,
   });
   const { piModelCallTrace } = await import('../src/providers/pi/traces.ts');
-  const { appResult } = await import('../src/providers/pi/context.ts');
+  const { createModelMessages } = await import('../src/providers/pi/context.ts');
+  const modelMessages = createModelMessages();
   const { packRows } = await import('../src/runtime/report.ts');
   const packed = packRows(
     'Check the report.\n' +
@@ -6122,7 +6123,8 @@ test('each model call yields one chat-format trace without image data', async ()
       }),
     ),
   );
-  const table = appResult(source);
+  modelMessages([structuredClone(source)]);
+  const [table] = modelMessages([source]);
   assert.notEqual(table, source);
   const compressed = {
     ...calls[0],
@@ -10652,7 +10654,8 @@ test('the model can read all app fields in record order and the untrusted result
       localTime + '\n' + JSON.stringify({ data: { [key]: records }, next: 'page-3' }),
     );
   const original = raw(items);
-  const { appResult } = await import('../src/providers/pi/context.ts');
+  const { createModelMessages } = await import('../src/providers/pi/context.ts');
+  const modelMessages = createModelMessages();
   const message = (text: string, toolName = 'apps') => ({
     role: 'toolResult' as const,
     toolCallId: 'result',
@@ -10691,7 +10694,9 @@ test('the model can read all app fields in record order and the untrusted result
     ]) {
       const full = raw(rows, 'items', tool);
       const result = message(full, tool);
-      const sent = appResult(result).content[0]!;
+      const [view] = modelMessages([result]);
+      assert.equal(view.role, 'toolResult');
+      const sent = view.content[0]!;
       assert.equal(sent.type, 'text');
       assert.ok(sent.text.length < full.length);
       assert.ok(sent.text.startsWith(untrustedParts(tool).open));
@@ -10750,7 +10755,9 @@ test('the model can read all app fields in record order and the untrusted result
     );
   const full = nested(messages);
   const input = message(full);
-  const sent = appResult(input).content[0]!;
+  const [view] = modelMessages([input]);
+  assert.equal(view.role, 'toolResult');
+  const sent = view.content[0]!;
   assert.equal(sent.type, 'text');
   assert.ok(Buffer.byteLength(sent.text) < Buffer.byteLength(full));
   assert.ok(sent.text.startsWith(untrustedParts('apps').open + '\n\n' + localTime + '\n'));
@@ -10758,6 +10765,18 @@ test('the model can read all app fields in record order and the untrusted result
   assert.equal(sent.text.match(/untrusted_tool_result/gi)?.length, 2);
   assert.equal(JSON.stringify(expand(read(sent.text))), JSON.stringify(read(full)));
   assert.equal(input.content[0]!.text, full);
+  const retained = structuredClone(input);
+  retained.timestamp++;
+  const [again] = modelMessages([retained]);
+  assert.deepEqual(again, { ...view, timestamp: retained.timestamp });
+  retained.content[0].text = full.replace('mail-0', 'mail-X');
+  const [changed] = modelMessages([retained]);
+  assert.equal(changed.role, 'toolResult');
+  const updated = changed.content[0]!;
+  assert.equal(updated.type, 'text');
+  assert.deepEqual(expand(read(updated.text)), read(retained.content[0].text));
+  retained.isError = true;
+  assert.equal(modelMessages([retained])[0], retained);
   for (const result of [
     message(nested(messages.map((row) => ({ ...row, tags: ['$row1', 2] })))),
     message(full.replace('"next":null', '"next":false,"next":null')),
@@ -10773,7 +10792,7 @@ test('the model can read all app fields in record order and the untrusted result
     message(original.slice(0, -1)),
     { ...message(original), isError: true },
   ])
-    assert.equal(appResult(result), result);
+    assert.equal(modelMessages([result])[0], result);
 });
 
 test('chat and task requests share a cache boundary without sharing their tool sets or paths', async () => {

@@ -1,5 +1,6 @@
-import { contentText, type ToolResultMessage } from '@earendil-works/pi-ai';
+import { contentText, type Message, type ToolResultMessage } from '@earendil-works/pi-ai';
 import type { SessionContext } from '@earendil-works/pi-coding-agent';
+import { completeAssistantMessage } from './checkpoint.ts';
 import { toolOutputReference } from './context-output.ts';
 import { untrustedParts } from '../../shared/untrusted.ts';
 
@@ -172,19 +173,18 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 function tableRow(item: Record<string, unknown>) {
   const cells: unknown[] = [];
   const strings = new Map<string, number>();
-  function fields(record: Record<string, unknown>, level: number): Record<string, unknown> {
-    return Object.fromEntries(
-      Object.entries(record).map(([key, cell]) => {
-        if (isRecord(cell) && level < 3) return [key, fields(cell, level + 1)];
-        if (typeof cell === 'string' && cell.trim().length >= 8) {
-          const same = strings.get(cell);
-          if (same) return [key, same];
-          strings.set(cell, cells.length + 1);
-        }
-        cells.push(cell);
-        return [key, cells.length];
-      }),
-    );
+  function fields(value: unknown, level: number): unknown {
+    if (isRecord(value) && level <= 3) {
+      const record: Record<string, unknown> = Object.create(null);
+      for (const key of Object.keys(value)) record[key] = fields(value[key], level + 1);
+      return record;
+    }
+    if (typeof value === 'string' && value.trim().length >= 8) {
+      const same = strings.get(value);
+      if (same) return same;
+      strings.set(value, cells.length + 1);
+    }
+    return cells.push(value);
   }
   return { shape: JSON.stringify(fields(item, 0)), cells };
 }
@@ -229,38 +229,30 @@ function nestedTables(data: unknown, source: string) {
 }
 
 function tokenPieces(text: string) {
-  return text.match(/\p{L}+|\p{N}{1,3}|\$|[^\p{L}\p{N}\s$]+/gu)?.length ?? 0;
+  const piece = /\p{L}+|\p{N}{1,3}|\$|[^\p{L}\p{N}\s$]+/gu;
+  let count = 0;
+  while (piece.test(text)) count++;
+  return count;
 }
 
 const tables = new WeakSet<ToolResultMessage>();
 export const isTableResult = (message: ToolResultMessage) => tables.has(message);
 
-export function appResult(message: ToolResultMessage): ToolResultMessage {
-  const { toolName: tool, content } = message;
-  const [part] = content;
-  if (
-    message.isError ||
-    content.length !== 1 ||
-    part?.type !== 'text' ||
-    (tool !== 'apps' && !tool.startsWith('mcp__')) ||
-    part.text.length < 1536
-  )
-    return message;
-  const { text } = part;
+function tableText(tool: string, text: string) {
   const { open, close } = untrustedParts(tool);
-  if (!text.startsWith(open + '\n\n') || !text.endsWith('\n' + close)) return message;
+  if (!text.startsWith(open + '\n\n') || !text.endsWith('\n' + close)) return;
   const end = text.length - close.length - 1;
   const start = text.lastIndexOf('\n', end - 1) + 1;
   const source = text.slice(start, end);
   try {
     const data = JSON.parse(source);
-    if (JSON.stringify(data) !== source) return message;
+    if (JSON.stringify(data) !== source) return;
     if (
       !data ||
       typeof data !== 'object' ||
       /untrusted_tool_result/i.test(text.slice(open.length, end))
     )
-      return message;
+      return;
     let view = source;
     for (const candidate of [flatTable(data), nestedTables(data, source)]) {
       if (
@@ -272,16 +264,45 @@ export function appResult(message: ToolResultMessage): ToolResultMessage {
       )
         view = candidate;
     }
-    if (view === source) return message;
-    const table = {
-      ...message,
-      content: [{ ...part, text: text.slice(0, start) + view + text.slice(end) }],
-    };
-    tables.add(table);
-    return table;
+    if (view !== source) return text.slice(0, start) + view + text.slice(end);
   } catch {
-    return message;
+    return;
   }
+}
+
+type AppView = { tool: string; text: string; table?: string };
+
+export function createModelMessages() {
+  let previous = new Map<string, AppView>();
+  return (messages: Message[]) => {
+    const retained = previous;
+    previous = new Map();
+    return messages.map((message) => {
+      if (message.role === 'assistant') return completeAssistantMessage(message);
+      if (message.role !== 'toolResult') return message;
+      const { toolCallId, toolName: tool, content } = message;
+      const [part] = content;
+      if (
+        message.isError ||
+        content.length !== 1 ||
+        part?.type !== 'text' ||
+        (tool !== 'apps' && !tool.startsWith('mcp__')) ||
+        part.text.length < 1536
+      )
+        return message;
+      const { text } = part;
+      const prior = retained.get(toolCallId);
+      const view =
+        prior?.tool === tool && prior.text === text
+          ? prior
+          : { tool, text, table: tableText(tool, text) };
+      previous.set(toolCallId, view);
+      if (!view.table) return message;
+      const table = { ...message, content: [{ ...part, text: view.table }] };
+      tables.add(table);
+      return table;
+    });
+  };
 }
 
 export function modelContext<
