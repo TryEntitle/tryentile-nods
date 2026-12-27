@@ -189,6 +189,12 @@ button.reaction-pin:hover:not(:disabled) {
   box-shadow: var(--shadow-menu);
   white-space: nowrap;
 }
+.button.selection-reply:hover:not([data-disabled]) {
+  background: linear-gradient(var(--fill-hover) 0 0) var(--surface-raised);
+}
+.button.selection-reply:active:not([data-disabled]) {
+  background: linear-gradient(var(--fill-pressed) 0 0) var(--surface-raised);
+}
 .chat-emoji-popover {
   display: flex;
   width: min(328px, calc(100vw - 16px));
