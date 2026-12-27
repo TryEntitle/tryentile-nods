@@ -6305,21 +6305,20 @@ test('desktop tools and both owner contexts follow the work origin and helper ro
   } as const;
   const all = Object.keys(capabilities);
   const scheduled = { background: true, scheduledRun: true };
+  const task = {
+    background: true,
+    taskContext: {
+      id: randomUUID(),
+      title: 'Owner task',
+      brief: 'Check files',
+      doneWhen: 'Checked',
+      revision: 1,
+    },
+  };
   const modes: [Partial<RuntimeContext>, string[]][] = [
     [{}, all],
-    [
-      {
-        background: true,
-        taskContext: {
-          id: randomUUID(),
-          title: 'Owner task',
-          brief: 'Check files',
-          doneWhen: 'Checked',
-          revision: 1,
-        },
-      },
-      all,
-    ],
+    [task, all],
+    [{ ...task, automatic: true, resumed: true }, all],
     [{ ...scheduled, automatic: true, scheduleCache: 'long' }, ['files', 'computer']],
     [{ ...scheduled, automatic: false, resumed: true }, ['files', 'computer']],
     [{ background: true, automatic: true }, []],

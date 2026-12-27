@@ -550,9 +550,8 @@ function managementFields<const T extends readonly string[]>(actions: T) {
 
 export function deviceTools(context: RuntimeContext, helper: boolean) {
   const scheduled = context.scheduledRun || context.scheduleCache;
-  const automatic =
-    context.automatic ?? (context.background && !context.taskContext && !context.promptFrom);
-  if (context.proactivity || (automatic && !scheduled)) return {};
+  const automatic = context.automatic ?? (context.background && !context.promptFrom);
+  if (context.proactivity || (automatic && !scheduled && !context.taskContext)) return {};
   return {
     files: context.localFiles,
     computer: !helper && context.computerUse,

@@ -3339,9 +3339,10 @@ test(
               !!(context.chromeBrowser || context.chromeBrowserOff),
             ];
           };
-          const child = (parentTurnId: string) =>
+          const child = (parentTurnId: string, planned = false) =>
             thread.enqueueTurn(prompt, {
               source: 'resume',
+              ...(planned ? { sourceId: `task-check:${randomUUID()}:1` } : {}),
               parentTurnId,
               sessionId: parentTurnId,
               background: true,
@@ -3349,9 +3350,14 @@ test(
           const owner = await thread.submitUserMessage(prompt);
           assert.deepEqual(await devices(owner.turnId), [true, true, true]);
           assert.deepEqual(await devices(await child(owner.turnId)), [true, true, true]);
+          const planned = await child(owner.turnId, true);
+          assert.deepEqual(await devices(planned), [true, true, true]);
+          assert.equal(ran(planned)?.automatic, true);
           const event = await thread.enqueueTurn(prompt, { source: 'event' });
           assert.deepEqual(await devices(event), [false, false, false]);
           assert.deepEqual(await devices(await child(event)), [false, false, false]);
+          const unowned = await child(event, true);
+          assert.deepEqual(await devices(unowned), [false, false, false]);
           for (const authority of [null, ownerEdit({ prompt })]) {
             const id = await transaction(async (client) => {
               const turn = await thread.enqueueTurn(prompt, { source: 'schedule', client });
@@ -3364,6 +3370,8 @@ test(
             const expected = [!!authority, !!authority, false];
             assert.deepEqual(await devices(id), expected);
             assert.deepEqual(await devices(await child(id)), expected);
+            const scheduledCheck = await child(id, true);
+            assert.deepEqual(await devices(scheduledCheck), expected);
           }
         },
       );
