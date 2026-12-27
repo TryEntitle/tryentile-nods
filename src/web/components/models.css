@@ -449,11 +449,6 @@
   clip-path: inset(50%);
   white-space: nowrap;
 }
-.model-picker-popup .model-picker-footer {
-  min-height: 0;
-  padding: 8px 4px 0;
-  border-top: 1px solid var(--border);
-}
 .model-picker-popup .model-picker-empty {
   padding: 24px 0;
 }

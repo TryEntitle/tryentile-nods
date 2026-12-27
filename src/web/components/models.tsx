@@ -1827,20 +1827,24 @@ export function ModelPicker({
   );
   const footer = (
     <>
-      <div className="model-picker-footer">
-        <span role="status">
-          {choices.length} {choices.length === 1 ? 'model' : 'models'}
-          {narrow
-            ? pricedUsage
+      {narrow ? (
+        <div className="model-picker-footer">
+          <span role="status">
+            {choices.length} {choices.length === 1 ? 'model' : 'models'}
+            {pricedUsage
               ? ' · Prices show the last 30 days of this work on each model.'
               : target
                 ? ' · Prices in USD per million tokens.'
                 : connections.some((source) => listsPrices(source.provider))
                   ? ' · Router prices in USD; rates can vary.'
-                  : ''
-            : ` · ${hint}`}
+                  : ''}
+          </span>
+        </div>
+      ) : (
+        <span role="status" className="sr-only">
+          {choices.length} {choices.length === 1 ? 'model' : 'models'}. {hint}
         </span>
-      </div>
+      )}
       {(targetError || models.error) && <Notice>{targetError || models.error}</Notice>}
     </>
   );
