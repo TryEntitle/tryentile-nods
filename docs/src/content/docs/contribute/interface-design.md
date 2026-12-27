@@ -123,7 +123,7 @@ Buttons, fields, selects and tabs share three sizes, set in `src/web/theme.css`.
 | `md`, the default | 32px   | 12px         | 14px | Everything else                                        |
 | `lg`              | 36px   | 16px         | 14px | The main action on a page, and onboarding              |
 
-- Set a size with the `size` prop, or with `data-size` on a group to size every control in it. A control's own `size` wins over its group's. Menus and dialogs open outside the group, so they keep the default. A select's menu is the exception: its rows match the height of the control.
+- Set a size with the `size` prop, or with `data-size` on a group to size every control in it. A control's own `size` wins over its group's. Menus and dialogs open outside the group, so they keep the default. A select's menu is the exception: its rows match the height of the control, and are at least 44px high on phones and touch screens.
 - Use `square` for an icon button. It works at every size.
 - `Select` looks like a field and takes a `size`. Use `plain` for one that reads as text, such as the file picker in a drawer's header. A plain one follows the text around it, not the scale.
 - A new control takes its height from `--size-control`, its side padding from `--size-control-padding` and its text size from `--font-size-control`. Don't set a control's height in a page's CSS.

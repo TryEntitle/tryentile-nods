@@ -53,6 +53,8 @@ export default function Select<Value extends string>({
   const { contains } = SelectPrimitive.useFilter();
   const search = `Search ${filter}`;
   const known = value || options.some((option) => option.value === '');
+  const selectedLabel = options.find((option) => option.value === value)?.label;
+  const count = multiple ? value.length : 0;
   const select = (
     <SelectPrimitive.Root<Value, boolean>
       {...props}
@@ -70,7 +72,7 @@ export default function Select<Value extends string>({
         if (next !== null) (onValueChange as (value: Value | Value[]) => void)(next);
       }}
     >
-      <Tooltip content={title}>
+      <Tooltip content={title ?? selectedLabel}>
         <SelectPrimitive.Trigger
           ref={trigger}
           data-size={size}
@@ -80,14 +82,14 @@ export default function Select<Value extends string>({
             multiple && 'select-multiple',
             className,
           )}
-          aria-label={ariaLabel}
+          aria-label={ariaLabel && count > 0 ? `${ariaLabel} (${count})` : ariaLabel}
           aria-labelledby={labelledBy}
         >
           {icon}
           {multiple ? (
             <>
               <span>{placeholder}</span>
-              {value.length > 0 && <span className="select-count">{value.length}</span>}
+              {count > 0 && <span className="select-count">{count}</span>}
             </>
           ) : (
             <SelectPrimitive.Value placeholder={placeholder} />
