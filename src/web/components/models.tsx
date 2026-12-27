@@ -1691,7 +1691,9 @@ export function ModelPicker({
         className="model-options"
         aria-busy={busy}
         style={{ '--model-results-height': `${height}px` } as CSSProperties}
-        onScroll={() => setScrolled((count) => count + 1)}
+        onScroll={() => {
+          if (hasInfo) setScrolled((count) => count + 1);
+        }}
       >
         {(!!leading.length || !!groups.length) && (
           <Autocomplete.List aria-label="Available models">
