@@ -48,15 +48,16 @@
   top: -6px;
   z-index: 2;
   margin: 0 -6px 6px;
-  padding: 8px 10px;
+  padding: 6px;
+  border-bottom: 1px solid var(--border);
   border-radius: 18px 18px 0 0;
   background: var(--surface-overlay);
 }
 .voice-choice-menu > .search-field > svg {
-  left: 22px;
+  left: 18px;
 }
 .voice-choice-menu > .search-field > .button {
-  right: 14px;
+  right: 10px;
 }
 .voice-choice-group + .voice-choice-group,
 .voice-download-panel {

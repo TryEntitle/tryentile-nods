@@ -213,6 +213,7 @@ export function VoicePicker({
       <ActionMenuPopup role="dialog" label="Choose voice" className="voice-choice-menu">
         <SearchField
           ref={search}
+          variant="ghost"
           aria-label="Search voices"
           placeholder="Search voices or languages"
           value={query}
