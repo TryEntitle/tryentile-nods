@@ -250,7 +250,6 @@ const parentTools = new Set([
   'react_to_message',
   'share_file',
   'bot',
-  'computer',
   'sign_in',
   'pay',
   'ask_user',
@@ -1510,14 +1509,14 @@ export function createAgentRuntime(dependencies: {
         },
       };
       const connections = context.proactivity ? [] : connectedTools(shared, catalog);
-      const helper = {
+      const helper = () => ({
         systemPrompt: helperPrompt(workspace, maxChildSteps, childTimeoutMs / 1000),
-        ownerContext: owner,
+        ownerContext: ownerContext(context, catalog, true),
         compactInstructions: {
           systemPrompt: helperPrompt(workspace, maxChildSteps, childTimeoutMs / 1000, true),
-          ownerContext: compactInstructions.ownerContext,
+          ownerContext: compactOwnerContext(context, catalog, true),
         },
-      };
+      });
       const delegate = async (title: string, instruction: string) => {
         assertActive();
         const runId = randomUUID();
@@ -1588,7 +1587,7 @@ export function createAgentRuntime(dependencies: {
             ...(context.modelChosen ? {} : { lighterEffort: true }),
             automatic: Boolean(context.automatic),
             ephemeral: true,
-            ...helper,
+            ...helper(),
             tools: bind(
               { ...shared, execution: source },
               async () => {

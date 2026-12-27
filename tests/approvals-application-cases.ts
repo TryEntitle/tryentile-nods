@@ -255,6 +255,7 @@ export const approvalCases = inParts(
     let workflowUpdate: { workflowId: string; threshold: number } | undefined;
     const repeatChecks: Record<string, unknown>[] = [];
     const prompts = new Map<string, string>();
+    const fileToolAvailable = new Map<string, boolean>();
     const runtimeCommands = new Map<string, AgentSessionOptions['runTool']>();
     const advertisedMcp = new Map<string, string>();
     const opened: Array<{ turnId: string; model?: string; helper: boolean }> = [];
@@ -462,6 +463,10 @@ export const approvalCases = inParts(
         agent: {
           async open(options) {
             runtimeCommands.set(options.turnId, options.runTool);
+            fileToolAvailable.set(
+              options.turnId,
+              options.tools.some((tool) => tool.name === 'files'),
+            );
             for (const tool of options.tools)
               if (tool.name.startsWith('mcp__')) advertisedMcp.set(tool.name, tool.description);
             opened.push({
@@ -7547,14 +7552,9 @@ export const approvalCases = inParts(
           await writeFile(join(folder, 'contract.txt'), 'Synthetic contract');
           const text = (id: string) => JSON.stringify(results.get(id));
           const eventPrompt = `Synthetic event ${randomUUID()}`;
-          plans.set(eventPrompt, { tool: 'files', action: 'list', args: { path: folder } });
           const event = await enqueueTurn(eventPrompt, { source: 'event', background: true });
-          await waitFor(event, 'succeeded|failed');
-          assert.match(
-            text(event) ??
-              (await pool.query('SELECT error FROM turns WHERE id=$1', [event])).rows[0].error,
-            /work the owner started/,
-          );
+          await waitFor(event, 'succeeded');
+          assert.equal(fileToolAvailable.get(event), false);
           assert.deepEqual(await approvalsFor(event), []);
           const observer = await enqueueTurn(`Synthetic observer ${randomUUID()}`, {
             source: 'event',
@@ -7563,19 +7563,15 @@ export const approvalCases = inParts(
           });
           await waitFor(observer, 'succeeded|failed');
           const taskPrompt = `Synthetic observer task ${randomUUID()}`;
-          plans.set(taskPrompt, { tool: 'files', action: 'list', args: { path: folder } });
           const task = await enqueueTurn(taskPrompt, {
             source: 'task',
             background: true,
             parentTurnId: observer,
             proactive: false,
           });
-          await waitFor(task, 'succeeded|failed');
-          assert.match(
-            text(task) ??
-              (await pool.query('SELECT error FROM turns WHERE id=$1', [task])).rows[0].error,
-            /work the owner started/,
-          );
+          await waitFor(task, 'succeeded');
+          assert.equal(fileToolAvailable.get(task), false);
+          assert.deepEqual(await approvalsFor(task), []);
           const readText = `Summarize contract.txt ${randomUUID()}`;
           assert.equal((await request('GET', '/api/preferences')).json().localFilesEnabled, false);
           const opening = await propose(
@@ -7651,6 +7647,7 @@ export const approvalCases = inParts(
             return turnId;
           }, pool);
           await waitFor(scheduled, 'waiting|succeeded');
+          assert.equal(fileToolAvailable.get(scheduled), true);
           assert.doesNotMatch(text(scheduled), /work the owner started/);
           const keepText = `Never touch the sorted folder ${randomUUID()}`;
           const keptOut = await propose(
