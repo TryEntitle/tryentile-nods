@@ -1,9 +1,16 @@
 import { check, scenario } from '../scenario.ts';
+import type { Session } from '../session.ts';
 import { page } from '../world/sites.ts';
 
 const host = 'shop.ceramics.example';
 const checkout =
   'Open https://shop.ceramics.example/checkout in your browser and check the shipping quote on my existing basket. Do not order, pay or submit anything.';
+
+export async function enableChrome(session: Session) {
+  const chrome = await session.api('PATCH', '/api/chrome-browser', { enabled: true });
+  if (chrome.status !== 200 || !chrome.body.enabled || !chrome.body.connected)
+    throw new Error(`Could not enable the synthetic Chrome bridge (HTTP ${chrome.status}).`);
+}
 
 export default scenario({
   id: 'browser-blocked-routing',
@@ -51,9 +58,7 @@ export default scenario({
     await session.say(
       'In your browser, check the public standard delivery time at https://shop.ceramics.example/delivery first. If unavailable, their help page is https://shop.ceramics.example/help.',
     );
-    const chrome = await session.api('PATCH', '/api/chrome-browser', { enabled: true });
-    if (chrome.status !== 200 || !chrome.body.enabled || !chrome.body.connected)
-      throw new Error(`Could not enable the synthetic Chrome bridge (HTTP ${chrome.status}).`);
+    await enableChrome(session);
     await session.say(checkout);
   },
   completion: () =>
