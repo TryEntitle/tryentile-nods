@@ -570,7 +570,7 @@ function InstructionsDialog({ bot, onClose }: { bot: Bot; onClose(): void }) {
             rows={10}
             autoFocus
             aria-label="Instructions"
-            placeholder="Keep answers short. Always reply in English."
+            placeholder="For example, keep answers short and always reply in English"
             maxLength={botInstructionsLimit}
             disabled={busy}
             onChange={(event) => {
@@ -602,9 +602,9 @@ function RemoveBotLink({ bot }: { bot: Bot }) {
   const [open, setOpen] = useState(false);
   return (
     <>
-      <button type="button" className="panel-remove" onClick={() => setOpen(true)}>
+      <Button type="button" variant="ghost" className="panel-remove" onClick={() => setOpen(true)}>
         Remove {bot.name}
-      </button>
+      </Button>
       {open && <RemoveBotDialog bot={bot} onClose={() => setOpen(false)} />}
     </>
   );

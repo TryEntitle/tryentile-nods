@@ -140,7 +140,12 @@ export function SearchFieldPage() {
           />
         </Cell>
         <Cell label="Disabled" wide>
-          <SearchField aria-label="Search disabled" placeholder="Search chats" disabled />
+          <SearchField
+            aria-label="Search disabled"
+            placeholder="Search chats"
+            disabled
+            onClear={() => {}}
+          />
         </Cell>
       </Grid>
     </Section>

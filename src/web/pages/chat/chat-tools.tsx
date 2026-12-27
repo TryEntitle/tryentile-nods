@@ -143,12 +143,14 @@ export function ChatTools({ enabled = true, ...items }: SearchItems & { enabled?
       >
         <DialogContent
           className="chat-search-dialog"
+          closeButton={false}
           data-analytics-private
           initialFocus={input}
           finalFocus={false}
         >
-          <DialogTitle>{mode === 'find' ? 'Search chat' : 'Commands'}</DialogTitle>
-          {failure && <Notice>{failure}</Notice>}
+          <DialogTitle className="sr-only">
+            {mode === 'find' ? 'Search chat' : 'Commands'}
+          </DialogTitle>
           {!ChatSearch || composing ? (
             <SearchField
               {...field}
@@ -174,6 +176,7 @@ export function ChatTools({ enabled = true, ...items }: SearchItems & { enabled?
               }}
             />
           )}
+          {failure && <Notice>{failure}</Notice>}
         </DialogContent>
       </Dialog>
     </>

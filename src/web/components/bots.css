@@ -2,7 +2,8 @@
   --sidebar-width: 260px;
   --bot-panel-width: 380px;
   --panel-duration: 300ms;
-  --bot-panel-duration: 250ms;
+  --bot-panel-duration: 400ms;
+  --bot-panel-ease: cubic-bezier(0.2, 0.8, 0, 1);
 }
 .sidebar {
   position: relative;
@@ -303,9 +304,6 @@
   font: inherit;
   cursor: pointer;
   pointer-events: auto;
-  transition:
-    background-color 150ms ease,
-    transform 180ms var(--ease-enter);
 }
 .chat-pill:active {
   transform: scale(0.97);
@@ -359,7 +357,7 @@
   border-left: 1px solid var(--border-faint);
   background: var(--surface-base);
   transition:
-    margin-right var(--bot-panel-duration) var(--ease-enter),
+    margin-right var(--bot-panel-duration) var(--bot-panel-ease),
     opacity 150ms var(--ease-enter);
   @starting-style {
     margin-right: calc(-1 * var(--bot-panel-width));
@@ -371,7 +369,8 @@
   opacity: 0;
 }
 .bot-panel.bot-panel-closing {
-  transition-duration: 200ms;
+  transition-duration: 250ms;
+  transition-timing-function: var(--ease-enter);
 }
 :root[data-desktop='true'] .panel-head {
   padding-top: 14px;
@@ -492,7 +491,7 @@
     width: min(var(--bot-panel-width), 100%);
     box-shadow: var(--shadow-menu);
     transition:
-      transform var(--bot-panel-duration) var(--ease-enter),
+      transform var(--bot-panel-duration) var(--bot-panel-ease),
       opacity 150ms var(--ease-enter);
     @starting-style {
       margin-right: 0;

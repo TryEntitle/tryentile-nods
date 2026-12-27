@@ -136,7 +136,7 @@ export function ChromeBrowserSettings({
       >
         <Switch
           checked={data.enabled}
-          disabled={busy}
+          readOnly={busy}
           aria-label="Use your Chrome"
           onCheckedChange={(enabled) => void change({ enabled })}
         />

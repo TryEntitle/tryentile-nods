@@ -1599,7 +1599,6 @@ export const MessageBubble = memo(function MessageBubble({
             ref={menuPopup}
             finalFocus={() => !switchingPanel.current && menuTrigger.current}
             label="Message actions"
-            className="chat-message-menu"
             anchor={(panel?.kind === 'menu' && panel.anchor) || menuTrigger}
             align="start"
             sideOffset={0}

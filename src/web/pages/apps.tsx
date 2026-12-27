@@ -30,7 +30,7 @@ import {
   appConnectionAnalytics,
   captureAnalytics,
 } from '../lib/analytics';
-import { Button } from '../ui/button';
+import { Button, buttonVariants } from '../ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '../ui/dialog';
 import { Loading } from '../ui/loading';
 import { Notice } from '../ui/notice';
@@ -704,6 +704,8 @@ export function Apps({
               />
               <Select
                 multiple
+                plain
+                className={buttonVariants({ variant: 'ghost' })}
                 aria-label="Categories"
                 placeholder="Categories"
                 icon={<FilterIcon aria-hidden="true" />}

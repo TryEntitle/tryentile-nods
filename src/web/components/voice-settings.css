@@ -96,9 +96,6 @@
   font-size: var(--font-size-caption);
   line-height: 1.4;
 }
-.voice-choice-menu .voice-choice[aria-checked='true'] {
-  color: var(--accent);
-}
 .voice-choice-menu .voice-sample {
   background: transparent;
 }

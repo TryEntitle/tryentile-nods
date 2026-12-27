@@ -17,9 +17,6 @@
   gap: 12px;
   margin-bottom: var(--secondary-section-gap);
 }
-.page-header-search input::-webkit-search-cancel-button {
-  -webkit-appearance: none;
-}
 .app-category-filters {
   display: flex;
   flex-wrap: wrap;

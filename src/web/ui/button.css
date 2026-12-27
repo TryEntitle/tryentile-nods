@@ -42,7 +42,7 @@
   background: var(--fill);
   color: var(--control-foreground);
 }
-.button-secondary:hover:not([data-disabled]) {
+.button-secondary:is(:hover, :where([aria-haspopup][aria-expanded='true'])):not([data-disabled]) {
   background: var(--fill-hover);
   color: var(--color-text);
 }
@@ -50,7 +50,7 @@
   background: transparent;
   color: var(--color-text-tertiary);
 }
-.button-ghost:hover:not([data-disabled]) {
+.button-ghost:is(:hover, :where([aria-haspopup][aria-expanded='true'])):not([data-disabled]) {
   background: var(--fill-hover);
   color: var(--color-text);
 }

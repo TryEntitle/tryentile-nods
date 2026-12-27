@@ -20,7 +20,7 @@ import {
   PaperclipIcon,
   XIcon,
   ArrowBendUpLeftIcon,
-  StopIcon,
+  StopFillIcon,
   MicrophoneIcon,
   CircleNotchIcon,
   WarningCircleIcon,
@@ -112,6 +112,8 @@ interface ComposerProps {
   onAttachmentHandled?(id: string): void;
 }
 
+const stopGuardMs = 1000;
+
 export const Composer = forwardRef<ComposerHandle, ComposerProps>(function Composer(
   {
     active = true,
@@ -189,6 +191,7 @@ export const Composer = forwardRef<ComposerHandle, ComposerProps>(function Compo
   const [error, setError] = useState('');
   const fileInput = useRef<HTMLInputElement>(null);
   const sendButton = useRef<HTMLButtonElement>(null);
+  const stopShownAt = useRef(0);
   const form = useRef<HTMLFormElement>(null);
   const mounted = useRef(true);
   const attachmentValues = useRef<DraftAttachment[]>([]);
@@ -902,6 +905,9 @@ export const Composer = forwardRef<ComposerHandle, ComposerProps>(function Compo
   const hasRecording = recorder.phase !== 'idle';
   const lengthError = text.length > messageTextLimit ? messageTooLongError : '';
   const showStop = Boolean(onStop && !text.trim() && !attachments.length && !hasRecording);
+  useLayoutEffect(() => {
+    if (showStop) stopShownAt.current = performance.now();
+  }, [showStop]);
   function releaseRecording() {
     const press = recordingPress.current;
     recordingPress.current = null;
@@ -1088,6 +1094,19 @@ export const Composer = forwardRef<ComposerHandle, ComposerProps>(function Compo
         onSubmit={(event) => {
           event.preventDefault();
           void submit();
+        }}
+        onMouseDown={(event) => {
+          const target = event.target as Element;
+          if (
+            event.button !== 0 ||
+            event.defaultPrevented ||
+            hasRecording ||
+            !event.currentTarget.contains(target) ||
+            target.closest('.composer-editor, .composer-file, button, a, input, [role="dialog"]')
+          )
+            return;
+          event.preventDefault();
+          focus();
         }}
         onKeyDownCapture={(event) => {
           if (
@@ -1337,7 +1356,7 @@ export const Composer = forwardRef<ComposerHandle, ComposerProps>(function Compo
                 {audioFailure ? (
                   <WarningCircleIcon />
                 ) : recorder.phase === 'recording' ? (
-                  <StopIcon size="sm" />
+                  <StopFillIcon size="sm" />
                 ) : recordingPending || (preparingSpeech && audioProgress === undefined) ? (
                   <CircleNotchIcon className="spin" />
                 ) : (
@@ -1362,33 +1381,37 @@ export const Composer = forwardRef<ComposerHandle, ComposerProps>(function Compo
                   : microphoneLabel}
               </span>
             </MicrophonePicker>
-            {showStop && (
-              <span className="stop-slot">
-                <Button
-                  type="button"
-                  variant="ghost"
-                  square
-                  aria-label="Stop all work"
-                  title="Stop all work"
-                  disabled={stopping}
-                  onClick={onStop}
-                >
-                  <StopIcon />
-                </Button>
-              </span>
+            {showStop ? (
+              <Button
+                key="stop"
+                type="button"
+                variant="secondary"
+                square
+                className="stop-button"
+                aria-label="Stop all work"
+                title="Stop all work"
+                disabled={stopping}
+                onClick={() => {
+                  if (performance.now() - stopShownAt.current >= stopGuardMs) onStop?.();
+                }}
+              >
+                <StopFillIcon />
+              </Button>
+            ) : (
+              <Button
+                key="send"
+                ref={sendButton}
+                type="submit"
+                variant="brand"
+                square
+                className={`send-button${hasRecording ? ' send-audio-button' : ''}`}
+                title={sendDisabled ? undefined : sendLabel}
+                aria-label={sendLabel}
+                disabled={sendDisabled}
+              >
+                {sendingAudio ? <CircleNotchIcon className="spin" /> : <ArrowUpIcon />}
+              </Button>
             )}
-            <Button
-              ref={sendButton}
-              type="submit"
-              variant="brand"
-              square
-              className={`send-button${hasRecording ? ' send-audio-button' : ''}`}
-              title={sendDisabled ? undefined : sendLabel}
-              aria-label={sendLabel}
-              disabled={sendDisabled}
-            >
-              {sendingAudio ? <CircleNotchIcon className="spin" /> : <ArrowUpIcon />}
-            </Button>
           </div>
         </div>
       </form>

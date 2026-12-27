@@ -190,7 +190,7 @@ function AppsSettings({ computer }: { computer: ReturnType<typeof useStatus> }) 
       >
         <Switch
           checked={data.enabled}
-          disabled={busy}
+          readOnly={busy}
           aria-label={label}
           onCheckedChange={(enabled) =>
             void save(() =>

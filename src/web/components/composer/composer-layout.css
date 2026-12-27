@@ -6,9 +6,13 @@
   background: var(--composer-background);
   box-shadow: var(--shadow-composer);
   padding: 12px;
+  cursor: text;
   transition:
     border-color 200ms ease,
     box-shadow 200ms ease;
+}
+.composer.has-recording {
+  cursor: default;
 }
 .composer-tools {
   display: flex;

@@ -99,7 +99,7 @@
   background: var(--input-background);
 }
 .feedback-composer:focus-within {
-  border-color: var(--ring);
+  border-color: var(--border-active);
 }
 .feedback-dialog .feedback-editor {
   width: 100%;

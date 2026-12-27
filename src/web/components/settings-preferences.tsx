@@ -241,7 +241,8 @@ export function GeneralPreferences({
         >
           <Switch
             checked={data ? !data.proactivePaused : false}
-            disabled={!data || busy}
+            disabled={!data}
+            readOnly={busy}
             aria-labelledby={`${id}-proactive`}
             onCheckedChange={(enabled) => void save({ proactivePaused: !enabled })}
           />
@@ -279,25 +280,25 @@ export function GeneralPreferences({
         {desktop && desktopZoomAvailable() && <FontSizeControls />}
       </section>
       <section className="account-region" aria-labelledby={`${id}-date`}>
-        <header className="settings-subheading">
-          <h3 id={`${id}-date`}>Date & time</h3>
-          {format && (
-            <time
-              className="settings-date-example"
-              dateTime={example.toISOString()}
-              aria-label="Date and time example"
-            >
-              <span>{formatCalendarDate(dayKey(example, format), format)}</span>
-              <span>{formatTime(example, format)}</span>
-            </time>
-          )}
-        </header>
+        <h3 id={`${id}-date`}>Date & time</h3>
         {data && format ? (
           <>
             <SettingRow
               label="Region"
               labelId={`${id}-region`}
-              description="Date and number formatting."
+              description={
+                <>
+                  Date and number formatting.
+                  <time
+                    className="settings-date-example"
+                    dateTime={example.toISOString()}
+                    aria-label="Date and time example"
+                  >
+                    <span>{formatCalendarDate(dayKey(example, format), format)}</span>
+                    <span>{formatTime(example, format)}</span>
+                  </time>
+                </>
+              }
             >
               <Select
                 value={region}
@@ -312,11 +313,11 @@ export function GeneralPreferences({
               />
             </SettingRow>
             <SettingRow label="Clock" labelId={`${id}-clock`}>
-              <SegmentedControl
-                aria-labelledby={`${id}-clock`}
+              <Select
                 value={data.hourCycle}
                 options={clocks}
-                disabled={busy}
+                aria-labelledby={`${id}-clock`}
+                readOnly={busy}
                 onValueChange={(hourCycle) => void save({ hourCycle })}
               />
             </SettingRow>
@@ -355,7 +356,7 @@ export function GeneralPreferences({
           >
             <Switch
               checked={native.settings.launchAtLogin}
-              disabled={native.busy}
+              readOnly={native.busy}
               aria-label="Open at login"
               onCheckedChange={(launchAtLogin) =>
                 void native.save({ launchAtLogin }).catch(() => {})
@@ -369,7 +370,7 @@ export function GeneralPreferences({
             >
               <Switch
                 checked={native.settings.keepAwake}
-                disabled={native.busy}
+                readOnly={native.busy}
                 aria-label="Keep this computer awake when plugged in"
                 onCheckedChange={(keepAwake) => void native.save({ keepAwake }).catch(() => {})}
               />

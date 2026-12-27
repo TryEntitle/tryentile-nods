@@ -9,6 +9,9 @@
   color: var(--color-text);
   animation: settings-appear 160ms ease;
 }
+.dialog-overlay:has(~ .settings-dialog) {
+  backdrop-filter: none;
+}
 .settings-dialog > .dialog-close {
   z-index: 2;
 }
@@ -40,7 +43,7 @@
   height: 34px;
   padding: 0 10px;
   border-radius: 8px;
-  color: var(--color-text-secondary);
+  color: var(--color-text);
   font-size: var(--font-size-body);
   text-decoration: none;
 }
@@ -62,7 +65,6 @@
 }
 .settings-nav-item[aria-current] {
   background: var(--fill-selected);
-  color: var(--color-text);
 }
 .settings-main {
   display: flex;
@@ -83,7 +85,9 @@
 .account-settings-body {
   width: 100%;
   max-width: 1080px;
-  padding: 30px 64px 36px clamp(24px, 4vw, 56px);
+  --settings-inline: clamp(24px, 4vw, 56px);
+  --settings-close-space: max(0px, 56px - var(--settings-inline));
+  padding: 30px var(--settings-inline) 36px;
   container: account-settings / inline-size;
 }
 .settings-category[hidden] {
@@ -123,7 +127,7 @@
 .settings-page .secondary-heading {
   position: absolute;
   top: 0;
-  right: 0;
+  right: var(--settings-close-space);
   min-height: 0;
   margin: 0;
 }
@@ -137,6 +141,7 @@
   grid-column: 1 / -1;
 }
 .settings-data-sharing {
+  margin-right: var(--settings-close-space);
   font-size: var(--font-size-body);
 }
 .account-settings-body .notice {
@@ -149,25 +154,11 @@
   gap: 8px;
   margin-top: 16px;
 }
-.settings-subheading {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 16px;
-}
-.settings-subheading > h3 {
-  margin: 0;
-}
 .settings-date-example {
-  display: inline-flex;
-  gap: 12px;
-  color: var(--color-text-tertiary);
-  font-size: var(--font-size-caption);
+  display: flex;
+  gap: 8px;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
-}
-.settings-date-example span:last-child {
-  color: var(--color-text);
 }
 .account-quiet-times {
   display: grid;
@@ -271,6 +262,9 @@
   }
 }
 @media (max-width: 760px) {
+  .account-settings-body {
+    --settings-close-space: 0px;
+  }
   .dialog-content.settings-dialog {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto minmax(0, 1fr);
@@ -312,12 +306,7 @@
 }
 @media (max-width: 900px) {
   .account-settings-body {
-    padding-left: 28px;
-  }
-}
-@media (max-width: 760px) {
-  .account-settings-body {
-    padding-right: 28px;
+    --settings-inline: 28px;
   }
 }
 @media (max-width: 640px) {
@@ -332,10 +321,6 @@
     padding: 10px 14px;
     gap: 8px;
     flex-wrap: wrap;
-  }
-  .settings-subheading {
-    flex-wrap: wrap;
-    gap: 6px;
   }
 }
 @container account-settings (max-width: 400px) {

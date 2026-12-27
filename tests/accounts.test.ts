@@ -9167,6 +9167,7 @@ test('browser notification settings recover a reset permission only after an exp
   assert.ok(control);
   assert.equal(control.getAttribute('aria-checked'), 'false');
   assert.equal(control.disabled, false);
+  assert.equal(control.getAttribute('aria-readonly'), null);
   assert.equal(f.permissionRequests(), 0);
   assert.equal(browserNotificationStatus(f.owner()).enabled, false);
   assert.equal(browserNotificationStatus(f.owner()).choice, 'disabled');
@@ -9184,24 +9185,26 @@ test('browser notification settings recover a reset permission only after an exp
   await f.act(async () => control.click());
   assert.equal(f.permissionRequests(), 1);
   assert.equal(control.getAttribute('aria-checked'), 'false');
-  assert.equal(control.disabled, true);
+  assert.equal(control.getAttribute('aria-readonly'), 'true');
   assert.equal(f.notifications.length, 1);
   await f.act(async () => f.window.dispatchEvent(new f.window.Event('focus')));
   assert.equal(f.permissionRequests(), 1);
-  assert.equal(control.disabled, true);
+  assert.equal(control.getAttribute('aria-readonly'), 'true');
   await f.act(async () => answer('default'));
   assert.equal(browserNotificationStatus(f.owner()).enabled, false);
   assert.equal(control.getAttribute('aria-checked'), 'false');
   assert.equal(control.disabled, false);
+  assert.equal(control.getAttribute('aria-readonly'), null);
   assert.ok(f.document.querySelector('[role="alert"]'));
   await f.act(async () => control.click());
   assert.equal(f.permissionRequests(), 2);
   assert.equal(control.getAttribute('aria-checked'), 'false');
-  assert.equal(control.disabled, true);
+  assert.equal(control.getAttribute('aria-readonly'), 'true');
   await f.act(async () => answer('granted'));
   assert.equal(browserNotificationStatus(f.owner()).enabled, true);
   assert.equal(control.getAttribute('aria-checked'), 'true');
   assert.equal(control.disabled, false);
+  assert.equal(control.getAttribute('aria-readonly'), null);
   assert.equal(f.notifications.length, 2);
   assert.equal(f.document.querySelector('[role="alert"]'), null);
   const testAction = [...f.document.querySelectorAll('button')].find(

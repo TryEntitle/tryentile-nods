@@ -288,9 +288,8 @@ export function PauseSwitch({ schedule, change }: { schedule: Schedule; change: 
       <Switch
         checked={schedule.enabled}
         aria-label={`${schedule.title} active`}
-        disabled={
-          change.busy || change.uncertain || (!schedule.enabled && schedule.needsInstruction)
-        }
+        disabled={change.uncertain || (!schedule.enabled && schedule.needsInstruction)}
+        readOnly={change.busy}
         onCheckedChange={() =>
           void change.apply(
             { enabled: !schedule.enabled, expectedRevision: schedule.revision },

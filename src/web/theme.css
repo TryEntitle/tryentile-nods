@@ -64,7 +64,7 @@
   --control-foreground: var(--color-text);
   --input-background: var(--surface-raised);
   --switch-off: var(--gray-25);
-  --switch-on-accent: 70%;
+  --switch-on-shift: -0.04;
   --switch-thumb: var(--white);
   --ring: var(--pink-70);
   --focus-border: color-mix(in srgb, var(--brand) 55%, var(--border));
@@ -182,7 +182,7 @@
   --chat-sent-foreground: var(--white);
   --input-background: var(--surface-base);
   --switch-off: var(--gray-60);
-  --switch-on-accent: 100%;
+  --switch-on-shift: 0;
   --switch-thumb: var(--black);
   --ring: var(--brand-pink);
   --selection: var(--pink-80);

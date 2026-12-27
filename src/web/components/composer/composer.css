@@ -9,12 +9,12 @@
 .composer-left .button {
   color: var(--color-text-tertiary);
 }
+.button.stop-button {
+  color: var(--color-text);
+}
 .button.send-button {
   border: 0;
   box-shadow: 0 1px 2px color-mix(in srgb, var(--black) 12%, transparent);
-  transition:
-    background 140ms,
-    transform 140ms;
 }
 .button.send-button:active:not([data-disabled]) {
   background: var(--brand-pressed);
@@ -27,9 +27,6 @@
   opacity: 1;
 }
 @media (prefers-reduced-motion: reduce) {
-  .button.send-button {
-    transition: background 140ms;
-  }
   .button.send-button:active:not([data-disabled]) {
     transform: none;
   }
@@ -214,12 +211,6 @@
     opacity: 0.5;
     animation: none;
   }
-}
-.stop-slot {
-  display: inline-flex;
-  width: var(--size-control);
-  min-width: var(--size-control);
-  height: var(--size-control);
 }
 .record-button {
   position: relative;

@@ -3304,11 +3304,7 @@ export function Chat({
               )}
             </div>
           )}
-          <div
-            className="chat-bottom-fade"
-            data-away={Boolean(away) || undefined}
-            aria-hidden="true"
-          />
+          <div className="chat-bottom-fade" aria-hidden="true" />
           {replyNotice && (
             <Notice kind="info" onDismiss={() => setReplyNotice('')}>
               {replyNotice}

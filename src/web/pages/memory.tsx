@@ -1067,13 +1067,13 @@ function ImportSkill({
             {usable.length > 0 && (
               <Field label="Skills on this computer">
                 {usable.length > 8 && (
-                  <input
-                    className="input"
+                  <SearchField
                     type="search"
                     placeholder="Search"
                     aria-label="Search skills on this computer"
                     value={query}
                     onChange={(event) => setQuery(event.target.value)}
+                    onClear={() => setQuery('')}
                   />
                 )}
                 <div
@@ -2090,6 +2090,7 @@ export function Memory({
       aria-label={skillsSection ? 'Search skills' : 'Search memory'}
       disabled={locked}
       onChange={(event) => setQuery(event.target.value)}
+      onClear={() => setQuery('')}
     />
   );
   const inArchive = stage === 'archive';
@@ -2110,7 +2111,7 @@ export function Memory({
             >
               <Switch
                 checked={view.saving}
-                disabled={saving > 0}
+                readOnly={saving > 0}
                 aria-label="Save memories from chats"
                 onCheckedChange={(saving) => void setting({ saving })}
               />
@@ -2121,7 +2122,7 @@ export function Memory({
             >
               <Switch
                 checked={view.sensitive}
-                disabled={saving > 0}
+                readOnly={saving > 0}
                 aria-label="Include sensitive topics"
                 onCheckedChange={(sensitive) => void setting({ sensitive })}
               />

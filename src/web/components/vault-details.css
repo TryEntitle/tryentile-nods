@@ -80,9 +80,6 @@
   color: var(--color-text-tertiary);
   font-size: var(--font-size-body);
 }
-.action-menu-surface.vault-new-menu {
-  width: 210px;
-}
 
 .vault-surface {
   position: relative;

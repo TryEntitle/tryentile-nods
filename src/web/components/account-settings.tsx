@@ -312,7 +312,8 @@ export function AccountSettings({
                       >
                         <Switch
                           checked={native.settings?.notifications ?? false}
-                          disabled={native.busy || !native.settings}
+                          disabled={!native.settings}
+                          readOnly={native.busy}
                           aria-label="Notifications"
                           onCheckedChange={(notifications) =>
                             void native.save({ notifications }).catch(() => {})
@@ -322,9 +323,8 @@ export function AccountSettings({
                       <SettingRow label="Play a sound">
                         <Switch
                           checked={native.settings?.notificationSound ?? false}
-                          disabled={
-                            native.busy || !native.settings || !native.settings.notifications
-                          }
+                          disabled={!native.settings?.notifications}
+                          readOnly={native.busy}
                           aria-label="Play a sound"
                           onCheckedChange={(notificationSound) =>
                             void native.save({ notificationSound }).catch(() => {})
@@ -441,7 +441,7 @@ export function AccountSettings({
                     >
                       <Switch
                         checked={account.usageData}
-                        disabled={account.saving}
+                        readOnly={account.saving}
                         aria-label="Share usage data"
                         onCheckedChange={(usageData) => {
                           setPrivacyError('');
@@ -460,7 +460,7 @@ export function AccountSettings({
                       >
                         <Switch
                           checked={account.traces}
-                          disabled={account.saving}
+                          readOnly={account.saving}
                           aria-label="Share conversation traces"
                           onCheckedChange={(traces) => {
                             setPrivacyError('');

@@ -99,7 +99,7 @@
 
 .clay-dialog-name-input:focus {
   outline: none;
-  border-color: var(--accent);
+  border-color: var(--border-active);
   background: var(--surface-raised);
 }
 

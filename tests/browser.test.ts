@@ -8664,12 +8664,13 @@ describe('interface components', { concurrency: interfaceLanes }, () => {
         assert.equal(microphoneRequests.length, 0);
         assert.ok(document.querySelector('[aria-label="Record an audio message"]'));
         await act(async () => new Promise((resolve) => setTimeout(resolve, 600)));
-        await act(async () => document.querySelector('.send-button').click());
+        assert.equal(document.querySelector('[aria-label="Send message"]'), null);
+        await click('Stop all work');
         assert.equal(workStops, 0);
         assert.equal(sends.length, 3);
+        await act(async () => new Promise((resolve) => setTimeout(resolve, 600)));
         await click('Stop all work');
         assert.equal(workStops, 1);
-        assert.equal(document.querySelector('[aria-label="Send message"]').disabled, true);
         await act(async () => replaceText('Keep this synthetic draft'));
         assert.equal(document.querySelector('[aria-label="Stop all work"]'), null);
         assert.equal(document.querySelector('[aria-label="Send message"]').disabled, false);
@@ -11111,6 +11112,7 @@ describe('interface components', { concurrency: interfaceLanes }, () => {
         assert.equal(document.querySelector('.thinking .sr-only')?.textContent, 'Working…');
         const stop = document.querySelector('[aria-label="Stop all work"]');
         assert.ok(stop && !stop.disabled);
+        await act(async () => new Promise(resolve => setTimeout(resolve, 1050)));
         await act(async () => stop.click());
         assert.equal(stops, 1);
         const quiet = new Date(Date.now() - 150_000).toISOString();
@@ -11677,6 +11679,11 @@ describe('interface components', { concurrency: interfaceLanes }, () => {
         await act(async () => element.click());
         await settle();
       };
+      const chooseClock = async label => {
+        await click(document.querySelector('[role="combobox"][aria-labelledby$="-clock"]'));
+        await click([...document.querySelectorAll('[role="option"]')]
+          .find(option => option.textContent.trim() === label));
+      };
       const field = label => [...document.querySelectorAll('.account-quiet-times label')]
         .find(item => item.textContent === label)?.control;
       const time = label => field(label)?.value.replace(/\s+/g, ' ').toUpperCase();
@@ -11718,7 +11725,7 @@ describe('interface components', { concurrency: interfaceLanes }, () => {
         await type('From', '21:35', 'Enter');
         await save();
         assert.equal(preferences.quietStart, '21:35');
-        await click(button('12-hour'));
+        await chooseClock('12-hour');
         assert.equal(preferences.hourCycle, 'h12');
         assert.equal(time('From'), '9:35 PM');
         assert.equal(time('Until'), '8:00 AM');
@@ -11766,9 +11773,9 @@ describe('interface components', { concurrency: interfaceLanes }, () => {
         assert.equal(time('From'), chosen);
         assert.notEqual(preferences.quietStart, '06:15');
         await paste('From', '22:00');
-        await click(button('24-hour'));
+        await chooseClock('24-hour');
         assert.equal(time('From'), '22:00');
-        await click(button('Automatic'));
+        await chooseClock('Automatic');
         assert.equal(time('Until'), '00:00');
         await replacePreferences({ locale: 'en-US' });
         assert.equal(time('From'), '10:00 PM');

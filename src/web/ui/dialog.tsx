@@ -16,18 +16,24 @@ export const AlertDialogTrigger = AlertDialogPrimitive.Trigger;
 export function DialogContent({
   className,
   children,
+  closeButton = true,
   ...props
-}: Omit<DialogPrimitive.Popup.Props, 'className'> & { className?: string }) {
+}: Omit<DialogPrimitive.Popup.Props, 'className'> & {
+  className?: string;
+  closeButton?: boolean;
+}) {
   return (
     <DialogPrimitive.Portal className="dialog-portal">
       <DialogPrimitive.Backdrop className="dialog-overlay" forceRender />
       <DialogPrimitive.Popup {...props} className={cn('dialog-content', className)}>
         {children}
-        <DialogPrimitive.Close
-          render={<Button variant="ghost" square className="dialog-close" aria-label="Close" />}
-        >
-          <XIcon />
-        </DialogPrimitive.Close>
+        {closeButton && (
+          <DialogPrimitive.Close
+            render={<Button variant="ghost" square className="dialog-close" aria-label="Close" />}
+          >
+            <XIcon />
+          </DialogPrimitive.Close>
+        )}
       </DialogPrimitive.Popup>
     </DialogPrimitive.Portal>
   );

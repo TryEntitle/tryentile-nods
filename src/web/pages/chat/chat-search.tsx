@@ -119,6 +119,7 @@ export default function ChatSearch({
           {
             id: 'reuse',
             label: 'Use selected file in message',
+            kind: 'Action',
             action: (capture: ReturnType<typeof analyticsForCurrentSession>) =>
               reuseFile(selectedFile, 'commands', capture),
           },
@@ -127,34 +128,41 @@ export default function ChatSearch({
     {
       id: 'new-bot',
       label: 'New nod',
+      kind: 'Action',
       action: () => newBot('commands'),
     },
     ...bots
       .filter((bot) => bot.id !== botId)
       .map((bot) => ({
         id: `bot:${bot.id}`,
-        label: `Open ${bot.name}`,
+        label: bot.name,
+        kind: 'Nod',
         action: () => navigate(botPath(bot.id)),
       })),
     ...sidebarItems.map((item) => ({
       id: item.path,
-      label: `Open ${item.label}`,
+      label: item.label,
+      kind: 'Page',
       action: () => navigate(item.path),
     })),
     ...files.map((file) => ({
       id: file.id,
-      label: `Preview ${file.name}`,
+      label: file.name,
+      kind: 'File',
       action: () => drawer.open(file.id),
     })),
     ...tasks
       .filter((task) => task.messageId)
       .map((task) => ({
         id: task.id,
-        label: `Go to ${task.title}`,
+        label: task.title,
+        kind: 'Task',
         action: () => focusMessage(task.messageId!, botId),
       })),
   ]
-    .filter((item) => item.label.toLocaleLowerCase().includes(query.toLocaleLowerCase()))
+    .filter((item) =>
+      `${item.label} ${item.kind}`.toLocaleLowerCase().includes(trimmedQuery.toLocaleLowerCase()),
+    )
     .slice(0, 30);
   const entries =
     mode === 'find'
@@ -180,25 +188,25 @@ export default function ChatSearch({
   }
   return (
     <>
-      <Autocomplete.Root inline open={opened} filter={null} value={query} onValueChange={setQuery}>
+      <Autocomplete.Root
+        inline
+        open={opened}
+        items={entries.map((entry) => entry.id)}
+        filter={null}
+        autoHighlight="always"
+        keepHighlight
+        value={query}
+        onValueChange={setQuery}
+      >
         <Autocomplete.Input
           ref={input}
           render={<SearchField onClear={() => setQuery('')} />}
           {...field}
           aria-describedby={`${id}-keys`}
           onKeyDown={(event) => {
-            if (
-              event.key !== 'Enter' ||
-              event.nativeEvent.isComposing ||
-              event.altKey ||
-              event.ctrlKey ||
-              event.metaKey ||
-              event.currentTarget.hasAttribute('aria-activedescendant')
-            )
-              return;
+            if (event.key !== ' ' || query) return;
             event.preventDefault();
             event.preventBaseUIHandler();
-            choose(0);
           }}
         />
         <div className="chat-tool-results" aria-busy={loading}>
@@ -240,7 +248,9 @@ export default function ChatSearch({
                       </span>
                     </>
                   ) : 'label' in entry ? (
-                    entry.label
+                    <span className="chat-command">
+                      <span>{entry.label}</span> <small>{entry.kind}</small>
+                    </span>
                   ) : null}
                 </Autocomplete.Item>
               );

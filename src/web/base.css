@@ -17,7 +17,6 @@
   --page-top: 24px;
   --shell-heading-height: 44px;
   font-optical-sizing: auto;
-  font-feature-settings: 'liga' 1;
   -webkit-font-smoothing: antialiased;
 }
 * {
@@ -42,10 +41,6 @@ a {
 }
 button {
   cursor: pointer;
-  transition:
-    background 140ms,
-    color 140ms,
-    border-color 140ms;
 }
 button:disabled {
   cursor: not-allowed;

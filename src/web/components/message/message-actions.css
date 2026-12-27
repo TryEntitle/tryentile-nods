@@ -74,7 +74,7 @@
 .message-actions {
   position: absolute;
   z-index: 2;
-  bottom: 2px;
+  bottom: 7px;
   left: 100%;
   display: flex;
   align-items: center;
@@ -96,9 +96,6 @@
   background: transparent;
   color: var(--color-text-tertiary);
   cursor: pointer;
-  transition:
-    background 110ms,
-    color 110ms;
 }
 
 .message-row:hover .message-actions,
@@ -182,9 +179,6 @@ button.reaction-pin:hover:not(:disabled) {
 .reaction-pin:focus-visible {
   outline: 2px solid var(--ring);
   outline-offset: 2px;
-}
-.action-menu-surface.chat-message-menu {
-  width: min(188px, calc(100vw - 16px));
 }
 .button.selection-reply {
   gap: 6px;

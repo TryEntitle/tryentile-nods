@@ -320,6 +320,7 @@ export function Artifacts({
             placeholder="Search"
             aria-label="Search by title"
             onChange={(event) => setQuery(event.target.value)}
+            onClear={() => setQuery('')}
           />
         </PageHeader>
         <div className="content-page secondary-page artifacts-page">

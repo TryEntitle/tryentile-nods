@@ -15,14 +15,18 @@
   flex-direction: column;
   width: min(620px, calc(100vw - 32px));
   height: min(560px, calc(var(--dialog-viewport-height) - 40px));
-  padding: 24px;
+  padding: 0;
   overflow: hidden;
-}
-.chat-search-dialog h2 {
-  flex: none;
-  margin: 0 32px 20px 0;
-  font-size: var(--font-size-title);
 }
 .chat-search-dialog > .search-field {
   flex: none;
+  margin: 12px;
+}
+.chat-search-dialog > .search-field > .input {
+  border: 0;
+  background: none;
+}
+.chat-search-dialog > .notice {
+  flex: none;
+  margin: 0 12px 12px;
 }

@@ -1,4 +1,13 @@
+.message-user + .message-assistant,
+.message-assistant + .message-user {
+  margin-top: 4px;
+}
 .message-grouped {
+  margin-top: -8px;
+}
+.message-grouped:has(.action-card, .message-presentation, .message-attachments, .task-cards),
+.message:has(.action-card, .message-presentation, .message-attachments, .task-cards)
+  + .message-grouped {
   margin-top: -4px;
 }
 .message-content.bot-tone .message-body {

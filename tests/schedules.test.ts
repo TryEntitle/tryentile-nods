@@ -3339,6 +3339,12 @@ test('scheduled controls reconcile pause and delete after a client timeout', asy
     assert.ok(button);
     await act(async () => button.click());
   };
+  const switchState = () => {
+    const control = dom.window.document.querySelector<HTMLButtonElement>('[role="switch"]');
+    assert.ok(control);
+    if (control.disabled) return 'disabled';
+    return control.getAttribute('aria-readonly') === 'true' ? 'saving' : 'ready';
+  };
   const release = async () => {
     const commit = heldMutations.shift();
     assert.ok(commit);
@@ -3354,24 +3360,13 @@ test('scheduled controls reconcile pause and delete after a client timeout', asy
     }
   };
   await click('[role="switch"]');
-  assert.equal(
-    dom.window.document.querySelector('[role="switch"]')?.hasAttribute('disabled'),
-    true,
-  );
-  await waitFor(
-    () =>
-      mutations.length === 1 &&
-      dom.window.document.querySelector('[role="switch"]')?.hasAttribute('disabled') === false,
-    'initial pause',
-  );
+  assert.equal(switchState(), 'saving');
+  await waitFor(() => mutations.length === 1 && switchState() === 'ready', 'initial pause');
   assert.match(
     dom.window.document.querySelector('.plan-toast')?.textContent ?? '',
     /Paused Delayed schedule/,
   );
-  assert.equal(
-    dom.window.document.querySelector('[role="switch"]')?.hasAttribute('disabled'),
-    false,
-  );
+  assert.equal(switchState(), 'ready');
   await click('button[aria-label="Delete schedule Delayed schedule"]');
   await click('.delete-plan-actions button.button-destructive');
   assert.match(
@@ -3389,15 +3384,9 @@ test('scheduled controls reconcile pause and delete after a client timeout', asy
   finishAfterAbort = true;
   const beforeReads = reads;
   await click('[role="switch"]');
-  assert.equal(
-    dom.window.document.querySelector('[role="switch"]')?.hasAttribute('disabled'),
-    true,
-  );
+  assert.equal(switchState(), 'saving');
   await waitFor(
-    () =>
-      current?.enabled === false &&
-      reads > beforeReads &&
-      dom.window.document.querySelector('[role="switch"]')?.hasAttribute('disabled') === false,
+    () => current?.enabled === false && reads > beforeReads && switchState() === 'ready',
     'pause after client timeout',
   );
   assert.equal(current.enabled, false);
@@ -3405,10 +3394,7 @@ test('scheduled controls reconcile pause and delete after a client timeout', asy
     dom.window.document.querySelector('.plan-toast')?.textContent ?? '',
     /Paused Delayed schedule/,
   );
-  assert.equal(
-    dom.window.document.querySelector('[role="switch"]')?.hasAttribute('disabled'),
-    false,
-  );
+  assert.equal(switchState(), 'ready');
   assert.ok(reads > beforeReads);
   assert.deepEqual(mutations, ['PATCH', 'DELETE', 'PATCH']);
   await click('button[aria-label="Delete schedule Delayed schedule"]');
@@ -3462,10 +3448,7 @@ test('scheduled controls reconcile pause and delete after a client timeout', asy
         ?.textContent?.includes('may still finish') === true,
     'unresolved pause',
   );
-  assert.equal(
-    dom.window.document.querySelector('[role="switch"]')?.hasAttribute('disabled'),
-    true,
-  );
+  assert.equal(switchState(), 'disabled');
   assert.equal(buttonByText('Try again'), undefined);
   assert.equal(current, schedule);
   assert.equal(attempts.filter((method) => method === 'PATCH').length, 3);
@@ -3474,17 +3457,9 @@ test('scheduled controls reconcile pause and delete after a client timeout', asy
   assert.ok(dom.window.document.querySelector('[role="switch"]')?.hasAttribute('disabled'));
   mutationDelay = 650;
   await clickButton('Try again');
-  await waitFor(
-    () =>
-      current?.enabled === false &&
-      dom.window.document.querySelector('[role="switch"]')?.hasAttribute('disabled') === false,
-    'retried pause',
-  );
+  await waitFor(() => current?.enabled === false && switchState() === 'ready', 'retried pause');
   assert.equal(current.enabled, false);
-  assert.equal(
-    dom.window.document.querySelector('[role="switch"]')?.hasAttribute('disabled'),
-    false,
-  );
+  assert.equal(switchState(), 'ready');
   await release();
   assert.deepEqual(mutations, ['PATCH', 'DELETE', 'PATCH', 'DELETE', 'DELETE', 'PATCH']);
   assert.equal(attempts.filter((method) => method === 'PATCH').length, 4);

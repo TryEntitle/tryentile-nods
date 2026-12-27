@@ -100,6 +100,8 @@ Borders mix `--base` with transparency, so the same border reads correctly on th
 
 In a bot's chat, `.app-shell` carries `data-tone` with its 3D avatar's color, and `src/web/tones.css` derives the accent, brand, sent-bubble, selection, focus and pink chart variables from it, while the page, background and primary button colors stay neutral. So a chat element follows the bot's color only if it uses these variables: never write `--brand-pink`, a `--pink-*` step or a pink hex in chat UI. Color text and icons with `--accent`, not `--brand`, which is a fill and is too light for text in several avatar colors.
 
+A focused text field shows only a stronger 1 px border, `--border-active`, with no halo. Selects use it for keyboard focus and while open. The chat composer keeps its own softer focus style.
+
 Use black text on brand pink. Brand pink text doesn't have enough contrast on a light surface, so light-theme accent text and keyboard focus use deep pink, `--pink-70`.
 
 A text link takes the color of the text around it and has a soft underline that gets stronger on hover. `src/web/ui/text-link.css` gives this to every `<a>` without a class. Add `text-link` to a link that needs its own class, or to a button that reads as a link. Don't set a link's color or underline in a page's CSS.
@@ -128,6 +130,7 @@ Native charts use the [brand's pink and neutral palette](https://guidelines.n8n.
 | `destructive`          | Red                           | Deleting, removing and disconnecting                         |
 
 - Use `brand` sparingly: at most one in a view, and none in Settings or ordinary dialogs.
+- A `secondary` or `ghost` button keeps its hover look while the menu or popover it opens is showing.
 - A button that draws its own fill uses `--primary`. `--brand` also marks selection, progress and focus.
 
 ## Control sizes
@@ -201,21 +204,21 @@ Leave 8 px before a file preview that follows reply text or an action card in th
 | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Icon set           | Nod's own icons, and a few copied from [Phosphor](https://phosphoricons.com) for n8n workflows. All come from `src/web/ui/icons.tsx` with Phosphor's names, such as `TrashIcon` |
 | Icon sizes         | Only the named sizes below. Page titles have no icon                                                                                                                            |
-| Icon style         | Outline, with no fills; neutral color, pink for selected navigation, state colors on status icons                                                                               |
+| Icon style         | Outline, with no fills except the composer's stop square; neutral color, pink for selected navigation, state colors on status icons                                             |
 | Connected services | Logos keep their official colors                                                                                                                                                |
 | Dot grid           | 24 px, only on the sign-in story and the empty conversation. Never in messages, tables, forms, app lists or Settings.                                                           |
 
 An icon's `size` takes a name, not a number. The names live in `src/web/ui/icon-scale.ts`, and service and model logos use them too.
 
-| Size  | Pixels | Use for                                                                                                                                     |
-| ----- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| `xs`  | 12     | Marks inside a small control or a line of small text                                                                                        |
-| `sm`  | 14     | Small buttons, carets, inline details and compact rows                                                                                      |
-| `nav` | 16     | Links in the app sidebar and the Settings sidebar, chat header and message buttons, search fields, and edit icons in Settings and schedules |
-| `md`  | 20     | Buttons, menus, rows and card headings. The default, so leave `size` out                                                                    |
-| `lg`  | 24     | Service logos and attachments                                                                                                               |
-| `xl`  | 32     | Empty states and file previews                                                                                                              |
-| `2xl` | 48     | One large mark, such as a finished setup                                                                                                    |
+| Size  | Pixels | Use for                                                                                                                                                             |
+| ----- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `xs`  | 12     | Marks inside a small control or a line of small text                                                                                                                |
+| `sm`  | 14     | Small buttons, carets, inline details and compact rows                                                                                                              |
+| `nav` | 16     | Links in the app sidebar and the Settings sidebar, chat header and message buttons, search fields, checks in action menus, and edit icons in Settings and schedules |
+| `md`  | 20     | Buttons, menus, rows and card headings. The default, so leave `size` out                                                                                            |
+| `lg`  | 24     | Service logos and attachments                                                                                                                                       |
+| `xl`  | 32     | Empty states and file previews                                                                                                                                      |
+| `2xl` | 48     | One large mark, such as a finished setup                                                                                                                            |
 
 Icons have one weight. A Nod icon is a line 1.25 wide in its 16 by 16 box, set by `nodIcon` in `src/web/ui/core-icons.tsx`. The Phosphor drawings are in `src/web/ui/phosphor-icons.ts`.
 

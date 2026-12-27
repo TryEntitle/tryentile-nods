@@ -505,7 +505,7 @@ export default function ArtifactDrawer({
               onPointerEnter={() => !current.presentation && prepareFile(current)}
               onDragStart={(event) => !current.presentation && fileDrag(event, current)}
             >
-              <FileGlyph name={current.name} mimeType={current.mimeType ?? ''} />
+              <FileGlyph name={current.name} mimeType={current.mimeType ?? ''} size="sm" />
             </span>
           </Tooltip>
           <div className="artifact-drawer-title">
