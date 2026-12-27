@@ -2,7 +2,7 @@
   min-width: 0;
 }
 .voice-settings .voice-settings-choice {
-  width: 280px;
+  width: auto;
   max-width: 100%;
   gap: 8px;
 }
@@ -20,10 +20,9 @@
 }
 .voice-settings .voice-picker-trigger {
   display: flex;
+  flex: 0 1 auto;
   align-items: center;
-  justify-content: space-between;
-  width: 100%;
-  gap: 12px;
+  gap: 8px;
   font-weight: 400;
 }
 .voice-picker-trigger > span {
