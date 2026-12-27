@@ -1804,16 +1804,6 @@ export function ModelPicker({
         {!choices.length && (
           <div className="model-picker-empty" role="status">
             <span>No matching models.</span>
-            <Button
-              type="button"
-              variant="ghost"
-              onClick={() => {
-                setSearch('');
-                searchInput.current?.focus();
-              }}
-            >
-              Clear search
-            </Button>
           </div>
         )}
       </div>
