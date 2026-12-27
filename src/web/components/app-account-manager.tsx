@@ -274,7 +274,7 @@ export function AppAccountManager({
               <div className="dialog-actions">
                 <Button
                   type="button"
-                  variant="outline"
+                  variant="secondary"
                   disabled={savingName}
                   onClick={finishRenaming}
                 >
@@ -294,7 +294,7 @@ export function AppAccountManager({
               {onRename && group && (
                 <Button
                   ref={renameButton}
-                  variant="outline"
+                  variant="secondary"
                   disabled={busy}
                   onClick={() => setNameDraft(group.service.name)}
                 >
@@ -355,7 +355,7 @@ export function AppAccountManager({
             <Button
               ref={keepAccount}
               data-keep-account
-              variant="outline"
+              variant="secondary"
               disabled={disconnecting}
               onClick={() => setSelected(undefined)}
             >

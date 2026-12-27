@@ -99,7 +99,7 @@
   color: var(--color-text);
 }
 .schedule-inactive > summary:focus-visible {
-  outline: 2px solid var(--primary);
+  outline: 2px solid var(--brand);
   outline-offset: 2px;
 }
 .schedule-inactive[open] > summary > svg {
@@ -336,7 +336,7 @@
   background: var(--fill-selected);
 }
 .schedule-run-line:focus-visible {
-  outline: 2px solid var(--primary);
+  outline: 2px solid var(--brand);
   outline-offset: -2px;
 }
 .schedule-run-line > time {
@@ -492,7 +492,7 @@ button.task-status[data-status='needs_you']:hover,
   cursor: pointer;
 }
 .task-preview-head:focus-visible {
-  outline: 2px solid var(--primary);
+  outline: 2px solid var(--brand);
   outline-offset: -2px;
 }
 .task-preview-heading {

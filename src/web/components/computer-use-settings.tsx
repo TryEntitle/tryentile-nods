@@ -118,7 +118,7 @@ export function ComputerUseSettings({ hidden, titleId }: { hidden: boolean; titl
             description="Nod can use your apps and Chrome only from the Nod desktop app."
           >
             <ButtonLink
-              variant="outline"
+              variant="secondary"
               href="https://nod.n8n.io/docs/get-started/install-desktop/"
               target="_blank"
               rel="noreferrer"
@@ -144,7 +144,7 @@ function AppsSettings({ computer }: { computer: ReturnType<typeof useStatus> }) 
     return loadError ? (
       <section className="account-region">
         <Notice>{loadError}</Notice>
-        <Button variant="outline" onClick={() => void refresh()}>
+        <Button variant="secondary" onClick={() => void refresh()}>
           Try again
         </Button>
       </section>
@@ -155,7 +155,7 @@ function AppsSettings({ computer }: { computer: ReturnType<typeof useStatus> }) 
   const label = mac ? 'Use apps on this Mac' : 'Use apps on this computer';
   const allow = (which: 'accessibility' | 'screen', name: string) => (
     <Button
-      variant="outline"
+      variant="secondary"
       disabled={busy}
       aria-label={`Open settings for ${name}`}
       onClick={() => void save(() => post<Status>(`${path}/permission`, { which }))}

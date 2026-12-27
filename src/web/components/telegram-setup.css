@@ -30,8 +30,8 @@
 }
 
 .telegram-setup-steps > li[data-state='active'] .telegram-setup-marker {
-  background: var(--primary);
-  color: var(--primary-foreground);
+  background: var(--brand);
+  color: var(--brand-foreground);
 }
 
 .telegram-setup-steps > li[data-state='done'] .telegram-setup-marker {

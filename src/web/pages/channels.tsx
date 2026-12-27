@@ -87,7 +87,7 @@ function TelegramChat({ url }: { url: string }) {
           Open on this computer
           <ArrowSquareOutIcon aria-hidden="true" />
         </ButtonLink>
-        <Collapsible.Trigger render={<Button variant="outline" />}>
+        <Collapsible.Trigger render={<Button variant="secondary" />}>
           Scan on phone
         </Collapsible.Trigger>
       </div>
@@ -284,7 +284,7 @@ function ChannelCard({
       : null;
   const reconnect = setup?.enabled ? (
     <Button
-      variant="outline"
+      variant="secondary"
       aria-label={`Reconnect ${provider.name}`}
       disabled={busy}
       onClick={onReconnect}
@@ -326,13 +326,13 @@ function ChannelCard({
           <div className="channel-account-actions">
             {reconnect}
             {provider.id === 'telegram' && (needsDelivery || needsPairing) ? (
-              <Button variant="outline" disabled={busy} onClick={onPair}>
+              <Button variant="secondary" disabled={busy} onClick={onPair}>
                 {needsDelivery ? 'Retry connection' : 'Finish setup'}
                 <ArrowRightIcon />
               </Button>
             ) : needsDelivery ? (
               <Dialog>
-                <DialogTrigger render={<Button variant="outline" disabled={busy} />}>
+                <DialogTrigger render={<Button variant="secondary" disabled={busy} />}>
                   Finish setup
                   <ArrowRightIcon />
                 </DialogTrigger>
@@ -370,7 +370,7 @@ function ChannelCard({
         ) : (
           !comingSoon && (
             <Button
-              variant="outline"
+              variant="secondary"
               className="channel-connect"
               aria-label={`Connect ${provider.name}`}
               data-connect-channel={provider.id}
@@ -586,7 +586,7 @@ export function Channels() {
         </p>
         {(error || loadError) && !editing && <Notice>{error || loadError}</Notice>}
         {loadError && !editing && (
-          <Button variant="outline" disabled={loading || busy} onClick={() => void load()}>
+          <Button variant="secondary" disabled={loading || busy} onClick={() => void load()}>
             {loading ? 'Retrying…' : 'Retry loading'}
           </Button>
         )}
@@ -638,7 +638,7 @@ export function Channels() {
             <div className="channel-remove-actions">
               <Button
                 data-keep-channel
-                variant="outline"
+                variant="secondary"
                 disabled={busy}
                 onClick={() => setRemoving(null)}
               >
@@ -755,7 +755,7 @@ export function Channels() {
                 ) : editing === 'whatsapp' ? (
                   <div className="dialog-actions app-manage-actions">
                     <Button
-                      variant="outline"
+                      variant="secondary"
                       disabled={busy}
                       onClick={() => {
                         setFields({ connection: 'cloud' });
@@ -800,7 +800,7 @@ export function Channels() {
                   )}
                   {loadError && (
                     <Button
-                      variant="outline"
+                      variant="secondary"
                       disabled={loading || busy || resuming}
                       onClick={() => void load()}
                     >

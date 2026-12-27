@@ -33,7 +33,7 @@ class AppBoundary extends Component<
             <>
               <Button
                 ref={this.feedbackTrigger}
-                variant="outline"
+                variant="secondary"
                 onClick={() => this.setState({ feedbackOpen: true })}
               >
                 Report bug

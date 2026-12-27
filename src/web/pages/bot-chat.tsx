@@ -142,7 +142,7 @@ export function BotChat({
       {!page && failure && (
         <div className="initial-loading">
           <Notice>{failure}</Notice>
-          <Button variant="outline" onClick={() => setAttempt((value) => value + 1)}>
+          <Button variant="secondary" onClick={() => setAttempt((value) => value + 1)}>
             Try again
           </Button>
         </div>

@@ -259,7 +259,7 @@ export default function ChatSearch({
           ) : error ? (
             <div className="chat-search-state">
               <p role="alert">{error}</p>
-              <Button variant="outline" onClick={() => setAttempt((value) => value + 1)}>
+              <Button variant="secondary" onClick={() => setAttempt((value) => value + 1)}>
                 Try again
               </Button>
             </div>

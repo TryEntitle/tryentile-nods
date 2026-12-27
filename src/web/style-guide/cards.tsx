@@ -58,7 +58,7 @@ export function IntegrationCardPage() {
             name="Google Calendar"
             logo={<ServiceLogo slug="googlecalendar" size="lg" />}
             description="See and plan events on your calendar."
-            actions={<Button variant="outline">Connect</Button>}
+            actions={<Button variant="secondary">Connect</Button>}
           />
         </Cell>
         <Cell label="Connected with badge and detail" wide>
@@ -153,7 +153,7 @@ export function SettingRowPage() {
           description="Couldn’t save: 500 database unavailable."
           descriptionRole="alert"
         >
-          <Button variant="outline">Retry</Button>
+          <Button variant="secondary">Retry</Button>
         </SettingRow>
       </div>
     </Section>

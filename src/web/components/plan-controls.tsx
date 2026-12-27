@@ -279,7 +279,7 @@ export function PauseSwitch({ schedule, change }: { schedule: Schedule; change: 
             Check status
           </Button>
           {change.retryable && (
-            <Button variant="outline" disabled={change.busy} onClick={() => void change.retry()}>
+            <Button variant="secondary" disabled={change.busy} onClick={() => void change.retry()}>
               Try again
             </Button>
           )}
@@ -322,7 +322,7 @@ export function ScheduleEditor({
         render={
           <Button
             type="button"
-            variant="outline"
+            variant="secondary"
             disabled={change.busy}
             aria-label={`Edit schedule ${schedule.title}`}
           />
@@ -625,7 +625,7 @@ function ScheduleEditorForm({
                 {change.retryable && (
                   <Button
                     type="button"
-                    variant="outline"
+                    variant="secondary"
                     disabled={change.busy}
                     onClick={() =>
                       void change.retry().then((result) => {
@@ -853,7 +853,7 @@ function TaskScheduleForm({
         {uncertain && (
           <Button
             type="button"
-            variant="outline"
+            variant="secondary"
             onClick={() => {
               void pageDataCache.refresh('/api/schedules', true);
               onClose();
@@ -887,7 +887,7 @@ export function ScheduleTask({ taskId, onCreated }: { taskId: string; onCreated?
     />
   ) : (
     <div className="saved-plan-footer">
-      <Button type="button" variant="outline" onClick={() => setOpen(true)}>
+      <Button type="button" variant="secondary" onClick={() => setOpen(true)}>
         Schedule task
       </Button>
     </div>

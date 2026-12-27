@@ -177,7 +177,7 @@ export function VoicePicker({
         render={
           <Button
             type="button"
-            variant="outline"
+            variant="secondary"
             className="voice-picker-trigger"
             focusableWhenDisabled
           />

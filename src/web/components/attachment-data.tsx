@@ -446,7 +446,7 @@ function SheetView({
               <Button type="button" variant="ghost" disabled={saving} onClick={discard}>
                 Discard
               </Button>
-              <Button type="button" variant="default" disabled={saving} onClick={() => void save()}>
+              <Button type="button" disabled={saving} onClick={() => void save()}>
                 {saving ? 'Saving…' : 'Save version'}
               </Button>
             </div>

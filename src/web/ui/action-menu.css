@@ -55,7 +55,7 @@
   color: var(--accent);
 }
 .action-menu-item[data-destructive] {
-  color: var(--destructive);
+  color: var(--destructive-text);
 }
 .action-menu-item[data-destructive] > svg {
   color: inherit;

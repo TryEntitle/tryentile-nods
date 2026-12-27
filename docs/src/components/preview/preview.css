@@ -413,9 +413,9 @@
   color: var(--color-text-tertiary);
 }
 
-.np .button-primary {
-  background: var(--primary);
-  color: var(--primary-foreground);
+.np .button-brand {
+  background: var(--brand);
+  color: var(--brand-foreground);
 }
 
 .np .send-button {
@@ -625,7 +625,7 @@
 }
 
 .np .choice-card-row[data-chosen] {
-  background: color-mix(in srgb, var(--primary) 6%, transparent);
+  background: color-mix(in srgb, var(--brand) 6%, transparent);
 }
 
 .np .choice-card-badge {
@@ -646,8 +646,8 @@
 }
 
 .np .choice-card-badge[data-on] {
-  color: var(--primary-foreground);
-  background: var(--primary);
+  color: var(--brand-foreground);
+  background: var(--brand);
   box-shadow: none;
 }
 

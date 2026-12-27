@@ -17,7 +17,7 @@
     transform 140ms;
 }
 .button.send-button:active:not([data-disabled]) {
-  background: var(--primary-pressed);
+  background: var(--brand-pressed);
   transform: scale(0.96);
 }
 .button.send-button[data-disabled] {
@@ -183,7 +183,7 @@
   display: block;
   width: 35%;
   height: 100%;
-  background: var(--primary);
+  background: var(--brand);
   animation: composer-file-upload 1.4s ease-in-out infinite;
 }
 
@@ -229,7 +229,7 @@
   color: var(--accent);
 }
 .record-button.has-error {
-  color: var(--destructive);
+  color: var(--error);
 }
 .record-button-progress {
   position: absolute;

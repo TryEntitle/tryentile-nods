@@ -488,7 +488,7 @@ export function AccountSettings({
                         }
                       >
                         <Button
-                          variant="outline"
+                          variant="secondary"
                           onClick={() => {
                             setPrivacyError('');
                             const id = account.analyticsId!;

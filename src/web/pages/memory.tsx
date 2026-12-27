@@ -517,7 +517,7 @@ function NoteDetail({
               {stageLabel[note.status]}
               {note.status !== 'stated' && (
                 <Button
-                  variant="outline"
+                  variant="secondary"
                   disabled={busy || mode !== 'view'}
                   onClick={() => void run(() => onChange({ confirm: true }))}
                 >
@@ -798,7 +798,7 @@ function SkillDetail({
         mode === 'view' && (
           <div className="memory-actions">
             <Button
-              variant="outline"
+              variant="secondary"
               disabled={busy}
               onClick={() => {
                 setDescription(skill.description);
@@ -1089,7 +1089,7 @@ function ImportSkill({
                     <Button
                       key={skill.path}
                       type="button"
-                      variant="outline"
+                      variant="secondary"
                       className="memory-local-skill"
                       disabled={busy || skill.added}
                       onClick={() => review({ path: skill.path })}
@@ -1452,7 +1452,7 @@ function ImportNotes({
                   <Button
                     ref={copyButton}
                     type="button"
-                    variant="outline"
+                    variant="secondary"
                     onClick={() => void copy()}
                   >
                     {copied ? <CheckIcon aria-hidden="true" /> : <CopyIcon aria-hidden="true" />}
@@ -2142,7 +2142,7 @@ export function Memory({
               }
             >
               <Button
-                variant="outline"
+                variant="secondary"
                 disabled={locked}
                 onClick={() => {
                   setBrowsing(true);
@@ -2161,7 +2161,7 @@ export function Memory({
             >
               <Button
                 ref={importButton}
-                variant="outline"
+                variant="secondary"
                 disabled={locked}
                 onClick={() => setImporting(true)}
               >
@@ -2172,7 +2172,7 @@ export function Memory({
               label="Export memory"
               description="Download everything Nod remembers as a text file."
             >
-              <Button variant="outline" disabled={locked || exporting} onClick={exportMemory}>
+              <Button variant="secondary" disabled={locked || exporting} onClick={exportMemory}>
                 Download
               </Button>
             </SettingRow>

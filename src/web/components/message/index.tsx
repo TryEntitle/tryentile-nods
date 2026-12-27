@@ -1532,7 +1532,7 @@ export const MessageBubble = memo(function MessageBubble({
         </div>
         {onRetry && !streaming && !modelFailure && (
           <div className="message-retry">
-            <Button type="button" variant="outline" disabled={answersDisabled} onClick={onRetry}>
+            <Button type="button" variant="secondary" disabled={answersDisabled} onClick={onRetry}>
               Retry
             </Button>
           </div>
@@ -1570,7 +1570,7 @@ export const MessageBubble = memo(function MessageBubble({
             <Button
               ref={quoteButton}
               type="button"
-              variant="outline"
+              variant="secondary"
               className="selection-reply"
               style={{ position: 'fixed', ...quotePoint }}
               onMouseDown={(event) => event.preventDefault()}

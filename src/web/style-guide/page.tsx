@@ -124,7 +124,7 @@ const themes = [
 export function StyleGuide() {
   usePseudoStates();
   const hash = useHash();
-  const { id, title, source, Page } = pages.find((page) => page.id === hash) ?? pages[0];
+  const { id, title, ownHeader, Page } = pages.find((page) => page.id === hash) ?? pages[0];
   const [theme, setTheme] = useState(document.documentElement.dataset.theme ?? 'light');
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -162,16 +162,13 @@ export function StyleGuide() {
           </section>
         ))}
       </nav>
-      {source ? (
+      {ownHeader ? (
+        <Page />
+      ) : (
         <main key={id} className="gallery-main">
-          <header className="gallery-intro">
-            <h1>{title}</h1>
-            <code>{source}</code>
-          </header>
+          <h1 className="gallery-title">{title}</h1>
           <Page />
         </main>
-      ) : (
-        <Page />
       )}
     </div>
   );

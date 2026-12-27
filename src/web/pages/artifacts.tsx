@@ -376,7 +376,7 @@ export function Artifacts({
             {error ? (
               <>
                 <Notice>Your artifacts could not be loaded.</Notice>
-                <Button variant="outline" onClick={() => void refresh()}>
+                <Button variant="secondary" onClick={() => void refresh()}>
                   Try again
                 </Button>
               </>
@@ -406,7 +406,7 @@ export function Artifacts({
                 {olderFailed && <Notice>Older artifacts could not be loaded.</Notice>}
                 {next && (
                   <Button
-                    variant="outline"
+                    variant="secondary"
                     disabled={loadingOlder}
                     onClick={() => void loadOlder()}
                   >

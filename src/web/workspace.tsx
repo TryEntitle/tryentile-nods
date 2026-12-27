@@ -354,7 +354,7 @@ export default function WorkspaceView({
                       ) : error ? (
                         <div className="initial-loading">
                           <Notice>{error}</Notice>
-                          <Button variant="outline" onClick={() => void refresh()}>
+                          <Button variant="secondary" onClick={() => void refresh()}>
                             Try again
                           </Button>
                         </div>
@@ -417,7 +417,7 @@ export default function WorkspaceView({
                   !sidebarItems.some((item) => item.path === path) && (
                     <div className="empty-state">
                       <h1>This page isn’t here.</h1>
-                      <Button variant="outline" onClick={() => navigate('/')}>
+                      <Button variant="secondary" onClick={() => navigate('/')}>
                         <ArrowLeftIcon />
                         Back to chat
                       </Button>

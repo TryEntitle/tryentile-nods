@@ -76,7 +76,9 @@ export function Welcome({
             </li>
           ))}
         </ul>
-        <Button onClick={onNext}>{actionLabel}</Button>
+        <Button variant="brand" onClick={onNext}>
+          {actionLabel}
+        </Button>
       </div>
       {note && <WelcomeNote actionLabel={actionLabel} />}
     </section>

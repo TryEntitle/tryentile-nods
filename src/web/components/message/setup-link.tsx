@@ -170,7 +170,7 @@ function SetupAction({
         <span className="setup-app-name">{app?.name ?? label.replace(/^Connect\s+/i, '')}</span>
         <Button
           type="button"
-          variant="outline"
+          variant="secondary"
           data-setup={setup}
           className="setup-app-action"
           disabled={app?.available === false}

@@ -269,7 +269,7 @@ function ConnectButton({
   disabled?: boolean;
 }) {
   return (
-    <Button type="submit" variant="outline" disabled={checking || disabled}>
+    <Button type="submit" variant="secondary" disabled={checking || disabled}>
       {checking ? (saved ? 'Saving' : 'Connecting') : saved ? 'Save key' : 'Connect'}
     </Button>
   );
@@ -321,7 +321,7 @@ function Waiting({ c }: { c: Connect }) {
               data-analytics-private
               onChange={(event) => setCallback(event.target.value)}
             />
-            <Button type="submit" variant="outline" disabled={c.locked}>
+            <Button type="submit" variant="secondary" disabled={c.locked}>
               Finish
             </Button>
           </form>
@@ -631,7 +631,7 @@ function Connected({ c, onReconnect }: { c: Connect; onReconnect: () => void }) 
       )}
       {(source.status === 'loading' || missing || c.models.error) && (
         <Button
-          variant="outline"
+          variant="secondary"
           disabled={c.models.busy}
           onClick={() =>
             void c.models.change(`/api/models/connections/${source.id}/refresh`, 'POST')

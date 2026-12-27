@@ -122,12 +122,12 @@
 }
 
 .survey-scale-option:hover {
-  color: var(--primary-foreground);
-  background: var(--primary);
+  color: var(--brand-foreground);
+  background: var(--brand);
 }
 
 .survey-scale-option:active {
-  background: var(--primary-pressed);
+  background: var(--brand-pressed);
 }
 
 .survey-scale-option:focus-visible {

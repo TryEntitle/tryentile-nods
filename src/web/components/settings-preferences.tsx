@@ -419,7 +419,7 @@ export function GeneralPreferences({
         )}
         {onReplayOnboarding && (
           <SettingRow label="Onboarding">
-            <Button variant="outline" aria-label="Replay onboarding" onClick={onReplayOnboarding}>
+            <Button variant="secondary" aria-label="Replay onboarding" onClick={onReplayOnboarding}>
               Replay
             </Button>
           </SettingRow>

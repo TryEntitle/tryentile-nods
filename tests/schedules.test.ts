@@ -3444,7 +3444,7 @@ test('scheduled controls reconcile pause and delete after a client timeout', asy
   assert.deepEqual(mutations, ['PATCH', 'DELETE', 'PATCH', 'DELETE']);
   assert.equal(current, schedule);
   await release();
-  await click('.delete-plan-actions button.button-outline');
+  await click('.delete-plan-actions button.button-secondary');
   await waitFor(
     () => dom.window.document.querySelector('.delete-plan-dialog') === null,
     'confirmed late deletion',

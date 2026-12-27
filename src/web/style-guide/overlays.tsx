@@ -21,7 +21,7 @@ export function DialogPage() {
       <Grid>
         <Cell label="Dialog with form">
           <Dialog>
-            <DialogTrigger render={<Button variant="outline" />}>Open dialog</DialogTrigger>
+            <DialogTrigger render={<Button variant="secondary" />}>Open dialog</DialogTrigger>
             <DialogContent>
               <DialogTitle>Rename task</DialogTitle>
               <DialogDescription>Give the task a name you’ll recognise later.</DialogDescription>
@@ -52,7 +52,7 @@ export function DialogPage() {
         </Cell>
         <Cell label="Dialog with error">
           <Dialog>
-            <DialogTrigger render={<Button variant="outline" />}>Open with error</DialogTrigger>
+            <DialogTrigger render={<Button variant="secondary" />}>Open with error</DialogTrigger>
             <DialogContent>
               <DialogTitle>Connect Gmail</DialogTitle>
               <Notice kind="error">Google refused the sign-in: access_denied.</Notice>
@@ -75,7 +75,7 @@ export function TooltipPage() {
         {(['top', 'right', 'bottom', 'left'] as const).map((side) => (
           <Cell key={side} label={`side ${side}`}>
             <Tooltip content="Tooltip text" side={side}>
-              <Button variant="outline">{side}</Button>
+              <Button variant="secondary">{side}</Button>
             </Tooltip>
           </Cell>
         ))}
@@ -95,7 +95,7 @@ export function TooltipPage() {
         </Cell>
         <Cell label="No delay">
           <Tooltip content="Shows at once" delay={0}>
-            <Button variant="outline">Instant</Button>
+            <Button variant="secondary">Instant</Button>
           </Tooltip>
         </Cell>
       </Grid>

@@ -53,7 +53,7 @@
 }
 .ob-dots > span[data-state='done'],
 .ob-dots > span[data-state='current'] {
-  background: var(--primary);
+  background: var(--brand);
 }
 .ob-dots > span[data-state='current'] {
   width: 24px;

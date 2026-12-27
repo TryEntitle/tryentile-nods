@@ -75,13 +75,8 @@
   padding: 40px 48px 120px;
 }
 
-.gallery-intro code {
-  color: var(--color-text-tertiary);
-  font-size: var(--font-size-caption);
-}
-
-.gallery-intro h1 {
-  margin: 0 0 4px;
+.gallery-title {
+  margin: 0;
   font-size: var(--font-size-display);
 }
 

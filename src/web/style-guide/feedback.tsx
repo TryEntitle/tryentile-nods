@@ -29,7 +29,7 @@ function SetupProgressPreview() {
   const [shown, setShown] = useState(false);
   if (!shown)
     return (
-      <Button variant="outline" onClick={() => setShown(true)}>
+      <Button variant="secondary" onClick={() => setShown(true)}>
         Show SetupProgress
       </Button>
     );
@@ -102,7 +102,7 @@ export function NoticePage() {
             Dismissible notice. Dismiss it to see it go.
           </Notice>
         ) : (
-          <Button variant="outline" onClick={() => setNotices(true)}>
+          <Button variant="secondary" onClick={() => setNotices(true)}>
             Show dismissible notice again
           </Button>
         )}
@@ -225,7 +225,7 @@ export function DesktopToastPage() {
               <p>You can keep using Nod.</p>
               <div className="desktop-update-toast-actions">
                 <Button type="button">Try again</Button>
-                <ButtonLink variant="outline" href="#desktop-toast">
+                <ButtonLink variant="secondary" href="#desktop-toast">
                   Download Nod
                 </ButtonLink>
                 <Button type="button" variant="ghost">

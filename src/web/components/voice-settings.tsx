@@ -349,7 +349,7 @@ export function VoiceSettings({ onBusyChange }: { onBusyChange(busy: boolean): v
           ) : (
             <Button
               type="button"
-              variant="outline"
+              variant="secondary"
               disabled={!recorder.supported || recorder.discovering}
               onClick={() =>
                 permission === 'denied'

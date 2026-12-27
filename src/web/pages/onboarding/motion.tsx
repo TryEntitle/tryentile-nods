@@ -223,7 +223,12 @@ export function Footer({
           </Button>
         )}
         {onNext && (
-          <Button className="ob-next" onClick={onNext} disabled={!show || nextDisabled || busy}>
+          <Button
+            variant="brand"
+            className="ob-next"
+            onClick={onNext}
+            disabled={!show || nextDisabled || busy}
+          >
             {nextLabel}
           </Button>
         )}

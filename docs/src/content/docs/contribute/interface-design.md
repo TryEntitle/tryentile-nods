@@ -7,7 +7,7 @@ sidebar:
 
 This page lists the design rules for Nod's web and desktop interface, and how to check a UI change before you open a pull request.
 
-Nod follows the [n8n brand system](https://guidelines.n8n.design/): neutral gray surfaces, pink primary actions and clear text. Nod keeps its own symbol. It's a product mark, not a copy of the n8n logo.
+Nod follows the [n8n brand system](https://guidelines.n8n.design/): neutral gray surfaces, black and white actions, a little pink and clear text. Nod keeps its own symbol. It's a product mark, not a copy of the n8n logo.
 
 ## Keep it simple
 
@@ -46,38 +46,40 @@ Tests and the build's sign-in page load components in Node, which can't read a s
 
 The palette lives in [`src/web/theme.css`](https://github.com/n8n-io/nod/blob/main/src/web/theme.css). Page styles use its variables. Don't add page-specific colors.
 
-| Role                 | Variable                   | Light                    | Dark                  |
-| -------------------- | -------------------------- | ------------------------ | --------------------- |
-| Page                 | `--surface-base`           | #fdfdfd                  | `--black` (#191919)   |
-| Sidebar              | `--surface-sunken`         | #f5f5f5                  | #131313               |
-| Cards, panels        | `--surface-raised`         | `--gray-0` (#fff)        | #202020               |
-| Menus, dialogs       | `--surface-overlay`        | `--gray-0` (#fff)        | #262626               |
-| Behind a dialog      | `--scrim`                  | 30% black                | 50% #000              |
-| Quiet background     | `--color-bg-subtle`        | `--gray-15` (#f1f1f1)    | `--gray-90` (#242424) |
-| Strong background    | `--color-bg-strong`        | `--gray-20` (#eaeaea)    | `--gray-85` (#353535) |
-| Inverse fill         | `--color-bg-inverse`       | `--color-text`           | `--color-text`        |
-| Main text            | `--color-text`             | `--black`                | `--white`             |
-| Secondary text       | `--color-text-secondary`   | `--gray-80` (#464646)    | `--gray-30` (#d6d6d6) |
-| Tertiary text        | `--color-text-tertiary`    | `--gray-70` (#676767)    | `--gray-40` (#bfbfbf) |
-| Placeholder text     | `--color-text-placeholder` | `--gray-60` (#868686)    | `--gray-50` (#a4a4a4) |
-| Text on inverse fill | `--color-text-inverse`     | `--surface-base`         | `--surface-base`      |
-| Fill and border base | `--base`                   | `--black`                | `--white`             |
-| Fill at rest         | `--fill`                   | 5% base                  | 5% base               |
-| Fill on hover        | `--fill-hover`             | 6% base                  | 7.5% base             |
-| Selected row, tab    | `--fill-selected`          | 10% base                 | 12.5% base            |
-| Pressed button       | `--fill-pressed`           | 14% base                 | 20% base              |
-| Selected segment     | `--segment-selected`       | `--surface-raised`       | `--fill-selected`     |
-| Checkbox, radio edge | `--border-active`          | 50% base                 | 50% base              |
-| Field, card on hover | `--border-strong`          | 20% base                 | 20% base              |
-| Field, card, divider | `--border`                 | 12% base                 | 12% base              |
-| Quiet card edge      | `--border-light`           | 8% base                  | 8% base               |
-| Faintest line        | `--border-faint`           | 5% base                  | 5% base               |
-| Primary action       | `--primary`                | `--brand-pink` (#ff91ac) | `--brand-pink`        |
-| Text on primary      | `--primary-foreground`     | `--black`                | `--black`             |
-| Accent background    | `--accent-soft`            | `--pink-10` (#ffe8ec)    | `--pink-80` (#5a0026) |
-| Accent text, focus   | `--accent`, `--ring`       | `--pink-70` (#87003c)    | `--brand-pink`        |
-| Sent message         | `--chat-sent`              | `--pink-20` (#ffd0d9)    | `--pink-80`           |
-| Text on sent message | `--chat-sent-foreground`   | `--black`                | `--white`             |
+| Role                 | Variable                   | Light                    | Dark                   |
+| -------------------- | -------------------------- | ------------------------ | ---------------------- |
+| Page                 | `--surface-base`           | #fdfdfd                  | `--black` (#191919)    |
+| Sidebar              | `--surface-sunken`         | #f5f5f5                  | #131313                |
+| Cards, panels        | `--surface-raised`         | `--gray-0` (#fff)        | #202020                |
+| Menus, dialogs       | `--surface-overlay`        | `--gray-0` (#fff)        | #262626                |
+| Behind a dialog      | `--scrim`                  | 30% black                | 50% #000               |
+| Quiet background     | `--color-bg-subtle`        | `--gray-15` (#f1f1f1)    | `--gray-90` (#242424)  |
+| Strong background    | `--color-bg-strong`        | `--gray-20` (#eaeaea)    | `--gray-85` (#353535)  |
+| Inverse fill         | `--color-bg-inverse`       | `--color-text`           | `--color-text`         |
+| Main text            | `--color-text`             | `--black`                | `--white`              |
+| Secondary text       | `--color-text-secondary`   | `--gray-80` (#464646)    | `--gray-30` (#d6d6d6)  |
+| Tertiary text        | `--color-text-tertiary`    | `--gray-70` (#676767)    | `--gray-40` (#bfbfbf)  |
+| Placeholder text     | `--color-text-placeholder` | `--gray-60` (#868686)    | `--gray-50` (#a4a4a4)  |
+| Text on inverse fill | `--color-text-inverse`     | `--surface-base`         | `--surface-base`       |
+| Fill and border base | `--base`                   | `--black`                | `--white`              |
+| Fill at rest         | `--fill`                   | 5% base                  | 5% base                |
+| Fill on hover        | `--fill-hover`             | 6% base                  | 7.5% base              |
+| Selected row, tab    | `--fill-selected`          | 10% base                 | 12.5% base             |
+| Pressed button       | `--fill-pressed`           | 14% base                 | 20% base               |
+| Selected segment     | `--segment-selected`       | `--surface-raised`       | `--fill-selected`      |
+| Checkbox, radio edge | `--border-active`          | 50% base                 | 50% base               |
+| Field, card on hover | `--border-strong`          | 20% base                 | 20% base               |
+| Field, card, divider | `--border`                 | 12% base                 | 12% base               |
+| Quiet card edge      | `--border-light`           | 8% base                  | 8% base                |
+| Faintest line        | `--border-faint`           | 5% base                  | 5% base                |
+| Primary action       | `--primary`                | `--color-text`           | `--color-text`         |
+| Text on primary      | `--primary-foreground`     | `--color-text-inverse`   | `--color-text-inverse` |
+| Brand fill           | `--brand`                  | `--brand-pink` (#ff91ac) | `--brand-pink`         |
+| Text on brand        | `--brand-foreground`       | `--black`                | `--black`              |
+| Accent background    | `--accent-soft`            | `--pink-10` (#ffe8ec)    | `--pink-80` (#5a0026)  |
+| Accent text, focus   | `--accent`, `--ring`       | `--pink-70` (#87003c)    | `--brand-pink`         |
+| Sent message         | `--chat-sent`              | `--pink-20` (#ffd0d9)    | `--pink-80`            |
+| Text on sent message | `--chat-sent-foreground`   | `--black`                | `--white`              |
 
 Surfaces step up from the sidebar to menus and dialogs. In dark, each step is lighter than the one below it. In light, cards, menus and dialogs are all white, and a border or shadow sets them apart. In dark dialogs and menus, `--color-bg-subtle` is a step lighter so quiet backgrounds still show. The main chat input keeps its own `--composer-background`.
 
@@ -96,7 +98,7 @@ When a button or card floats over other content, layer the fill on its solid sur
 
 Borders mix `--base` with transparency, so the same border reads correctly on the page, raised panels and dialogs. Pick a border by strength and don't write a gray step for a line.
 
-In a bot's chat, `.app-shell` carries `data-tone` with its 3D avatar's color, and `src/web/tones.css` derives the accent, primary, sent-bubble, selection, focus and pink chart variables from it, while the page and background colors stay neutral. So a chat element follows the bot's color only if it uses these variables: never write `--brand-pink`, a `--pink-*` step or a pink hex in chat UI. Color text and icons with `--accent`, not `--primary`, which is a fill and is too light for text in several avatar colors.
+In a bot's chat, `.app-shell` carries `data-tone` with its 3D avatar's color, and `src/web/tones.css` derives the accent, brand, sent-bubble, selection, focus and pink chart variables from it, while the page, background and primary button colors stay neutral. So a chat element follows the bot's color only if it uses these variables: never write `--brand-pink`, a `--pink-*` step or a pink hex in chat UI. Color text and icons with `--accent`, not `--brand`, which is a fill and is too light for text in several avatar colors.
 
 Use black text on brand pink. Brand pink text doesn't have enough contrast on a light surface, so light-theme accent text and keyboard focus use deep pink, `--pink-70`.
 
@@ -109,9 +111,24 @@ A text link takes the color of the text around it and has a soft underline that 
 | Checkbox and radio edges, and focus             | 3:1              |
 | Field and card edges, and dividers              | Can be softer    |
 
-Success (`--success`), warning (`--warning`), error (`--error`) and information (`--info`) are product states, each with a `-soft` background. Always pair them with an icon or text.
+Success (`--success`), warning (`--warning`), error (`--error`) and information (`--info`) are product states, each with a `-soft` background. Always pair them with an icon or text. Use `--destructive` only as a fill. An action in red text, such as **Delete** in a menu, uses `--destructive-text`, which is lighter in dark, and an error message uses `--error`.
 
 Native charts use the [brand's pink and neutral palette](https://guidelines.n8n.design/colors) through `--chart-1` to `--chart-12`. Use `--chart-line-1` to `--chart-line-3` for lines and bar outlines so marks stay readable on light and dark surfaces. Keep category names, values and line styles available; color alone must not identify a series. Maps, diagrams and other native visuals use the same pink selection and neutral surface tokens as the rest of the interface. Reserve success, warning, error and information colors for actual states, not chart categories.
+
+## Buttons
+
+`Button` and `ButtonLink` take a `variant`:
+
+| Variant                | Look                          | Use for                                                      |
+| ---------------------- | ----------------------------- | ------------------------------------------------------------ |
+| `brand`                | Pink, or the bot's color      | Send in the composer, the next step in onboarding, a new Nod |
+| `primary`, the default | Black in light, white in dark | The main action in a dialog, form or page                    |
+| `secondary`            | Gray                          | An action beside the main one, or in a row or card           |
+| `ghost`                | No background until hover     | Toolbars, icon buttons and other quiet actions               |
+| `destructive`          | Red                           | Deleting, removing and disconnecting                         |
+
+- Use `brand` sparingly: at most one in a view, and none in Settings or ordinary dialogs.
+- A button that draws its own fill uses `--primary`. `--brand` also marks selection, progress and focus.
 
 ## Control sizes
 
@@ -124,7 +141,7 @@ Buttons, fields, selects and tabs share three sizes, set in `src/web/theme.css`.
 | `lg`              | 36px   | 16px         | 14px | The main action on a page, and onboarding              |
 
 - Set a size with the `size` prop, or with `data-size` on a group to size every control in it. A control's own `size` wins over its group's. Menus and dialogs open outside the group, so they keep the default. A select's menu is the exception: its rows match the height of the control, and are at least 44px high on phones and touch screens.
-- Use `square` for an icon button. It works at every size.
+- Use `square` for an icon button. It works at every size. In an `sm` button, set the icon to `size="sm"` too.
 - `Select` looks like a field and takes a `size`. Use `plain` for one that reads as text, such as the file picker in a drawer's header. A plain one follows the text around it, not the scale.
 - A new control takes its height from `--size-control`, its side padding from `--size-control-padding` and its text size from `--font-size-control`. Don't set a control's height in a page's CSS.
 - A button inside a field is `sm`.
@@ -193,7 +210,7 @@ An icon's `size` takes a name, not a number. The names live in `src/web/ui/icon-
 | Size  | Pixels | Use for                                                                                                                                     |
 | ----- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------- |
 | `xs`  | 12     | Marks inside a small control or a line of small text                                                                                        |
-| `sm`  | 14     | Carets, inline details and compact rows                                                                                                     |
+| `sm`  | 14     | Small buttons, carets, inline details and compact rows                                                                                      |
 | `nav` | 16     | Links in the app sidebar and the Settings sidebar, chat header and message buttons, search fields, and edit icons in Settings and schedules |
 | `md`  | 20     | Buttons, menus, rows and card headings. The default, so leave `size` out                                                                    |
 | `lg`  | 24     | Service logos and attachments                                                                                                               |
@@ -254,12 +271,12 @@ Use `Select` from `ui/select.tsx` for a short list where one option is picked, a
 | ------------------------- | ------------------------------------------------------------------------------------------------------------------ |
 | Shell                     | Neutral sidebar, pink selection, quiet utility controls                                                            |
 | Chat                      | Neutral received bubbles, pink sent bubbles, readable tables and files                                             |
-| Composer                  | Clear boundary, visible focus, one primary send action                                                             |
+| Composer                  | Clear boundary, visible focus, one pink send action                                                                |
 | Scheduled work            | Shared title, row spacing and action height; each schedule contains its details and run history                    |
 | Apps and channels         | Neutral cards, visible connection state, consistent controls                                                       |
 | Vault                     | Clear selection, fields and error states; secure forms preserved; one summary line and the ways to add while empty |
 | Usage                     | Standard setting rows and one split bar; activity in a subpage                                                     |
-| Sign-in                   | Plain capability text, pink sign-in action, one inset story panel                                                  |
+| Sign-in                   | Plain capability text, primary sign-in action, one inset story panel                                               |
 | Onboarding                | Clear connection steps, no decorative grid behind fields                                                           |
 | Credentials and approvals | Clear action hierarchy; origin and expiry preserved                                                                |
 | File previews             | One panel beside the chat; quiet header actions; local scrolling                                                   |

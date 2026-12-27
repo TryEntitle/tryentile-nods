@@ -542,7 +542,7 @@
   height: 6px;
 }
 .seat[aria-pressed='true'].has-note::before {
-  background: var(--primary-foreground);
+  background: var(--brand-foreground);
 }
 .seat-legend i.has-note {
   width: 6px;
@@ -551,8 +551,8 @@
 }
 .seat[aria-pressed='true'] {
   border-color: var(--accent);
-  background: var(--primary);
-  color: var(--primary-foreground);
+  background: var(--brand);
+  color: var(--brand-foreground);
 }
 .seat-label {
   max-width: 100%;

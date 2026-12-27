@@ -1,11 +1,18 @@
 import { useState } from 'react';
 import { Button, ButtonLink } from '../ui/button';
-import { DotsThreeIcon, MagnifyingGlassIcon, PlusIcon, TrashIcon } from '../ui/common-icons';
+import {
+  CopyIcon,
+  DotsThreeIcon,
+  MagnifyingGlassIcon,
+  PlusIcon,
+  TrashIcon,
+} from '../ui/common-icons';
 import { Menu } from '@base-ui/react/menu';
 import { ActionMenu, ActionMenuItem, ActionMenuRadioItem } from '../ui/action-menu';
 import { Cell, Grid, Section, StateRow, controlSizes, stateClass } from './parts';
 
-const buttonVariants = ['default', 'secondary', 'outline', 'ghost', 'destructive'] as const;
+const buttonVariants = ['brand', 'primary', 'secondary', 'ghost', 'destructive'] as const;
+const iconSizes = { sm: 'sm', md: 'nav', lg: 'md' } as const;
 
 export function ButtonPage() {
   return (
@@ -24,8 +31,8 @@ export function ButtonPage() {
               {controlSizes.map((size) => (
                 <div key={size} className="gallery-stage" data-size={size}>
                   <Button variant={variant}>Save</Button>
-                  <Button variant={variant} square aria-label="Add">
-                    <PlusIcon />
+                  <Button variant={variant} square aria-label="Copy">
+                    <CopyIcon size={iconSizes[size]} />
                   </Button>
                 </div>
               ))}
@@ -61,13 +68,13 @@ export function ButtonPage() {
             <Button disabled>Saving…</Button>
           </Cell>
           <Cell label="Rendered as link">
-            <ButtonLink variant="outline" href="#buttons">
+            <ButtonLink variant="secondary" href="#buttons">
               Open docs
             </ButtonLink>
           </Cell>
           <Cell label="With tooltip and shortcut">
             <Button variant="ghost" square title="Search" shortcut="⌘K" aria-label="Search">
-              <MagnifyingGlassIcon />
+              <MagnifyingGlassIcon size="nav" />
             </Button>
           </Cell>
           <Cell label="Disabled with tooltip">
@@ -77,7 +84,7 @@ export function ButtonPage() {
           </Cell>
           <Cell label="Destructive icon">
             <Button variant="destructive" square aria-label="Delete">
-              <TrashIcon />
+              <TrashIcon size="nav" />
             </Button>
           </Cell>
         </Grid>
@@ -125,7 +132,7 @@ export function ActionMenuPage() {
             label="Task actions"
             trigger={
               <Button variant="ghost" square>
-                <DotsThreeIcon />
+                <DotsThreeIcon size="nav" />
               </Button>
             }
           >
@@ -139,7 +146,7 @@ export function ActionMenuPage() {
           <ActionMenu
             label="Sort"
             align="start"
-            trigger={<Button variant="outline">Sort: {menuChoice}</Button>}
+            trigger={<Button variant="secondary">Sort: {menuChoice}</Button>}
           >
             <Menu.RadioGroup value={menuChoice} onValueChange={setMenuChoice}>
               {['newest', 'oldest', 'name'].map((choice) => (
@@ -154,7 +161,7 @@ export function ActionMenuPage() {
           <ActionMenu
             label="Disabled menu"
             trigger={
-              <Button variant="outline" disabled>
+              <Button variant="secondary" disabled>
                 Menu
               </Button>
             }

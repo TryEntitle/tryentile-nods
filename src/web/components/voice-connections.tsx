@@ -197,7 +197,7 @@ export function VoiceConnections({
                 )}
                 <Button
                   type="button"
-                  variant={provider === 'openrouter' ? 'ghost' : 'outline'}
+                  variant={provider === 'openrouter' ? 'ghost' : 'secondary'}
                   disabled={disabled || busy || Boolean(key.trim())}
                   onClick={() => addKey(provider)}
                 >
@@ -240,7 +240,7 @@ export function VoiceConnections({
                           connection.status === 'reconnect' && (
                             <Button
                               type="button"
-                              variant="outline"
+                              variant="secondary"
                               disabled={disabled || busy || Boolean(key.trim())}
                               onClick={() => void flow.connect('openrouter', connection.id)}
                             >
@@ -345,7 +345,7 @@ export function VoiceConnections({
                 <div className="voice-connect-actions">
                   <Button
                     type="button"
-                    variant="outline"
+                    variant="secondary"
                     disabled={disabled || flow.pending || models.busy}
                     onClick={flow.reopen}
                   >

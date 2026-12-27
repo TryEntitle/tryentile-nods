@@ -124,7 +124,7 @@ export function VaultImportDialog({
               }}
             >
               <label
-                className={buttonVariants({ variant: 'outline', className: 'vault-import-file' })}
+                className={buttonVariants({ variant: 'secondary', className: 'vault-import-file' })}
               >
                 {file ? file.name : 'Choose file'}
                 <input

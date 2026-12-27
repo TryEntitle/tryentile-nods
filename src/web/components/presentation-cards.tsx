@@ -525,7 +525,7 @@ function List({ visual }: { visual: Visual<'items'> }) {
                   {item.facts && <Facts items={item.facts} />}
                   {link && !(pick?.chosen.length === 1 && pick.chosen[0] === index) && (
                     <ButtonLink
-                      variant="outline"
+                      variant="secondary"
                       className="card-open"
                       href={link}
                       target="_blank"
@@ -912,7 +912,7 @@ export function FactAction({ action }: { action?: Visual<'facts'>['action'] }) {
       : 'Nod';
     return (
       <div className="card-band card-action-bar">
-        <ButtonLink variant="outline" className="card-action-link" href={appPath}>
+        <ButtonLink variant="secondary" className="card-action-link" href={appPath}>
           <span className="card-action-label">{action.label ?? `Open ${pageName}`}</span>
         </ButtonLink>
       </div>
@@ -922,7 +922,7 @@ export function FactAction({ action }: { action?: Visual<'facts'>['action'] }) {
   return (
     <div className="card-band card-action-bar">
       <ButtonLink
-        variant="outline"
+        variant="secondary"
         className="card-action-link"
         href={action.url}
         target="_blank"

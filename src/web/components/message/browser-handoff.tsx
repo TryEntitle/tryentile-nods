@@ -804,7 +804,7 @@ export function BrowserHandoff({
               Your task is waiting. Try to reconnect the view. Your last input will not run again.
             </p>
             <Button
-              variant="outline"
+              variant="secondary"
               onClick={() => {
                 setFailures(0);
                 setShown(false);

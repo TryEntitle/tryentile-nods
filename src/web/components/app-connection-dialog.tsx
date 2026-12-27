@@ -132,7 +132,7 @@ export function AppConnectionDialog({
                   Open sign-in window <ArrowSquareOutIcon aria-hidden="true" />
                 </ButtonLink>
               ) : !outcome && onRetry && !opening ? (
-                <Button variant="outline" onClick={onRetry}>
+                <Button variant="secondary" onClick={onRetry}>
                   Start again
                 </Button>
               ) : null}

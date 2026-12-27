@@ -216,10 +216,7 @@
   font-size: var(--font-size-body);
 }
 .vault-delete {
-  color: var(--destructive);
-}
-:root[data-theme='dark'] .vault-delete {
-  color: var(--error);
+  color: var(--destructive-text);
 }
 .vault-surface .vault-detail-status {
   margin: -8px 0 0;
@@ -293,7 +290,7 @@
   cursor: pointer;
 }
 .vault-seg > button:focus-visible {
-  outline: 2px solid var(--primary);
+  outline: 2px solid var(--brand);
   outline-offset: 2px;
 }
 .vault-days {
@@ -337,7 +334,7 @@ button.vault-use:hover {
   background: var(--fill-hover);
 }
 button.vault-use:focus-visible {
-  outline: 2px solid var(--primary);
+  outline: 2px solid var(--brand);
   outline-offset: 2px;
 }
 .vault-use-text {
@@ -434,6 +431,6 @@ button.vault-use:focus-visible {
   cursor: pointer;
 }
 .vault-import-file:has(input:focus-visible) {
-  outline: 2px solid var(--primary);
+  outline: 2px solid var(--brand);
   outline-offset: 2px;
 }

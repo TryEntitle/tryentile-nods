@@ -41,7 +41,7 @@
   font-weight: 500;
 }
 .memory-stage:focus-visible {
-  outline: 2px solid var(--primary);
+  outline: 2px solid var(--brand);
   outline-offset: 2px;
 }
 .memory-stage-count {
@@ -106,7 +106,7 @@
   background: var(--fill-selected);
 }
 .memory-row:focus-visible {
-  outline: 2px solid var(--primary);
+  outline: 2px solid var(--brand);
   outline-offset: -2px;
 }
 .memory-row.is-plain {
@@ -714,7 +714,7 @@ textarea.memory-skill-body {
   font-size: var(--font-size-caption);
 }
 .memory-forget.button {
-  color: var(--destructive);
+  color: var(--destructive-text);
 }
 .memory-archive-link {
   display: grid;
@@ -736,6 +736,6 @@ textarea.memory-skill-body {
   background: var(--fill-hover);
 }
 .memory-archive-link:focus-visible {
-  outline: 2px solid var(--primary);
+  outline: 2px solid var(--brand);
   outline-offset: -2px;
 }

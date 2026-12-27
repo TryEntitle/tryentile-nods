@@ -95,7 +95,7 @@ export function ChromeBrowserSettings({
     return loadError ? (
       <section className="account-region">
         <Notice>{loadError}</Notice>
-        <Button variant="outline" onClick={() => void refresh()}>
+        <Button variant="secondary" onClick={() => void refresh()}>
           Try again
         </Button>
       </section>
@@ -147,7 +147,7 @@ export function ChromeBrowserSettings({
             <div className="computer-use-active">
               <span>Nod is working on {data.activeTab.host || data.activeTab.url}</span>
               <Button
-                variant="outline"
+                variant="secondary"
                 disabled={busy}
                 onClick={() =>
                   void save(() => post<ChromeBrowserStatus>(`${chromeBrowserPath}/stop`, {}))
@@ -160,7 +160,7 @@ export function ChromeBrowserSettings({
           <SettingRow label="Chrome extension" description={connection}>
             {data.connected ? (
               <Button
-                variant="outline"
+                variant="secondary"
                 disabled={busy}
                 onClick={() =>
                   void save(() => post<ChromeBrowserStatus>(`${chromeBrowserPath}/disconnect`, {}))
@@ -170,7 +170,7 @@ export function ChromeBrowserSettings({
               </Button>
             ) : (
               <Button
-                variant="outline"
+                variant="secondary"
                 disabled={busy || !data.chromeInstalled}
                 onClick={() => void connect()}
               >
@@ -261,7 +261,7 @@ export function ChromeWebsites({ chrome }: { chrome: ReturnType<typeof useChrome
               aria-label="Website to allow"
               onChange={(event) => setHost(event.target.value)}
             />
-            <Button type="submit" variant="outline" disabled={busy || !host.trim()}>
+            <Button type="submit" variant="secondary" disabled={busy || !host.trim()}>
               Add
             </Button>
           </form>

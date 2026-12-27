@@ -5,7 +5,7 @@
   --message-background: var(--accent-soft);
 }
 .message-user .message-body ::selection {
-  background: var(--chat-sent-selection, var(--primary));
+  background: var(--chat-sent-selection, var(--brand));
   color: var(--chat-sent-foreground);
 }
 .message-focused .message-body {

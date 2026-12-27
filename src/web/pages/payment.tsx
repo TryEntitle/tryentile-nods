@@ -42,7 +42,7 @@ function PrivateFormFrame({
 function BackToChat({ onClose }: { onClose?(): void }) {
   return (
     <ButtonLink
-      variant="outline"
+      variant="secondary"
       href="/"
       onClick={(event) => {
         if (onClose) {

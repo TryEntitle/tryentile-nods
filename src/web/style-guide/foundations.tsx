@@ -51,7 +51,7 @@ const semanticGroups = [
   ],
   ['Text', /^--(color-text|placeholder|on-solid|image-foreground)/],
   ['Borders and focus', /^--(base$|border|accent-border|ring|focus-)/],
-  ['Accent and primary', /^--(accent|primary|chat-sent)/],
+  ['Primary, brand and accent', /^--(primary|brand|accent|chat-sent)/],
   ['Controls', /^--(control|segment|input|switch)/],
   ['Status', /^--(destructive|error|success|warning|info)/],
   ['Charts', /^--chart-/],

@@ -150,7 +150,7 @@ export function DeletePlan({ id, title }: { id: string; title: string }) {
           </Button>
           {uncertain && (
             <>
-              <Button variant="outline" disabled={busy} onClick={() => void check()}>
+              <Button variant="secondary" disabled={busy} onClick={() => void check()}>
                 Check status
               </Button>
               {retryable && (

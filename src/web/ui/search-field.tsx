@@ -25,7 +25,7 @@ export function SearchField({
             onClear();
           }}
         >
-          <XIcon />
+          <XIcon size="sm" />
         </Button>
       ) : null}
     </div>

@@ -177,7 +177,7 @@
   padding: 7px 10px;
   font-size: var(--font-size-caption);
   line-height: 1.5;
-  color: var(--destructive);
+  color: var(--error);
   overflow-wrap: anywhere;
 }
 .voice-connection-dialog .voice-connect-option {

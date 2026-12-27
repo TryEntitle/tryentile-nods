@@ -1380,6 +1380,7 @@ export const Composer = forwardRef<ComposerHandle, ComposerProps>(function Compo
             <Button
               ref={sendButton}
               type="submit"
+              variant="brand"
               square
               className={`send-button${hasRecording ? ' send-audio-button' : ''}`}
               title={sendDisabled ? undefined : sendLabel}

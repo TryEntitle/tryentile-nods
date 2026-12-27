@@ -655,7 +655,7 @@ export function Chat({
           ? 'Reconnect your model to keep chatting'
           : 'Choose a model to start chatting'}
       </h2>
-      <ButtonLink variant="outline" href="/settings/models">
+      <ButtonLink variant="secondary" href="/settings/models">
         Open {appPages['/settings/models']}
       </ButtonLink>
     </div>
@@ -3252,7 +3252,7 @@ export function Chat({
               {onReturnToMemory && (
                 <Button
                   className="jump-latest"
-                  variant="outline"
+                  variant="secondary"
                   onClick={() => {
                     cancelFocusedMessage();
                     onReturnToMemory();
@@ -3265,7 +3265,7 @@ export function Chat({
               {canReturn && !onReturnToMemory && (
                 <Button
                   className="jump-latest"
-                  variant="outline"
+                  variant="secondary"
                   onClick={() => {
                     if (scroll.current && returnPosition.current !== null) {
                       stickToBottom.current = false;
@@ -3281,7 +3281,7 @@ export function Chat({
               {away && (
                 <Button
                   className={`jump-latest${unseen ? ' has-unseen' : ''}`}
-                  variant="outline"
+                  variant="secondary"
                   aria-label={
                     unseen
                       ? `Back to latest, ${unseen} new ${unseen === 1 ? 'reply' : 'replies'}`
@@ -3319,7 +3319,7 @@ export function Chat({
               <div className="chat-recovery">
                 <span>This chat needs a restart. Your messages, files and tasks stay.</span>
                 <Button
-                  variant="outline"
+                  variant="secondary"
                   disabled={!connected || sending || Boolean(chatWork) || recovering}
                   onClick={async () => {
                     const expectedThread = threadId;
