@@ -3237,6 +3237,7 @@ async function initializeApplication(
           work: 'read' | 'background' | 'action',
           validate?: (client: import('pg').PoolClient) => Promise<void>,
         ) => {
+          const expectedBinding = options.scheduleRead?.binding ?? binding;
           try {
             return await integrations.execute(
               ownerId,
@@ -3244,7 +3245,7 @@ async function initializeApplication(
               input,
               turn,
               options.signal,
-              options.scheduleRead?.binding ?? binding,
+              expectedBinding,
               work,
               false,
               options.scheduleRead?.beforeDispatch,
@@ -3333,8 +3334,7 @@ async function initializeApplication(
                 Boolean(transient),
               );
             };
-            const failure =
-              scheduledRead && !options.scheduleRead ? transientAppFailure(error) : undefined;
+            const failure = scheduledRead ? transientAppFailure(error) : undefined;
             if (!failure)
               throw scheduledRead && !options.signal?.aborted ? readFailure(error) : error;
             const paused = () => !failure.coded && composioPaused();
@@ -3374,10 +3374,13 @@ async function initializeApplication(
                 input,
                 turn,
                 options.signal,
-                binding,
+                expectedBinding,
                 'read',
                 false,
-                verifyBeforeScheduledRetry,
+                async () => {
+                  await verifyBeforeScheduledRetry();
+                  await options.scheduleRead?.beforeDispatch('retry');
+                },
               );
             } catch (retried) {
               if (retryStopped) throw retryStopped;

@@ -835,8 +835,15 @@ export function createPiAgent(options: {
             );
         const result = { ...raw, content };
         if (fitsOutput(name, content, result.isError)) return result;
-        const previewCharacters = Math.floor(budget.toolOutput.previewCharacters / toolCallCount);
-        const saved = await output.save(result.content, previewCharacters, signal);
+        const preview =
+          content.every((part) => part.type === 'text') && input.workspace.available?.() !== false
+            ? budget.toolOutput.savedTextPreviewCharacters
+            : budget.toolOutput.previewCharacters;
+        const saved = await output.save(
+          result.content,
+          Math.floor(preview / toolCallCount),
+          signal,
+        );
         return {
           ...result,
           content: [
@@ -951,7 +958,9 @@ export function createPiAgent(options: {
         if (prior.some(isOwnerContext)) dropSupersededContext(manager, input.ownerContext);
         startRequest(manager);
       }
-      const sandboxTools = input.restricted ? [] : createSandbox(input.workspace, input.timeZone);
+      const sandboxTools = input.restricted
+        ? []
+        : createSandbox(input.workspace, input.timeZone, budget.compact);
       const byName = new Map(input.tools.map((tool) => [tool.name, tool]));
       const activate = (names: string[]) => {
         if (!activation || !names.length) return;

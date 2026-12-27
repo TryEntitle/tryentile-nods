@@ -155,19 +155,20 @@ export async function scheduleReadPlan(
         return execute(turn, action, args, options);
       }
       let read = false;
-      let dispatched = false;
-      const beforeDispatch = async () => {
+      let dispatched: 'initial' | 'retry' | undefined;
+      const beforeDispatch = async (attempt: 'initial' | 'retry' = 'initial') => {
         await ensureCurrent();
         const binding = await tools.binding(current.connectionId);
         const tool = tools.toolSchema(action);
         if (
           !valid ||
           !read ||
-          dispatched ||
+          dispatched === attempt ||
+          dispatched === 'retry' ||
           current.fingerprint !== digest([action, current.connectionId, binding, tool])
         )
           throw unavailable();
-        dispatched = true;
+        dispatched = attempt;
       };
       const result = await execute(turn, action, args, {
         ...options,

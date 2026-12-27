@@ -434,7 +434,10 @@ export interface ThreadDependencies {
     options: {
       signal: AbortSignal;
       admit?: (asks: boolean, read?: boolean) => Promise<void>;
-      scheduleRead?: { binding: string; beforeDispatch: () => Promise<void> };
+      scheduleRead?: {
+        binding: string;
+        beforeDispatch: (attempt?: 'initial' | 'retry') => Promise<void>;
+      };
     },
   ) => Promise<unknown>;
   connections?: (

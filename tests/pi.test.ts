@@ -462,6 +462,7 @@ test('models and routers complete tool discovery inside the endpoint context', a
           largestRequestTokens: Math.max(...requestBudgets),
         }),
       );
+      if (id === 'fixture-docs-small') assert.equal(rejections, 0);
       assert.equal(requests, calls.length + 1);
       assert.equal(bodies.length, calls.length + 1 + summaries + rejections);
       assert.deepEqual(
