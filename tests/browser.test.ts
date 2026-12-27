@@ -11972,7 +11972,7 @@ describe('interface components', { concurrency: interfaceLanes }, () => {
     assert.equal(result.exitCode, 0, result.stderr || result.stdout);
   });
 
-  test('Select selects empty-string options with keyboard navigation and filtering', async () => {
+  test('Select picks empty-string and multiple options with keyboard navigation and filtering', async () => {
     const result = await runProcess(process.execPath, componentProcess, {
       timeoutMs: 60_000,
       input: String.raw`
@@ -11991,7 +11991,7 @@ describe('interface components', { concurrency: interfaceLanes }, () => {
       globalThis.cancelAnimationFrame = dom.window.cancelAnimationFrame.bind(dom.window);
       globalThis.IS_REACT_ACT_ENVIRONMENT = true;
       window.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {} });
-      const { createElement, act } = await import('react');
+      const { createElement, act, useState } = await import('react');
       const { createRoot } = await import('react-dom/client');
       const { default: Select } = await import('./src/web/ui/select.tsx');
       const selected = [];
@@ -12055,6 +12055,33 @@ describe('interface components', { concurrency: interfaceLanes }, () => {
         await key(search, 'Escape');
         await tick();
         assert.deepEqual(selected, ['', 'mic-1', '']);
+        assert.equal(trigger().getAttribute('aria-expanded'), 'false');
+        assert.ok(document.activeElement === trigger());
+        const changes = [];
+        const Multiple = () => {
+          const [value, setValue] = useState(['mic-1', 'mic-2']);
+          return createElement(Select, {
+            multiple: true,
+            'aria-label': 'Microphones',
+            value,
+            onValueChange: (next) => { changes.push(next); setValue(next); },
+            options: ['Studio', 'Desk', 'Travel'].map((label, index) => ({ value: 'mic-' + (index + 1), label })),
+            filter: 'microphones',
+          });
+        };
+        await act(async () => root.render(createElement(Multiple, { key: 'multiple' })));
+        search = await open(true);
+        await input(search, 'Travel');
+        await key(search, 'Enter');
+        await tick();
+        assert.deepEqual(changes, [['mic-1', 'mic-2', 'mic-3']]);
+        assert.equal(trigger().getAttribute('aria-expanded'), 'true');
+        await input(search, 'Studio');
+        await key(search, 'Enter');
+        await tick();
+        assert.deepEqual(changes.at(-1), ['mic-2', 'mic-3']);
+        await key(search, 'Escape');
+        await tick();
         assert.equal(trigger().getAttribute('aria-expanded'), 'false');
         assert.ok(document.activeElement === trigger());
       } finally {
