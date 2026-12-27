@@ -4899,7 +4899,13 @@ test('a scheduled run fails when its email was not sent, keeps the message it wr
   type Email = { to: string; body?: string; fails?: 'refused' | 'unclear' | 'rejected' };
   const report = (
     emails: Email[],
-    after: 'message' | 'draft' | 'browser read' | 'browser action' | 'corrected' = 'message',
+    after:
+      | 'message'
+      | 'draft'
+      | 'browser read'
+      | 'browser action'
+      | 'other app'
+      | 'corrected' = 'message',
     unread = false,
   ) => {
     const errors: string[] = [];
@@ -4918,12 +4924,14 @@ test('a scheduled run fails when its email was not sent, keeps the message it wr
           }).catch((error: Error) => errors.push(error.message));
         if (after === 'draft')
           await call(tools, 'apps', { action: 'GMAIL_CREATE_EMAIL_DRAFT', args: {} });
+        if (after === 'other app')
+          await call(tools, 'apps', { action: 'SLACK_SEND_MESSAGE', args: {} });
         if (after.startsWith('browser')) {
           await call(tools, 'browser', { action: 'open', url: 'https://example.com/' });
           await call(tools, 'browser', { action: 'click', selector: '@control' });
         }
         const completed = { text: 'Synthetic brief.', intent: 'final', scheduleCompleted: true };
-        if (after === 'browser action' || after === 'corrected')
+        if (['browser action', 'other app', 'corrected'].includes(after))
           await call(tools, 'send_message', completed);
         else {
           if (lost)
@@ -5006,6 +5014,7 @@ test('a scheduled run fails when its email was not sent, keeps the message it wr
       'corrected',
     ),
     await report([{ to: ana, fails: 'refused' }], 'browser action'),
+    await report([{ to: ana, fails: 'refused' }], 'other app'),
   ]) {
     assert.equal(run.result.status, 'succeeded');
     assert.match(run.result.error ?? '', finishedAnotherWay);
@@ -5043,13 +5052,18 @@ test('a scheduled run fails when no app read worked and succeeds once one did', 
               ? options.runTool('read', { path: 'report.md' }, async () => ({
                   content: [{ type: 'text', text: 'Synthetic report' }],
                 }))
-              : step === 'usage'
-                ? call(tools, 'nod', { action: 'usage_get', args: {} })
-                : step === 'browser'
-                  ? call(tools, 'browser', { action: 'open', url: 'https://example.com/' })
-                  : step === 'mcp'
-                    ? call(tools, 'mcp__records__search', {})
-                    : call(tools, 'apps', { action: step, args: {} })
+              : step.startsWith('bash')
+                ? options.runTool('bash', { command: 'cat report.md' }, async () => ({
+                    content: [{ type: 'text', text: 'Synthetic report' }],
+                    exitCode: Number(step.split(' ')[1]),
+                  }))
+                : step === 'usage'
+                  ? call(tools, 'nod', { action: 'usage_get', args: {} })
+                  : step === 'browser'
+                    ? call(tools, 'browser', { action: 'open', url: 'https://example.com/' })
+                    : step === 'mcp'
+                      ? call(tools, 'mcp__records__search', {})
+                      : call(tools, 'apps', { action: step, args: {} })
           ).catch(() => {});
         if (end !== 'plain')
           await call(tools, 'send_message', {
@@ -5199,6 +5213,7 @@ test('a scheduled run fails when no app read worked and succeeds once one did', 
   for (const steps of [
     ['GMAIL_FETCH_EMAILS', 'browser'],
     ['GMAIL_FETCH_EMAILS', 'read'],
+    ['GMAIL_FETCH_EMAILS', 'bash 0'],
     ['browser', 'GMAIL_FETCH_EMAILS'],
   ]) {
     const fallback = await briefing({ GMAIL_FETCH_EMAILS: false }, steps, 'completed');
@@ -5210,6 +5225,7 @@ test('a scheduled run fails when no app read worked and succeeds once one did', 
 
   for (const steps of [
     ['GMAIL_FETCH_EMAILS', 'usage'],
+    ['GMAIL_FETCH_EMAILS', 'bash 1'],
     ['GMAIL_FETCH_EMAILS', 'SEARCH_TOOLS'],
   ]) {
     const upkeep = await briefing({ GMAIL_FETCH_EMAILS: false }, steps, 'completed');
