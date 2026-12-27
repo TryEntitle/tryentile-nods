@@ -1,10 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react';
-import {
-  type ChromeBrowserStatus,
-  ChromeBrowserSettings,
-  ChromeWebsites,
-  chromeBrowserPath,
-} from './chrome-browser-settings';
+import { ChromeBrowserSettings, ChromeWebsites, useChromeBrowser } from './chrome-browser-settings';
 import { SubpageHeading, SubpageLink } from './settings-subpage';
 import { XIcon } from '../ui/icons';
 import { Switch } from '../ui/switch';
@@ -67,8 +62,8 @@ export function ComputerUseSettings({ hidden, titleId }: { hidden: boolean; titl
   const [view, setView] = useState(currentView);
   const container = useRef<HTMLDivElement>(null);
   const shown = useRef(view);
-  const computer = usePageData<Status>(path).data;
-  const chrome = usePageData<ChromeBrowserStatus>(chromeBrowserPath).data;
+  const computer = useStatus();
+  const chrome = useChromeBrowser();
   useEffect(() => {
     const update = () => {
       if (window.location.pathname === page) setView(currentView());
@@ -98,19 +93,23 @@ export function ComputerUseSettings({ hidden, titleId }: { hidden: boolean; titl
           parent="Computer use"
           parentPath={page}
         />
-        {view === 'websites' ? <ChromeWebsites /> : <BlockedApps />}
+        {view === 'websites' ? (
+          <ChromeWebsites chrome={chrome} />
+        ) : (
+          <BlockedApps computer={computer} />
+        )}
       </div>
     );
 
-  const unavailable = computer?.available === false && chrome?.available === false;
+  const unavailable = computer.data?.available === false && chrome.data?.available === false;
   return (
     <div ref={container}>
       <h2 className="settings-page-title computer-use-title" id={titleId} tabIndex={-1}>
         Computer use
       </h2>
       <p className="computer-use-intro">
-        Nod uses your apps and Chrome only for work you start, and asks before it sends, changes,
-        deletes or buys anything.
+        Nod uses your apps and Chrome only for work you start. It asks before sending, changing,
+        deleting or buying anything your instructions or rules don’t already cover.
       </p>
       {unavailable ? (
         <section className="account-region">
@@ -130,17 +129,17 @@ export function ComputerUseSettings({ hidden, titleId }: { hidden: boolean; titl
         </section>
       ) : (
         <>
-          <AppsSettings />
-          <ChromeBrowserSettings websitesPath={viewPath('websites')} />
+          <AppsSettings computer={computer} />
+          <ChromeBrowserSettings chrome={chrome} websitesPath={viewPath('websites')} />
         </>
       )}
     </div>
   );
 }
 
-function AppsSettings() {
+function AppsSettings({ computer }: { computer: ReturnType<typeof useStatus> }) {
   const id = useId();
-  const { data, loadError, refresh, busy, error, setError, save } = useStatus();
+  const { data, loadError, refresh, busy, error, setError, save } = computer;
   if (!data)
     return loadError ? (
       <section className="account-region">
@@ -229,21 +228,23 @@ function AppsSettings() {
             </div>
           )}
           {!needsAccessibility && needsScreen && screen}
-          <SubpageLink
-            label="Blocked apps"
-            description="Apps Nod never uses."
-            value={data.keptOut.length ? `${data.keptOut.length}` : 'None'}
-            path={viewPath('blocked-apps')}
-          />
         </>
+      )}
+      {(data.enabled || data.keptOut.length > 0) && (
+        <SubpageLink
+          label="Blocked apps"
+          description="Apps Nod never uses."
+          value={data.keptOut.length ? `${data.keptOut.length}` : 'None'}
+          path={viewPath('blocked-apps')}
+        />
       )}
       {error && <Notice onDismiss={() => setError('')}>{error}</Notice>}
     </section>
   );
 }
 
-function BlockedApps() {
-  const { data, loadError, busy, error, setError, save } = useStatus();
+function BlockedApps({ computer }: { computer: ReturnType<typeof useStatus> }) {
+  const { data, loadError, busy, error, setError, save } = computer;
   const names = usePageData<{ names: Record<string, string> }>(namesPath).data?.names;
   const apps = (data?.keptOut ?? []).map((bundle) => ({ bundle, name: names?.[bundle] ?? bundle }));
   return (

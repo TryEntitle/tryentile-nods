@@ -26,14 +26,14 @@ export type ChromeBrowserStatus = {
   onceHosts: string[];
 };
 
-export const chromeBrowserPath = '/api/chrome-browser';
+const chromeBrowserPath = '/api/chrome-browser';
 
 const siteChoices: readonly SelectOption<'allowed' | 'all'>[] = [
   { value: 'allowed', label: 'Only ones I allow' },
   { value: 'all', label: 'All public websites' },
 ];
 
-function useChromeBrowser() {
+export function useChromeBrowser() {
   const {
     data,
     error: loadError,
@@ -69,9 +69,15 @@ function useChromeBrowser() {
   return { data, loadError, refresh, busy, error, setError, save, change };
 }
 
-export function ChromeBrowserSettings({ websitesPath }: { websitesPath: string }) {
+export function ChromeBrowserSettings({
+  chrome,
+  websitesPath,
+}: {
+  chrome: ReturnType<typeof useChromeBrowser>;
+  websitesPath: string;
+}) {
   const id = useId();
-  const { data, loadError, refresh, busy, error, setError, save, change } = useChromeBrowser();
+  const { data, loadError, refresh, busy, error, setError, save, change } = chrome;
   const [connecting, setConnecting] = useState<'' | 'waiting' | 'install'>('');
 
   useEffect(() => {
@@ -210,8 +216,8 @@ export function ChromeBrowserSettings({ websitesPath }: { websitesPath: string }
   );
 }
 
-export function ChromeWebsites() {
-  const { data, loadError, busy, error, setError, save, change } = useChromeBrowser();
+export function ChromeWebsites({ chrome }: { chrome: ReturnType<typeof useChromeBrowser> }) {
+  const { data, loadError, busy, error, setError, save, change } = chrome;
   const [host, setHost] = useState('');
 
   async function add(event: FormEvent) {
