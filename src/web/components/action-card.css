@@ -3,6 +3,7 @@
   flex-direction: column;
   align-self: stretch;
   min-width: 0;
+  max-width: 680px;
   margin-top: 8px;
   overflow: hidden;
   border: 1px solid var(--border-light);
@@ -128,8 +129,7 @@
   margin: 0;
   font-weight: 600;
 }
-.choice-card-title .message-text strong,
-.chat-page .message .choice-card-title .message-text strong {
+.choice-card-title .message-text strong {
   font-weight: 600;
 }
 .choice-card-list {
@@ -310,12 +310,6 @@ button.choice-card-row[data-readonly] {
   flex: none;
   margin-top: 2px;
 }
-.action-card {
-  max-width: 680px;
-}
-.message-body > .action-card {
-  margin-top: 0;
-}
 
 .action-card-body:has(> .action-card-fields) {
   padding-top: 4px;
@@ -366,11 +360,7 @@ button.choice-card-row[data-readonly] {
 .action-card button {
   transition: none;
 }
-.message-body > * + .action-card {
-  margin-top: 12px;
-}
-.choice-card-title .message-text code,
-.chat-page .message .choice-card-title .message-text code {
+.choice-card-title .message-text code {
   padding: 0;
   background: none;
   font: inherit;

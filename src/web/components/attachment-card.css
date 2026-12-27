@@ -87,6 +87,10 @@
   margin-bottom: 8px;
 }
 
+.attachment-cards:last-child {
+  margin-bottom: 0;
+}
+
 .attachment-card {
   position: relative;
   display: grid;

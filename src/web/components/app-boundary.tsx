@@ -1,5 +1,5 @@
 import { Component, Suspense, createRef, type ReactNode } from 'react';
-import { hideOpening } from '../lib/opening';
+import { hideOpening } from './composer/opening';
 import { useSession } from '../hooks/use-session';
 import { desktopRendererReady } from '../lib/desktop';
 import { captureAnalytics } from '../lib/analytics';

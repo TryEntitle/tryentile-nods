@@ -6473,7 +6473,7 @@ describe('interface components', { concurrency: interfaceLanes }, () => {
       };
       const { createElement, act } = await import('react');
       const { createRoot } = await import('react-dom/client');
-      const { BrowserHandoff } = await import('./src/web/components/browser-handoff.tsx');
+      const { BrowserHandoff } = await import('./src/web/components/message/browser-handoff.tsx');
       const root = createRoot(document.querySelector('#root'));
       try {
         await act(async () => root.render(createElement(BrowserHandoff, { turnId: 'synthetic-turn' })));
@@ -7887,9 +7887,9 @@ describe('interface components', { concurrency: interfaceLanes }, () => {
       };
       const { createElement, useState, StrictMode, act } = await import('react');
       const { createRoot } = await import('react-dom/client');
-      const { Composer } = await import('./src/web/components/composer.tsx');
-      const { MessageBubble } = await import('./src/web/components/message.tsx');
-      const { parseComposerMarkdown } = await import('./src/web/lib/composer-markdown.ts');
+      const { Composer } = await import('./src/web/components/composer/index.tsx');
+      const { MessageBubble } = await import('./src/web/components/message/index.tsx');
+      const { parseComposerMarkdown } = await import('./src/web/components/composer/markdown.ts');
       const { fileBytes } = await import('./src/shared/files.ts');
       const { ArtifactDrawerContext } = await import('./src/web/components/artifact-context.tsx');
       const { setRequestAccount } = await import('./src/web/lib/api.ts');
@@ -8009,8 +8009,8 @@ describe('interface components', { concurrency: interfaceLanes }, () => {
       renewable.push(artifact);
       let closed = false;
       try {
-        const { createChatEditor } = await import('./src/web/lib/composer-editor.ts');
-        const { showOpening } = await import('./src/web/lib/opening.ts');
+        const { createChatEditor } = await import('./src/web/components/composer/editor.ts');
+        const { showOpening } = await import('./src/web/components/composer/opening.ts');
         for (const key of ['other-owner.thread', 'owner.other-thread', 'owner.thread']) {
           const actions = { submit() {}, upload() {}, placeholder: () => '' };
           const editor = createChatEditor('Nod', parseComposerMarkdown('Synthetic draft'), actions);
@@ -8207,8 +8207,8 @@ describe('interface components', { concurrency: interfaceLanes }, () => {
           assert.equal(sends.at(-1).text.trimEnd(), sent);
         }
         const { Editor } = await import('@tiptap/core');
-        const { createComposerExtensions } = await import('./src/web/lib/composer-editor.ts');
-        const { composerMarkdown, composerDisplayMarkdown } = await import('./src/web/lib/composer-markdown.ts');
+        const { createComposerExtensions } = await import('./src/web/components/composer/editor.ts');
+        const { composerMarkdown, composerDisplayMarkdown } = await import('./src/web/components/composer/markdown.ts');
         const serializer = new Editor({ extensions: createComposerExtensions({ submit() {}, upload() {} }) });
         const { resolveMentions } = await import('./src/shared/bot-mentions.ts');
         const { ChatBots } = await import('./src/web/lib/bots.ts');
@@ -9148,7 +9148,7 @@ describe('interface components', { concurrency: interfaceLanes }, () => {
         await click('Discard recording');
         speechStatus = undefined;
         await act(async () => root.unmount());
-        const { Chat } = await import('./src/web/pages/chat.tsx');
+        const { Chat } = await import('./src/web/pages/chat/index.tsx');
         pageDataCache.clear();
         HTMLElement.prototype.scrollTo = () => {};
         HTMLElement.prototype.scrollIntoView = () => {};
@@ -9380,7 +9380,7 @@ describe('interface components', { concurrency: interfaceLanes }, () => {
       };
       const { createElement, act } = await import('react');
       const { createRoot } = await import('react-dom/client');
-      const { Chat } = await import('./src/web/pages/chat.tsx');
+      const { Chat } = await import('./src/web/pages/chat/index.tsx');
       const ids = [
         '00000000-0000-4000-8000-000000000701',
         '00000000-0000-4000-8000-000000000702',
@@ -9588,7 +9588,7 @@ describe('interface components', { concurrency: interfaceLanes }, () => {
       };
       const { createElement, act } = await import('react');
       const { createRoot } = await import('react-dom/client');
-      const { Chat } = await import('./src/web/pages/chat.tsx');
+      const { Chat } = await import('./src/web/pages/chat/index.tsx');
       let state = {
         threadId, turns: [], activity: [], tasks: [], verificationRequests: [],
         configuration: { llmReady: true }, messages: latest, hasEarlierMessages: true,
@@ -9760,7 +9760,7 @@ describe('interface components', { concurrency: interfaceLanes }, () => {
       };
       const { createElement, act } = await import('react');
       const { createRoot } = await import('react-dom/client');
-      const { Chat } = await import('./src/web/pages/chat.tsx');
+      const { Chat } = await import('./src/web/pages/chat/index.tsx');
       const state = {
         threadId, turns: [], activity: [], tasks: [], verificationRequests: [],
         configuration: { llmReady: true }, hasEarlierMessages: false,
@@ -9877,7 +9877,7 @@ describe('interface components', { concurrency: interfaceLanes }, () => {
       };
       const { createElement, act } = await import('react');
       const { createRoot } = await import('react-dom/client');
-      const { Chat } = await import('./src/web/pages/chat.tsx');
+      const { Chat } = await import('./src/web/pages/chat/index.tsx');
       let state = {
         threadId: '00000000-0000-4000-8000-000000000854',
         turns: [], activity: [], tasks: [], verificationRequests: [],
@@ -9989,7 +9989,7 @@ describe('interface components', { concurrency: interfaceLanes }, () => {
       };
       const { createElement, act } = await import('react');
       const { createRoot } = await import('react-dom/client');
-      const { Chat } = await import('./src/web/pages/chat.tsx');
+      const { Chat } = await import('./src/web/pages/chat/index.tsx');
       let root = createRoot(document.getElementById('root'));
       const render = () => act(async () => root.render(createElement(Chat, {
         ownerId: 'synthetic-owner', state, streams: {}, refresh: async () => {}, visible,
@@ -10134,7 +10134,7 @@ describe('interface components', { concurrency: interfaceLanes }, () => {
       };
       const { createElement, act } = await import('react');
       const { createRoot } = await import('react-dom/client');
-      const { Chat } = await import('./src/web/pages/chat.tsx');
+      const { Chat } = await import('./src/web/pages/chat/index.tsx');
       let state = {
         threadId: '00000000-0000-4000-8000-000000000990', turns: [], activity: [], tasks: [],
         verificationRequests: [], configuration: { llmReady: true }, messages: opened,
@@ -10417,7 +10417,7 @@ describe('interface components', { concurrency: interfaceLanes }, () => {
       };
       const { createElement, act } = await import('react');
       const { createRoot } = await import('react-dom/client');
-      const { Chat } = await import('./src/web/pages/chat.tsx');
+      const { Chat } = await import('./src/web/pages/chat/index.tsx');
       let state = {
         threadId: '00000000-0000-4000-8000-000000000690', turns: [], activity: [], tasks: [],
         verificationRequests: [], configuration: { llmReady: true },
@@ -10534,7 +10534,7 @@ describe('interface components', { concurrency: interfaceLanes }, () => {
       };
       const { createElement, act } = await import('react');
       const { createRoot } = await import('react-dom/client');
-      const { Chat } = await import('./src/web/pages/chat.tsx');
+      const { Chat } = await import('./src/web/pages/chat/index.tsx');
       let state = {
         threadId: '00000000-0000-4000-8000-000000000990', turns: [], activity: [], tasks: [],
         verificationRequests: [], configuration: { llmReady: true },
@@ -10637,7 +10637,7 @@ describe('interface components', { concurrency: interfaceLanes }, () => {
       };
       const { createElement, act } = await import('react');
       const { createRoot } = await import('react-dom/client');
-      const { Chat } = await import('./src/web/pages/chat.tsx');
+      const { Chat } = await import('./src/web/pages/chat/index.tsx');
       let state = {
         threadId: '00000000-0000-4000-8000-000000000991', turns: [], activity: [], tasks: [],
         verificationRequests: [], configuration: { llmReady: true },
@@ -10759,7 +10759,7 @@ describe('interface components', { concurrency: interfaceLanes }, () => {
       };
       const { createElement, act } = await import('react');
       const { createRoot } = await import('react-dom/client');
-      const { Chat } = await import('./src/web/pages/chat.tsx');
+      const { Chat } = await import('./src/web/pages/chat/index.tsx');
       let state = {
         threadId: '00000000-0000-4000-8000-000000000790', turns: [], activity: [], tasks: [],
         verificationRequests: [], configuration: { llmReady: true }, messages: latest,
@@ -11013,7 +11013,7 @@ describe('interface components', { concurrency: interfaceLanes }, () => {
       const { createRoot } = await import('react-dom/client');
       const { sessionStore } = await import('./src/web/lib/session.ts');
       const { useAppState } = await import('./src/web/hooks/use-app-state.ts');
-      const { Chat } = await import('./src/web/pages/chat.tsx');
+      const { Chat } = await import('./src/web/pages/chat/index.tsx');
       await sessionStore.refresh();
       let app;
       function Screen() {
@@ -11208,7 +11208,7 @@ describe('interface components', { concurrency: interfaceLanes }, () => {
       };
       const { createElement, act } = await import('react');
       const { createRoot } = await import('react-dom/client');
-      const { Chat } = await import('./src/web/pages/chat.tsx');
+      const { Chat } = await import('./src/web/pages/chat/index.tsx');
       const root = createRoot(document.getElementById('root'));
       let state = {
         threadId: 'synthetic-thread', turns: [], activity: [], tasks: [],
@@ -11657,7 +11657,7 @@ describe('interface components', { concurrency: interfaceLanes }, () => {
       window.open = () => ({ closed: false, location: { href: '' }, close() { this.closed = true; } });
       const { createElement, act } = await import('react');
       const { createRoot } = await import('react-dom/client');
-      const { Chat } = await import('./src/web/pages/chat.tsx');
+      const { Chat } = await import('./src/web/pages/chat/index.tsx');
       const { setRequestAccount } = await import('./src/web/lib/api.ts');
       const { setupLinkHash } = await import('./src/web/lib/connection-url.ts');
       const { configureAnalytics, setAnalyticsClient } = await import('./src/web/lib/analytics.ts');
@@ -12356,11 +12356,11 @@ describe('interface components', { concurrency: interfaceLanes }, () => {
       const { createElement, act } = await import('react');
       const { createRoot } = await import('react-dom/client');
       const { Editor } = await import('@tiptap/core');
-      const { createComposerExtensions } = await import('./src/web/lib/composer-editor.ts');
-      const { composerMarkdown, composerDisplayMarkdown } = await import('./src/web/lib/composer-markdown.ts');
+      const { createComposerExtensions } = await import('./src/web/components/composer/editor.ts');
+      const { composerMarkdown, composerDisplayMarkdown } = await import('./src/web/components/composer/markdown.ts');
       const { resolveMentions } = await import('./src/shared/bot-mentions.ts');
       const { ChatBots } = await import('./src/web/lib/bots.ts');
-      const { MessageBubble } = await import('./src/web/components/message.tsx');
+      const { MessageBubble } = await import('./src/web/components/message/index.tsx');
       const seed = Number(process.env.MENTION_FUZZ_SEED ?? 0x5eed2365) >>> 0;
       function mulberry32(a) {
         return () => {
@@ -12616,12 +12616,12 @@ describe('interface components', { concurrency: interfaceLanes }, () => {
       const { createRoot } = await import('react-dom/client');
       const { Editor } = await import('@tiptap/core');
       const { EditorContent } = await import('@tiptap/react');
-      const { createComposerExtensions } = await import('./src/web/lib/composer-editor.ts');
-      const { composerMarkdown, composerDisplayMarkdown } = await import('./src/web/lib/composer-markdown.ts');
+      const { createComposerExtensions } = await import('./src/web/components/composer/editor.ts');
+      const { composerMarkdown, composerDisplayMarkdown } = await import('./src/web/components/composer/markdown.ts');
       const { resolveMentions } = await import('./src/shared/bot-mentions.ts');
       const { ChatBots } = await import('./src/web/lib/bots.ts');
-      const { MessageBubble } = await import('./src/web/components/message.tsx');
-      const { Composer } = await import('./src/web/components/composer.tsx');
+      const { MessageBubble } = await import('./src/web/components/message/index.tsx');
+      const { Composer } = await import('./src/web/components/composer/index.tsx');
       const scout = { id: crypto.randomUUID(), name: 'Scout', job: 'Research', avatar: '' };
       const penny = { id: crypto.randomUUID(), name: 'Penny', job: 'Finance', avatar: '' };
       const izmir = { id: crypto.randomUUID(), name: 'İzmir', job: 'Travel', avatar: '' };
@@ -12639,7 +12639,7 @@ describe('interface components', { concurrency: interfaceLanes }, () => {
         extensions: createComposerExtensions({ submit() {}, upload() {} }),
       });
       const LazyMentionPicker = lazy(() =>
-        import('./src/web/components/bot-mentions.tsx').then((m) => ({ default: m.MentionPicker })),
+        import('./src/web/components/composer/bot-mentions.tsx').then((m) => ({ default: m.MentionPicker })),
       );
       try {
         await act(async () => root.render(createElement(EditorContent, { editor })));
@@ -12934,7 +12934,7 @@ describe('interface components', { concurrency: interfaceLanes }, () => {
       const { createElement, act } = await import('react');
       const { createRoot } = await import('react-dom/client');
       const { ChatBots } = await import('./src/web/lib/bots.ts');
-      const { Chat } = await import('./src/web/pages/chat.tsx');
+      const { Chat } = await import('./src/web/pages/chat/index.tsx');
       const root = createRoot(document.getElementById('root'));
       const toolbar = document.getElementById('toolbar');
       const scout = { id: crypto.randomUUID(), name: 'Scout', job: 'Research', avatar: '' };
