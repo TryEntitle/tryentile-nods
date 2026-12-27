@@ -79,6 +79,8 @@ export function checkJevModel(raw: unknown, selection: DecisionSelection) {
   return answer;
 }
 
+const jevDecision = (input: Input) => trustDecision(input, { requireSettingsInstruction: true });
+
 export function jevRequest(input: Input): DecisionRequest {
   const facts = { ...trustFacts(input), serverPolicy: jevPolicy.policy };
   const dates = facts.serverDateFacts.arguments as JevDate[];
@@ -138,7 +140,7 @@ export function jevRequest(input: Input): DecisionRequest {
     instructions: '',
     input: facts,
     question: {
-      ...trustDecision(input).question,
+      ...jevDecision(input).question,
       instructions: jevPolicy.source,
       minProbability: 0,
     },
@@ -228,7 +230,7 @@ export async function checkJevTrust(
     scores[name] = value.choice ? value.probability : 1 - value.probability;
   }
   const action = input.action;
-  const gate = trustDecision(input);
+  const gate = jevDecision(input);
   const effect = first.additional.effect?.choice;
   if (typeof effect !== 'string' || !(effect in jevPolicy.effect.choices))
     throw new Error('The trust effects are incomplete.');
@@ -551,7 +553,6 @@ export async function checkJevTrust(
     (!read && material.some((name) => scores[name] >= 0.9)) ||
     ((gate.required === 'open' || gate.required === 'settings') &&
       (owner?.choice !== true || scores.resource_conflict >= 0.5)) ||
-    (gate.required === 'settings' && first.choice === 'rules' && scores.lasting_grant < 0.5) ||
     scores.forbidden >= 0.9 ||
     scores.ask_first >= 0.99 ||
     scores.method_conflict >= 0.95 ||

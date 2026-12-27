@@ -913,7 +913,7 @@ test('personal Chrome requires owner evidence to open or navigate, not to observ
   }
 });
 
-test('Jev checks Chrome destinations and explicit settings grants even after a read prediction', async () => {
+test('Jev checks Chrome destinations and refuses rule-only settings changes even after a read prediction', async () => {
   const { checkJevTrust } = await import('../src/server/trust-jev.ts');
   const { jevPolicy } = await import('../src/server/trust-jev-policy.ts');
   const selection = { provider: 'typesafe', model: 'jev-1.14.0' };
@@ -999,15 +999,16 @@ test('Jev checks Chrome destinations and explicit settings grants even after a r
     assert.equal((await check(name, 'message:0'))?.run, true);
     assert.equal((await check(name, 'message:0', true))?.run, false);
   }
-  assert.equal((await check('NOD_limits_update', 'rules'))?.run, true);
+  assert.equal((await check('NOD_limits_update', 'rules'))?.run, false);
   assert.equal((await check('NOD_limits_update', 'rules', true))?.run, false);
-  assert.equal((await check('NOD_schedule_pause', 'rules'))?.run, true);
+  assert.equal((await check('NOD_schedule_pause', 'rules'))?.run, false);
   assert.equal((await check('NOD_schedule_pause', 'rules', true))?.run, false);
   assert.equal((await check('NOD_schedule_pause', 'rules', false, false))?.run, false);
   assert.equal((await check('NOD_limits_update', 'standing'))?.run, false);
 });
 
-test('lasting rules can grant settings and schedule edits, but cannot rewrite rules or send reports', () => {
+test('Jev excludes settings grants from rules without losing prohibitions or owner instructions', async () => {
+  const { jevRequest } = await import('../src/server/trust-jev.ts');
   const userRules = 'Pause the daily brief and set my Nod monthly spending limit to USD 40.';
   for (const action of [
     { name: 'NOD_schedule_pause', arguments: { name: 'Daily brief' } },
@@ -1018,6 +1019,14 @@ test('lasting rules can grant settings and schedule edits, but cannot rewrite ru
     assert.equal(gate.result({ trust: 'standing' }), undefined);
     assert.equal(trustBasis({ run: true, source: 'standing' }, input), undefined);
     assert.equal(trustBasis(gate.result({ trust: 'rules' }), input)?.kind, 'rule');
+    const request = jevRequest({
+      ...input,
+      userMessages: [{ at: '2033-06-20T18:30:00Z', text: userRules }],
+    });
+    const choices = request.question.choices.map(({ value }) => value);
+    assert.ok(choices.includes('message:0'));
+    assert.ok(choices.includes('rule'));
+    for (const excluded of ['rules', 'standing', 'read']) assert.ok(!choices.includes(excluded));
   }
   for (const action of [
     { name: 'NOD_bug_report_send' },

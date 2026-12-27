@@ -38,6 +38,7 @@ export interface TrustWords {
 
 export function trustDecision(
   words: TrustWords & { action?: { name: string; arguments?: Record<string, unknown> } },
+  options?: { requireSettingsInstruction: boolean },
 ) {
   const permissions = actionPermissions(words.action?.name ?? '', words.action?.arguments ?? {});
   const { read } = permissions;
@@ -50,7 +51,12 @@ export function trustDecision(
   });
   if (permissions.standing && words.standingInstruction)
     sources.set('standing', words.standingInstruction);
-  if (permissions.rules && words.userRules) sources.set('rules', words.userRules);
+  if (
+    permissions.rules &&
+    words.userRules &&
+    !(options?.requireSettingsInstruction && permissions.required === 'settings')
+  )
+    sources.set('rules', words.userRules);
   const question: DecisionQuestion = {
     name: 'trust',
     minProbability: 0.5,
