@@ -288,6 +288,7 @@ const fallbackTools = new Set([
   'fetch_content',
   'flights',
   'get_search_content',
+  'read',
   'read_source',
   'source_check',
   'web_search',
@@ -513,7 +514,7 @@ export function createAgentRuntime(dependencies: {
     let appReadSucceeded = false;
     let appActed = false;
     const appOutages = new Map<string, string>();
-    const failedEmails = new Map<string, string>();
+    const failedEmails = new Map<string, { unsent: boolean; reason: string }>();
     const scheduleBlocked = () =>
       scheduledReadFailure ?? (appReadSucceeded ? undefined : (appReadFailure ?? appSearchFailure));
     let fallbackSucceeded = false;
@@ -1456,7 +1457,10 @@ export function createAgentRuntime(dependencies: {
                 if (error instanceof ScheduledAppReadError && error.outage)
                   appOutages.set(source, (dependencies.redactError ?? String)(error.message));
                 if (error instanceof ScheduledEmailError)
-                  failedEmails.set(email, (dependencies.redactError ?? String)(error.message));
+                  failedEmails.set(email, {
+                    unsent: error.unsent,
+                    reason: (dependencies.redactError ?? String)(error.message),
+                  });
                 throw error;
               });
             if (reportedReadResult ?? integrationResultSucceeded(action, result)) {
@@ -2230,7 +2234,12 @@ export function createAgentRuntime(dependencies: {
         !appActed
           ? appOutages.values().next().value
           : undefined;
-      const blocked = scheduleBlocked() ?? unread ?? failedEmails.values().next().value;
+      const emailReasons = [...failedEmails.values()]
+        .sort((a, b) => Number(a.unsent) - Number(b.unsent))
+        .map((email) => email.reason);
+      const blocked = [...new Set([...emailReasons, scheduleBlocked() ?? unread])]
+        .filter(Boolean)
+        .join('\n');
       if (status === 'succeeded' && blocked && !scheduleCompleted)
         return {
           status: 'failed',
@@ -2251,7 +2260,9 @@ export function createAgentRuntime(dependencies: {
       return {
         status,
         ...(status === 'succeeded' && blocked
-          ? { error: `Nod says it finished another way after this failed: ${blocked}` }
+          ? {
+              error: `Nod says it finished another way after this failed: ${blocked.slice(0, 2000)}`,
+            }
           : {}),
         ...(result ? { result } : {}),
         ...(spokenReply ? { spokenReply } : {}),
