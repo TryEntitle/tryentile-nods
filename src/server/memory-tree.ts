@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto';
 import { z } from 'zod';
 import {
   memoryAreas,
@@ -106,6 +107,7 @@ const entryFields = z.object({
   fact: factSchema.optional().catch(undefined),
   quote: lines(400).optional().catch(undefined),
   bot: z.uuid().optional(),
+  revision: id.optional().catch(undefined),
 });
 const evidenced = (entry: z.infer<typeof entryFields>) =>
   entry.sources.length > 0 || !!entry.edited || entry.origin === 'email';
@@ -124,6 +126,7 @@ const archivedSchema = entryFields
       'manual',
     ]),
     by: path.optional(),
+    successor: id.optional().catch(undefined),
   })
   .refine(evidenced);
 const watermark = /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{6}Z\/[0-9a-f-]{36}$/;
@@ -221,9 +224,30 @@ export const slugFor = (tree: Tree, target: Area, text: string) =>
 export const areaEntries = (tree: Tree, target: Area) =>
   tree.entries.filter((entry) => entry.area === target);
 
-export function archive(tree: Tree, entry: Entry, reason: Reason, now: string, by?: string) {
+export function archive(
+  tree: Tree,
+  entry: Entry,
+  reason: Reason,
+  now: string,
+  by?: string | Entry,
+) {
+  const linked = typeof by === 'object' ? by : undefined;
+  const target = typeof by === 'string' ? by : by && pathOf(by);
+  if (linked) linked.revision ??= randomUUID();
+  let archived = now;
+  while (tree.archive.some((item) => item.archived === archived && pathOf(item) === pathOf(entry)))
+    archived = new Date(Date.parse(archived) + 1).toISOString();
   tree.entries = tree.entries.filter((item) => item !== entry);
-  tree.archive = [...tree.archive, { ...entry, archived: now, reason, ...(by ? { by } : {}) }];
+  tree.archive = [
+    ...tree.archive,
+    {
+      ...entry,
+      archived,
+      reason,
+      ...(target && target !== pathOf(entry) ? { by: target } : {}),
+      ...(linked ? { successor: linked.revision } : {}),
+    },
+  ];
 }
 
 export function parse(bytes?: Uint8Array): Tree {

@@ -3056,6 +3056,129 @@ test('memory corrections keep their evidence, type and dates and do not archive 
   }
 });
 
+test('bringing back a chat correction swaps only the linked note and keeps both versions’ evidence', async () => {
+  const original = entry({
+    area: 'preferences',
+    slug: 'updates',
+    text: 'Prefers email updates.',
+    quote: 'Send updates by email.',
+    fact: { kind: 'preference', entities: [] },
+  });
+  const other = entry({ slug: 'team', text: 'Works on the Atlas team.' });
+  const add = {
+    op: 'add',
+    area: 'preferences',
+    slug: 'updates',
+    text: 'Prefers SMS updates.',
+    quote: 'Send updates by SMS.',
+    fact: original.fact,
+    m: [1],
+    sensitive: false,
+    replaces: ['preferences/updates'],
+  };
+  const corrected = async (ops: unknown[] = [add]) => {
+    const memory = createMemoryService({
+      pool: {} as pg.Pool,
+      ownerId: 'owner',
+      store: memoryObjectStore(),
+    });
+    await memory.edit(
+      (tree) => {
+        tree.entries.push(original, other);
+        const result = applyOps(tree, ops, [{ id: ids[1], text: add.quote }], when, 'stated');
+        assert.deepEqual(result.rejected, []);
+      },
+      { chat: null },
+    );
+    return memory;
+  };
+  const previous = { path: 'preferences/updates', archived: when };
+  const current = 'preferences/updates-2';
+  const memory = await corrected();
+  await memory.restate([{ area: 'preferences', slug: 'updates', text: 'Uses metric units.' }]);
+  await memory.edit(
+    (tree) =>
+      applyOps(
+        tree,
+        [add],
+        [{ id: ids[2], text: add.quote }],
+        '2026-01-02T00:00:00.000Z',
+        'stated',
+      ),
+    { chat: null },
+  );
+  const repeated = await memory.load();
+  assert.equal(repeated.archive.length, 1);
+  assert.equal(repeated.archive[0].by, current);
+  assert.deepEqual(
+    repeated.entries.map((note) => note.text),
+    [other.text, 'Uses metric units.', add.text],
+  );
+  assert.deepEqual(repeated.entries[2].sources, [ids[1], ids[2]]);
+  await memory.archiveNote('about/team');
+  await memory.restore({
+    path: 'about/team',
+    archived: (await memory.load()).archive.at(-1)!.archived,
+  });
+  const team = (await memory.load()).entries[0];
+  assert.equal(team.text, other.text);
+  const restored = await memory.restore(previous);
+  const before = await memory.load();
+  assert.deepEqual(
+    before.entries.map((note) => note.text),
+    [other.text, 'Uses metric units.', original.text],
+  );
+  assert.deepEqual(before.entries[2].sources, original.sources);
+  assert.equal(before.entries[2].quote, original.quote);
+  assert.deepEqual(before.entries[2].fact, original.fact);
+  assert.equal(before.archive.length, 1);
+  assert.equal(before.archive[0].by, restored);
+  assert.equal(before.archive[0].text, add.text);
+  assert.deepEqual(before.archive[0].sources, [ids[1], ids[2]]);
+  await memory.restore({ path: current, archived: before.archive[0].archived });
+  const after = await memory.load();
+  assert.deepEqual(
+    after.entries.map((note) => note.text),
+    [other.text, 'Uses metric units.', add.text],
+  );
+  assert.deepEqual(after.entries[0], team);
+  assert.deepEqual(after.entries[2].sources, [ids[1], ids[2]]);
+  assert.equal(after.entries[2].quote, add.quote);
+  assert.equal(after.archive[0].text, original.text);
+
+  const refused = async (service: typeof memory) => {
+    const snapshot = await service.load();
+    await assert.rejects(service.restore(previous), { statusCode: 409 });
+    assert.deepEqual(await service.load(), snapshot);
+  };
+  const edited = await corrected();
+  await edited.change(current, { text: 'Prefers phone calls.' });
+  await refused(edited);
+  await edited.restore({ path: current, archived: (await edited.load()).archive.at(-1)!.archived });
+  await edited.restore(previous);
+  const undone = await edited.load();
+  assert.deepEqual(
+    undone.entries.map((note) => note.text),
+    [other.text, original.text],
+  );
+  assert.deepEqual(
+    undone.archive.map((note) => note.text),
+    ['Prefers phone calls.', add.text],
+  );
+  assert.notEqual(undone.archive[0].archived, undone.archive[1].archived);
+  const reused = await corrected();
+  await reused.archiveNote(current);
+  await reused.restate([{ area: 'preferences', slug: 'updates-2', text: 'Uses metric units.' }]);
+  await refused(reused);
+  await refused(await corrected([{ ...add, replaces: [previous.path, 'about/team'] }]));
+  await refused(await corrected([add, { ...add, slug: 'alerts', text: 'Only urgent alerts.' }]));
+  const legacy = await corrected();
+  await legacy.edit((tree) => {
+    delete tree.archive[0].successor;
+  });
+  await refused(legacy);
+});
+
 test('manual archive preserves facts and evidence, restores the note and stays separate from forgetting', async () => {
   const original = entry({
     slug: 'workshop',

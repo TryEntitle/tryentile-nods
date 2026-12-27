@@ -62,12 +62,29 @@ export function applyOps(
     rejected.push('invalid');
     return [];
   });
-  const replace = (op: Extract<z.infer<typeof reflectOp>, { op: 'add' }>, target: string) => {
+  const replace = (
+    op: Extract<z.infer<typeof reflectOp>, { op: 'add' }>,
+    saved: Entry,
+    created: boolean,
+  ) => {
+    const target = pathOf(saved);
     for (const previous of op.replaces ?? []) {
       const entry = locate(tree, previous);
       if (!entry || previous === target || (origin === 'inferred' && entry.origin !== 'inferred'))
         continue;
-      archive(tree, entry, 'superseded', now, target);
+      if (
+        saved.revision &&
+        tree.archive.some((item) => item.successor === saved.revision && pathOf(item) === previous)
+      )
+        continue;
+      const single =
+        created &&
+        op.replaces?.length === 1 &&
+        !ops.some(
+          (other) => other !== op && other.op === 'add' && other.replaces?.includes(previous),
+        );
+      if (!single) delete saved.revision;
+      archive(tree, entry, 'superseded', now, single ? saved : target);
       applied.push({ operation: 'archive', path: previous, text: entry.text });
     }
   };
@@ -132,7 +149,7 @@ export function applyOps(
       };
       tree.entries = [...tree.entries, entry];
     }
-    replace(op, pathOf(entry));
+    replace(op, entry, !match);
     if (!fits(tree)) {
       tree.entries = previous.entries;
       tree.archive = previous.archive;
