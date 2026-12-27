@@ -3101,7 +3101,14 @@ await remount(createElement(ArtifactDrawerContext.Provider,{value:{selectedId:ar
 await act(async()=>window.dispatchEvent(new KeyboardEvent('keydown',{key:'k',ctrlKey:true,bubbles:true,cancelable:true})));
 await waitFor(()=>reuseCommand());
 const commandStart=reuseEvents().length;
-await click(reuseCommand());
+const commandKey=(key,which)=>act(async()=>{
+ const field=document.querySelector('[aria-label="Search commands"]');
+ field.focus();
+ field.dispatchEvent(new KeyboardEvent('keydown',{key,which,keyCode:which,bubbles:true,cancelable:true}));
+});
+await commandKey(' ',32);await settle();
+check('FA3-space-runs-nothing',reused.length===2&&!!reuseCommand());
+await commandKey('Enter',13);
 await waitFor(()=>reused.length===3);
 check('FA3-command-reuse',reused.length===3&&reuseEvents().length===commandStart+1&&reuseEvents().at(-1).properties.location==='commands');
 const openReuseCommand=async()=>{
@@ -3143,7 +3150,7 @@ process.exit(0);
 `,
   });
   assert.equal(result.exitCode, 0, result.stderr || result.stdout);
-  assert.equal(JSON.parse(result.stdout).checks.length, 41);
+  assert.equal(JSON.parse(result.stdout).checks.length, 42);
 });
 
 test('internal file drops record reuse intent without changing attachment acceptance', async () => {
