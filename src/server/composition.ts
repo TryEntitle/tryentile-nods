@@ -2456,7 +2456,7 @@ async function initializeApplication(
     pool,
     ownerId,
     review: async (instructions, input, signal, question, responseSchema) => {
-      if (question) {
+      if (question && question.name !== 'readOnly') {
         const values = question.choices.map(({ value }) => JSON.stringify(value)).join(', ');
         instructions +=
           question.name === 'retiredReply' || question.name === 'repeatedAction'
@@ -2762,6 +2762,7 @@ async function initializeApplication(
       spendingLimit: ledger.reachedLimit,
       checkIn: ledger.checkIn,
       scheduleCache: personal.scheduleCache,
+      scheduleTools: integrations,
       scheduleDefault: personal.scheduleDefault,
       skipTurn: async (sourceId) =>
         sourceId.startsWith('proactivity:') && !(await proactivity.canRun()),
@@ -3236,6 +3237,7 @@ async function initializeApplication(
           work: 'read' | 'background' | 'action',
           validate?: (client: import('pg').PoolClient) => Promise<void>,
         ) => {
+          const expectedBinding = options.scheduleRead?.binding ?? binding;
           try {
             return await integrations.execute(
               ownerId,
@@ -3243,8 +3245,10 @@ async function initializeApplication(
               input,
               turn,
               options.signal,
-              binding,
+              expectedBinding,
               work,
+              false,
+              options.scheduleRead?.beforeDispatch,
             );
           } catch (error) {
             if (scheduled && work === 'action' && sendsEmail(action)) {
@@ -3370,10 +3374,13 @@ async function initializeApplication(
                 input,
                 turn,
                 options.signal,
-                binding,
+                expectedBinding,
                 'read',
                 false,
-                verifyBeforeScheduledRetry,
+                async () => {
+                  await verifyBeforeScheduledRetry();
+                  await options.scheduleRead?.beforeDispatch('retry');
+                },
               );
             } catch (retried) {
               if (retryStopped) throw retryStopped;

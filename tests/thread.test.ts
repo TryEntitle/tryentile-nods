@@ -3220,6 +3220,26 @@ test(
           ).rows[0].count,
           1,
         );
+        const preferences = createPreferencesStore(db.pool, ownerId);
+        const original = await preferences.get();
+        try {
+          for (const proactivePaused of [true, false]) {
+            await preferences.update({ notificationRule: '', proactivePaused });
+            const question = await thread.submitUserMessage('Is automatic preparation paused?');
+            await waitFor(settled(question.turnId));
+            const context = ran(question.turnId)!;
+            for (const compact of [false, true]) {
+              const request = firstInstruction(context, false, new Set(), undefined, compact);
+              const data = JSON.parse(
+                request.split('Request data (JSON):\n')[1]!.split('\n\n')[0]!,
+              );
+              assert.equal(data.notificationRule, '');
+              assert.equal(data.proactivePaused, proactivePaused);
+            }
+          }
+        } finally {
+          await preferences.update(original);
+        }
         failConnectedApps = true;
         const unavailable = await thread.submitUserMessage('connection inventory unavailable');
         await waitFor(settled(unavailable.turnId));
@@ -3290,6 +3310,233 @@ test(
             dependencies.runTurn = originalRun;
             dependencies.spendingLimit = originalLimit;
           }
+        },
+      );
+
+      await t.test(
+        'personal device tools follow owner and schedule authority across turns',
+        async (t) => {
+          const { ownerEdit } = await import('../src/server/owner-instructions.ts');
+          const { localFiles, computerUse, chromeBrowser } = dependencies;
+          Object.assign(dependencies, { localFiles: true, computerUse: true, chromeBrowser: true });
+          const schedule = randomUUID();
+          const prompt = 'Synthetic desktop check';
+          t.after(async () => {
+            Object.assign(dependencies, { localFiles, computerUse, chromeBrowser });
+            await db.pool.query('DELETE FROM schedule_runs WHERE schedule_id=$1', [schedule]);
+            await db.pool.query('DELETE FROM schedules WHERE id=$1', [schedule]);
+          });
+          await db.pool.query(
+            "INSERT INTO schedules(id,owner_id,title,prompt,cron,time_zone) VALUES($1,$2,'Synthetic',$3,'*/3 * * * *','UTC')",
+            [schedule, ownerId, prompt],
+          );
+          const devices = async (id: string) => {
+            await waitFor(settled(id));
+            const context = ran(id)!;
+            return [
+              !!context.localFiles,
+              !!(context.computerUse || context.computerUseOff),
+              !!(context.chromeBrowser || context.chromeBrowserOff),
+            ];
+          };
+          const child = (parentTurnId: string, planned = false) =>
+            thread.enqueueTurn(prompt, {
+              source: 'resume',
+              ...(planned ? { sourceId: `task-check:${randomUUID()}:1` } : {}),
+              parentTurnId,
+              sessionId: parentTurnId,
+              background: true,
+            });
+          const owner = await thread.submitUserMessage(prompt);
+          assert.deepEqual(await devices(owner.turnId), [true, true, true]);
+          assert.deepEqual(await devices(await child(owner.turnId)), [true, true, true]);
+          const planned = await child(owner.turnId, true);
+          assert.deepEqual(await devices(planned), [true, true, true]);
+          assert.equal(ran(planned)?.automatic, true);
+          const event = await thread.enqueueTurn(prompt, { source: 'event' });
+          assert.deepEqual(await devices(event), [false, false, false]);
+          assert.deepEqual(await devices(await child(event)), [false, false, false]);
+          const unowned = await child(event, true);
+          assert.deepEqual(await devices(unowned), [false, false, false]);
+          for (const authority of [null, ownerEdit({ prompt })]) {
+            const id = await transaction(async (client) => {
+              const turn = await thread.enqueueTurn(prompt, { source: 'schedule', client });
+              await client.query(
+                "INSERT INTO schedule_runs(id,owner_id,schedule_id,schedule_revision,job_id,title,turn_id,scheduled_for,time_zone,authority) VALUES($1,$2,$3,0,$4,'Synthetic',$5,now(),'UTC',$6)",
+                [randomUUID(), ownerId, schedule, randomUUID(), turn, authority],
+              );
+              return turn;
+            }, db.pool);
+            const expected = [!!authority, !!authority, false];
+            assert.deepEqual(await devices(id), expected);
+            assert.deepEqual(await devices(await child(id)), expected);
+            const scheduledCheck = await child(id, true);
+            assert.deepEqual(await devices(scheduledCheck), expected);
+          }
+        },
+      );
+
+      await t.test(
+        'scheduled read plans bind fresh model calls to the last successful run and refuse writes',
+        async (t) => {
+          const { runTurn, integration, scheduleCache, scheduleTools } = dependencies;
+          const apps = currentApps;
+          const schedule = randomUUID();
+          const connectionId = randomUUID();
+          const prompt = 'Look for new synthetic records';
+          await db.pool.query(
+            "INSERT INTO schedules(id,owner_id,title,prompt,cron,time_zone) VALUES($1,$2,'Synthetic',$3,'*/3 * * * *','UTC')",
+            [schedule, ownerId, prompt],
+          );
+          t.after(async () => {
+            Object.assign(dependencies, { runTurn, integration, scheduleCache, scheduleTools });
+            currentApps = apps;
+            await db.pool.query('DELETE FROM schedule_runs WHERE schedule_id=$1', [schedule]);
+            await db.pool.query('DELETE FROM schedules WHERE id=$1', [schedule]);
+          });
+          currentApps = [
+            {
+              slug: 'synthetic',
+              name: 'Synthetic',
+              status: 'connected',
+              connectionId,
+              access: ['api'],
+              triggersEnabled: false,
+            },
+          ];
+          const actions = ['SYNTHETIC_LIST', 'SYNTHETIC_DETAIL'];
+          let binding = randomUUID();
+          let version = 1;
+          const inputSchema = {
+            type: 'object',
+            properties: { query: { type: 'string' } },
+            required: ['query'],
+            additionalProperties: false,
+          };
+          dependencies.scheduleCache = personal.scheduleCache;
+          dependencies.scheduleTools = {
+            binding: async () => binding,
+            toolSchema: (action) =>
+              actions.includes(action) ? { version, inputSchema } : undefined,
+          };
+          const sent: unknown[] = [];
+          let read = true;
+          let changeSchema = false;
+          let reconnect = false;
+          const { ScheduledAppReadError } = await import('../src/ports/integrations.ts');
+          dependencies.integration = async (_turn, action, args, options) => {
+            await options.admit?.(false, read);
+            if (changeSchema) version++;
+            if (reconnect) binding = randomUUID();
+            await options.scheduleRead?.beforeDispatch();
+            sent.push([action, args, options.scheduleRead?.binding]);
+            return { record: sent.length };
+          };
+          const fire = async (
+            perform: (context: RuntimeContext) => Promise<void>,
+            text = prompt,
+          ) => {
+            let failure: unknown;
+            dependencies.runTurn = async (context) => {
+              await perform(context).catch((error) => {
+                failure = error;
+              });
+              return { status: 'succeeded' };
+            };
+            const id = await transaction(async (client) => {
+              const turn = await thread.enqueueTurn(text, {
+                source: 'schedule',
+                sourceId: randomUUID(),
+                background: true,
+                client,
+              });
+              await client.query(
+                "INSERT INTO schedule_runs(id,owner_id,schedule_id,schedule_revision,job_id,title,turn_id,scheduled_for,time_zone) VALUES($1,$2,$3,0,$4,'Synthetic',$5,now(),'UTC')",
+                [randomUUID(), ownerId, schedule, randomUUID(), turn],
+              );
+              return turn;
+            }, db.pool);
+            await waitFor(settled(id));
+            if (failure) throw failure;
+            assert.equal(await turnStatus(id), 'succeeded');
+          };
+          const learn = async (context: RuntimeContext) => {
+            assert.equal(context.scheduleReadPlan, undefined);
+            for (const action of actions)
+              await context.integration(action, {
+                connectionId,
+                query: 'private synthetic argument',
+              });
+          };
+          const first = { step: 1, input: { query: 'fresh' } };
+          await fire(learn);
+          await fire(async (context) => {
+            assert.deepEqual(
+              context.scheduleReadPlan,
+              actions.map((action) => ({ action, connectionId, inputSchema })),
+            );
+            assert.equal(sent.length, 2);
+            assert.deepEqual(await context.integration('SCHEDULE_READ', first), { record: 3 });
+            await context.integration('SCHEDULE_READ', { step: 2, input: { query: 'new detail' } });
+            assert.deepEqual(sent.slice(2), [
+              [actions[0], { connectionId, query: 'fresh' }, binding],
+              [actions[1], { connectionId, query: 'new detail' }, binding],
+            ]);
+          });
+          await fire(async (context) => {
+            assert.equal(context.scheduleReadPlan?.length, 2);
+            read = false;
+            await assert.rejects(context.integration('SCHEDULE_READ', first));
+            read = true;
+            await assert.rejects(context.integration('SCHEDULE_READ', first));
+            assert.equal(sent.length, 4);
+          });
+          await fire(learn);
+          binding = randomUUID();
+          await fire(learn);
+          version++;
+          await fire(learn);
+          await fire(learn, 'Different synthetic instruction');
+          await fire(learn);
+          await fire(async (context) => {
+            assert.equal(context.scheduleReadPlan?.length, 2);
+            binding = randomUUID();
+            await assert.rejects(context.integration('SCHEDULE_READ', first));
+          });
+          for (const badArgs of [
+            { step: 2, input: { query: 'out of order' } },
+            { step: 1, input: { query: 42 } },
+            { step: 1, input: { connectionId: randomUUID(), query: 'override' } },
+          ]) {
+            await fire(learn);
+            await fire(async (context) => {
+              assert.equal(context.scheduleReadPlan?.length, 2);
+              const before = sent.length;
+              await assert.rejects(
+                context.integration('SCHEDULE_READ', badArgs),
+                ScheduledAppReadError,
+              );
+              assert.equal(sent.length, before);
+            });
+          }
+          await fire(learn);
+          await fire(async (context) => {
+            const before = sent.length;
+            reconnect = true;
+            await assert.rejects(
+              context.integration('SCHEDULE_READ', first),
+              ScheduledAppReadError,
+            );
+            reconnect = false;
+            assert.equal(sent.length, before);
+          });
+          await fire(learn);
+          await fire(async (context) => {
+            const before = sent.length;
+            changeSchema = true;
+            await assert.rejects(context.integration('SCHEDULE_READ', first));
+            assert.equal(sent.length, before);
+          });
         },
       );
 
@@ -17218,6 +17465,160 @@ const scriptedCurator = (configured = true) => {
   };
   return { calls, state, curator };
 };
+
+test(
+  'a delayed correction cannot replace a reused path on retry or break restore when the quote changes',
+  { skip: !process.env.TEST_DATABASE_URL, timeout: 30_000 },
+  async (t) => {
+    const { pool, ownerId, post, store, memory, close } = await memoryFixture();
+    t.after(close);
+    const note = { area: 'preferences', slug: 'updates' };
+    const path = 'preferences/updates';
+    await memory.restate([{ ...note, text: 'Prefers email updates.' }]);
+    const first = 'Use SMS instead of email.';
+    await post(first, { at: '2026-01-01T10:00:00Z' });
+    const source = await post('Use SMS for updates.', { at: '2026-01-01T10:01:00Z' });
+    const save = (service: typeof memory, quote: string) => {
+      const { state, curator } = scriptedCurator();
+      state.answer = () => ({
+        ops: [
+          {
+            op: 'add',
+            area: 'preferences',
+            slug: 'sms',
+            text: 'Prefers SMS updates.',
+            replaces: [path],
+            m: [1, 2],
+            quote,
+            sensitive: false,
+          },
+        ],
+      });
+      return createMemoryLearning({ pool, ownerId, memory: service, curator }).remember(
+        {},
+        source.id,
+      );
+    };
+    const weekly = 'Prefers weekly summaries.';
+    let raced = false;
+    const racing = createMemoryService({
+      pool,
+      ownerId,
+      store: {
+        ...store,
+        async write(key, bytes, options) {
+          if (!raced) {
+            raced = true;
+            await save(memory, first);
+            await memory.restate([{ ...note, text: weekly }]);
+          }
+          return store.write(key, bytes, options);
+        },
+      },
+    });
+    await assert.rejects(save(racing, 'Use SMS'), /note changed/);
+    const before = await memory.load();
+    assert.deepEqual(
+      before.entries.map((item) => item.text),
+      ['Prefers SMS updates.', weekly],
+    );
+    assert.deepEqual(
+      before.archive.map((item) => item.text),
+      ['Prefers email updates.'],
+    );
+    assert.deepEqual((await save(memory, 'Use SMS')).archived, []);
+    assert.deepEqual((await memory.load()).archive, before.archive);
+    await memory.restore({ path, archived: before.archive[0].archived });
+    const restored = await memory.load();
+    assert.deepEqual(
+      restored.entries.map((item) => item.text),
+      [weekly, 'Prefers email updates.'],
+    );
+    assert.deepEqual(restored.entries[0], before.entries[1]);
+    assert.deepEqual(
+      restored.archive.map((item) => item.text),
+      ['Prefers SMS updates.'],
+    );
+  },
+);
+
+test(
+  'hourly learning skips stale replacements and retractions but still applies unrelated corrections',
+  { skip: !process.env.TEST_DATABASE_URL, timeout: 30_000 },
+  async (t) => {
+    const { pool, ownerId, post, memory, close } = await memoryFixture([approvalsTable]);
+    t.after(close);
+    const { state, curator } = scriptedCurator();
+    const learning = createMemoryLearning({ pool, ownerId, memory, curator });
+    const at = '2026-01-01T10:00:00Z';
+    const old = await post('Email updates, weekly reports and morning calls.', { at });
+    await memory.edit((tree) => {
+      tree.reflected = nilMark;
+      for (const slug of ['email', 'reports', 'calls']) {
+        tree.entries.push({
+          area: 'preferences',
+          slug,
+          text: slug,
+          origin: 'inferred',
+          updated: at,
+          sources: [old.id],
+        });
+      }
+    });
+    const message = await post('Use SMS. No reports. Call in the evening.', {
+      at: '2026-01-01T11:00:00Z',
+    });
+    state.answer = async () => {
+      await memory.edit((tree) => {
+        tree.entries.find((item) => item.slug === 'email')!.text = 'Prefers metric units.';
+        tree.entries.find((item) => item.slug === 'reports')!.sources = [message.id];
+      });
+      return {
+        ops: [
+          {
+            op: 'add',
+            area: 'preferences',
+            slug: 'sms',
+            text: 'Prefers SMS.',
+            replaces: ['preferences/email'],
+            m: [2],
+            quote: 'Use SMS',
+            sensitive: false,
+          },
+          {
+            op: 'archive',
+            path: 'preferences/reports',
+            reason: 'obsolete',
+            m: [2],
+            quote: 'No reports',
+          },
+          {
+            op: 'add',
+            area: 'preferences',
+            slug: 'evening',
+            text: 'Prefers evening calls.',
+            replaces: ['preferences/calls'],
+            m: [2],
+            quote: 'Call in the evening',
+            sensitive: false,
+          },
+        ],
+      };
+    };
+    await learning.reflect();
+    const after = await memory.load();
+    assert.deepEqual(
+      after.archive.map((item) => item.slug),
+      ['calls'],
+    );
+    assert.deepEqual(
+      after.entries.map((item) => item.text),
+      ['Prefers metric units.', 'Prefers evening calls.', 'reports'],
+    );
+    assert.deepEqual(after.entries.find((item) => item.slug === 'reports')?.sources, [message.id]);
+    assert.equal(await learning.reflect(), 0);
+  },
+);
 
 test(
   'memory opt-out stops background work and rejects reflection started before disable and re-enable',
