@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto';
+import { isDeepStrictEqual } from 'node:util';
 import { z } from 'zod';
 import {
   archive,
@@ -46,7 +47,7 @@ const reflectOp = z.discriminatedUnion('op', [
 
 const union = (...lists: string[][]) => [...new Set(lists.flat())].slice(-5);
 
-export type Rejection = 'invalid' | 'source' | 'quote' | 'secret' | 'full';
+export type Rejection = 'invalid' | 'source' | 'quote' | 'secret' | 'full' | 'stale';
 
 export function applyOps(
   tree: Tree,
@@ -54,7 +55,17 @@ export function applyOps(
   messages: Array<{ id: string; text: string }>,
   now: string,
   origin: 'inferred' | 'stated' = 'inferred',
+  snapshot: readonly Entry[] = tree.entries,
 ) {
+  const expected = new Map(snapshot.map((entry) => [pathOf(entry), entry]));
+  const initial = new Map(tree.entries.map((entry) => [pathOf(entry), entry]));
+  const changed = (path: string) => {
+    const current = locate(tree, path);
+    return (
+      !isDeepStrictEqual(expected.get(path), initial.get(path)) ||
+      (current !== undefined && current !== initial.get(path))
+    );
+  };
   const applied: Array<{ operation: 'archive' | 'save'; path: string; text: string }> = [];
   const rejected: Rejection[] = [];
   const ops = raw.flatMap((item) => {
@@ -113,6 +124,11 @@ export function applyOps(
     }
     const sources = union((quoted.length ? quoted : cited).map((m) => m.id));
     const kept = quoted.length && quote && quote.length <= 400 ? quote : undefined;
+    const targets = op.op === 'archive' ? [op.path] : op.replaces;
+    if (targets?.some(changed)) {
+      rejected.push('stale');
+      continue;
+    }
     if (op.op === 'archive') {
       const entry = locate(tree, op.path);
       if (!entry || (origin === 'inferred' && entry.origin !== 'inferred')) continue;
@@ -153,7 +169,7 @@ export function applyOps(
       };
       tree.entries = [...tree.entries, entry];
     }
-    replace(op, entry, !match, quoted.length ? quoted : cited);
+    replace(op, entry, !match, cited);
     if (!fits(tree)) {
       tree.entries = previous.entries;
       tree.archive = previous.archive;

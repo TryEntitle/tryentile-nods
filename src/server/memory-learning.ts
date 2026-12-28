@@ -62,6 +62,7 @@ const rejections: Record<Rejection, string> = {
   quote: 'quote not in the cited owner message',
   secret: 'holds a password, code, card number or other secret',
   full: 'memory is full',
+  stale: 'the target note changed while the update was being prepared',
 };
 const notSaved = (rejected: Rejection[]) =>
   `${rejected.length} proposed memory ${rejected.length === 1 ? 'change was' : 'changes were'} not applied: ${[
@@ -150,7 +151,14 @@ export function createMemoryLearning(options: {
     const result = await options.memory.edit((fresh) => {
       if (fresh.reflected !== tree.reflected) return;
       const known = new Set(fresh.entries.map(pathOf));
-      const { applied: operations } = applyOps(fresh, ops, messages, new Date().toISOString());
+      const { applied: operations } = applyOps(
+        fresh,
+        ops,
+        messages,
+        new Date().toISOString(),
+        'inferred',
+        tree.entries,
+      );
       const chats = new Map(messages.map((message) => [message.id, message.bot_id]));
       for (const entry of fresh.entries) {
         const bot = known.has(pathOf(entry)) ? undefined : chats.get(entry.sources[0] ?? '');
@@ -261,6 +269,7 @@ export function createMemoryLearning(options: {
             ordered,
             new Date().toISOString(),
             'stated',
+            tree.entries,
           );
           if (rejected.length) throw new Error(`Nothing was saved. ${notSaved(rejected)}`);
           return applied;
